@@ -114,9 +114,12 @@ flowchart LR
 | `engine/state.ts` | Pure `applyDecision` and `replay`; game state with `mode: 'basic' \| 'advanced'` |
 | `ui/map/*` | SVG map (keyboard pan and zoom), filterable list, details, disclaimer |
 
-Map pack: header (`schema_version`, `region`, `crs`, `units`, `sources`,
-`review_flags`), `county_outline`, `municipalities`, `land_use_categories`,
-`eligibility_rules` (`basis: interim_land_use`, `min_selectable_acres: 10`),
+Map pack (`schemas/mappack.schema.json`): header (`format`, `format_version`,
+`pack_version`, `region`, `inputs` (extract checksums), `crs`, `units`,
+`encoding`, `size_budget_bytes`, `disclaimer`, `sources`, `review_flags`),
+`county_outline`, `municipalities`, `eligibility_rules` (`basis:
+interim_land_use`, `include: selectable_only`, codes 50-69,
+`min_selectable_acres: 10`),
 `parcels.items[]` (`id`, `acres`, `dor_uc`, `zoning`, `bbox`, delta-encoded
 integer-metre rings) with collection-level `prov`. Only selectable parcels are
 included, so no parcel is inside a municipality and `in_municipality` is not
@@ -139,7 +142,7 @@ stored.
 |---|---|---|
 | 0 | Docs: this note, `project-principles.md`, `deferred-items.md` | Done |
 | 1 | Fetch steps `parcel_shapes`, `city_limits`, `county_outline`; size measurement report; review item `parcel-eligibility-interim` (with the new sources registered). Project owner runs Fetch sources once, which also rebuilds the main pack with the new review item | Done (PR #22; run 43919871191) |
-| 2 | Map pack build, schema, validation, privacy scan, CI size limit | In progress |
+| 2 | Map pack build, schema, validation, privacy scan, CI size limit. Project owner runs Fetch sources (only = map) on the step branch to build the pack | In progress (branch `inc3-step2-map-pack`) |
 | 3 | Engine: loader, eligibility, geometry, state and replay | |
 | 4 | Map screen: SVG map, list, details, disclaimer; axe; offline test | |
 | 5 | Spot-check, README status, merge to `main` | |

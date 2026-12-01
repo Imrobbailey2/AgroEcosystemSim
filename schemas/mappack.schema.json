@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Imrobbailey2/AgroEcosystemSim/schemas/mappack.schema.json",
+  "title": "AgroEcosystemSim county map pack",
+  "description": "County outline, city limits and the selectable parcels for one region (Increment 3). Coordinates are whole metres in the pack CRS; rings are delta-encoded (see 'encoding'). Parcels carry anonymous IDs only: no owner, address, legal description, parcel ID, alternate key or object ID. Every number outside the header is covered by a 'prov' object on itself or a parent.",
+  "type": "object",
+  "required": [
+    "format", "format_version", "pack_version", "region", "inputs", "crs", "units", "encoding",
+    "size_budget_bytes", "disclaimer", "sources", "review_flags", "county_outline", "municipalities",
+    "eligibility_rules", "parcels"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "format": {"const": "agroeco-mappack"},
+    "format_version": {"const": 1},
+    "pack_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
+    "region": {
+      "type": "object",
+      "required": ["id", "name"],
+      "properties": {"id": {"type": "string"}, "name": {"type": "string"}}
+    },
+    "inputs": {
+      "type": "object",
+      "required": ["parcel_shapes_sha256", "city_limits_sha256", "county_outline_sha256"],
+      "additionalProperties": false,
+      "properties": {
+        "parcel_shapes_sha256": {"$ref": "#/$defs/sha256"},
+        "city_limits_sha256": {"$ref": "#/$defs/sha256"},
+        "county_outline_sha256": {"$ref": "#/$defs/sha256"}
+      }
+    },
+    "crs": {"type": "string", "pattern": "^EPSG:\\d+$"},
+    "units": {"const": "m"},
+    "encoding": {"type": "string", "minLength": 1},
+    "size_budget_bytes": {"type": "integer", "minimum": 1},
+    "disclaimer": {"type": "string", "minLength": 1},
+    "sources": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/source"}},
+    "review_flags": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/reviewFlag"}},
+    "county_outline": {
+      "type": "object",
+      "required": ["geoid", "bbox", "rings", "rings_dropped", "prov"],
+      "additionalProperties": false,
+      "properties": {
+        "geoid": {"type": "string", "pattern": "^\\d{5}$"},
+        "bbox": {"$ref": "#/$defs/bbox"},
+        "rings": {"$ref": "#/$defs/rings"},
+        "rings_dropped": {"type": "integer", "minimum": 0},
+        "prov": {"$ref": "#/$defs/prov"}
+      }
+    },
+    "municipalities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "bbox", "rings", "prov"],
+        "additionalProperties": false,
+        "properties": {
+          "name": {"type": "string", "minLength": 1},
+          "bbox": {"$ref": "#/$defs/bbox"},
+          "rings": {"$ref": "#/$defs/rings"},
+          "prov": {"$ref": "#/$defs/prov"}
+        }
+      }
+    },
+    "eligibility_rules": {
+      "type": "object",
+      "required": [
+        "basis", "include", "agricultural_use_code_range", "min_selectable_acres", "exclude_municipalities",
+        "review_flag", "prov"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "basis": {"enum": ["interim_land_use"]},
+        "include": {"enum": ["selectable_only"]},
+        "agricultural_use_code_range": {
+          "type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "integer", "minimum": 0, "maximum": 99}
+        },
+        "min_selectable_acres": {"type": "number", "minimum": 0},
+        "exclude_municipalities": {"type": "boolean"},
+        "review_flag": {"type": "string"},
+        "prov": {"$ref": "#/$defs/prov"}
+      }
+    },
+    "parcels": {
+      "type": "object",
+      "required": ["count", "tolerance_m", "order", "parcels_in_extract", "excluded", "prov", "items"],
+      "additionalProperties": false,
+      "properties": {
+        "count": {"type": "integer", "minimum": 1},
+        "tolerance_m": {"type": "number", "minimum": 0},
+        "order": {"type": "string"},
+        "parcels_in_extract": {"type": "integer", "minimum": 0},
+        "excluded": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}},
+        "prov": {"$ref": "#/$defs/prov"},
+        "items": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/parcel"}}
+      }
+    }
+  },
+  "$defs": {
+    "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "prov": {
+      "type": "object",
+      "required": ["sources", "loc"],
+      "properties": {
+        "sources": {"type": "array", "minItems": 1, "items": {"type": "string"}},
+        "loc": {"type": "string", "minLength": 1},
+        "method": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "source": {
+      "type": "object",
+      "required": ["id", "title", "url", "license", "accessed", "kind"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "kind": {"enum": ["manual", "fetched", "reference", "project"]}
+      }
+    },
+    "reviewFlag": {
+      "type": "object",
+      "required": ["id", "title", "status", "current_default"],
+      "properties": {"status": {"enum": ["open", "resolved", "deferred"]}}
+    },
+    "bbox": {
+      "description": "[min x, min y, max x, max y] of the stored (simplified) rings, whole metres.",
+      "type": "array", "minItems": 4, "maxItems": 4, "items": {"type": "integer"}
+    },
+    "ring": {
+      "description": "Delta-encoded closed ring: [x0, y0, dx1, dy1, ...]; at least 4 points.",
+      "type": "array", "minItems": 8, "items": {"type": "integer"}
+    },
+    "rings": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/ring"}},
+    "parcel": {
+      "type": "object",
+      "required": ["id", "acres", "dor_uc", "zoning", "bbox", "rings"],
+      "additionalProperties": false,
+      "properties": {
+        "id": {"type": "string", "pattern": "^P\\d{4,}$"},
+        "acres": {"type": "number", "exclusiveMinimum": 0},
+        "dor_uc": {"type": "string", "pattern": "^\\d{3}$"},
+        "zoning": {"type": "string", "minLength": 1},
+        "bbox": {"$ref": "#/$defs/bbox"},
+        "rings": {"$ref": "#/$defs/rings"}
+      }
+    }
+  }
+}

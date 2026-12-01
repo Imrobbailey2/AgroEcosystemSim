@@ -158,6 +158,12 @@
     "min_selectable_acres": 10,
     "measure_tolerances_m": [2, 5, 10, 20],
     "size_budget_bytes": 2000000,
+    "pack": {
+      "pack_version": "0.1.0",
+      "tolerance_m": 5,
+      "include": "selectable_only",
+      "disclaimer": "Parcel shapes are real Suwannee County boundaries (Florida Statewide Parcels, 2026), shown under made-up IDs. They are not real listings: no owner, address, sale or parcel ID is stored, and nothing here means a parcel is for sale or rent. Which parcels you may pick is provisional (land-use codes, not zoning)."
+    },
     "parcel_shapes": {
       "source": "fgio-fl-statewide-parcels",
       "url": "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0",

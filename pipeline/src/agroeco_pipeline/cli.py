@@ -2,8 +2,8 @@
 
     agroeco-pipeline fetch --region suwannee [--only soils budgets weather parcels ers
                                                      city_limits county_outline parcel_shapes]
-    agroeco-pipeline build --region suwannee [--out PATH] [--check]
-    agroeco-pipeline validate PATH
+    agroeco-pipeline build --region suwannee [--map] [--out PATH] [--check]
+    agroeco-pipeline validate PATH          (data pack or map pack)
 """
 
 from __future__ import annotations
@@ -37,6 +37,8 @@ def build_parser() -> argparse.ArgumentParser:
 
     build = sub.add_parser("build", help="Build and validate a region data pack (offline).")
     build.add_argument("--region", required=True, choices=KNOWN_REGIONS)
+    build.add_argument("--map", action="store_true",
+                       help="Build the county map pack (data/packs/<region>-map-v<version>.json) instead.")
     build.add_argument("--out", type=Path, help="Output path (default: data/packs/<region>-v<version>.json)")
     build.add_argument("--check", action="store_true",
                        help="Fail if the committed pack differs from a fresh build.")
@@ -47,20 +49,26 @@ def build_parser() -> argparse.ArgumentParser:
 
 
 def _cmd_build(args: argparse.Namespace) -> int:
-    from agroeco_pipeline.build import run_build
+    if args.map:
+        from agroeco_pipeline.mappack import run_map_build as run
+        pattern, flag, what = f"{args.region}-map-v*.json", " --map", "map pack"
+    else:
+        from agroeco_pipeline.build import run_build as run
+        pattern, flag, what = f"{args.region}-v*.json", "", "pack"
 
     if not args.check:
-        path = run_build(args.region, args.out)
-        print(f"Built {path}")
+        path = run(args.region, args.out)
+        print(f"Built {path} ({path.stat().st_size:,} bytes)")
         return 0
-    committed = args.out or next(iter(sorted(packs_dir().glob(f"{args.region}-v*.json"))), None)
+    committed = args.out or next(iter(sorted(packs_dir().glob(pattern))), None)
     if committed is None or not committed.exists():
-        print(f"No committed pack for {args.region} to compare.", file=sys.stderr)
+        print(f"No committed {what} for {args.region} to compare; run "
+              f"`agroeco-pipeline build --region {args.region}{flag}`.", file=sys.stderr)
         return 1
     with tempfile.TemporaryDirectory() as tmp:
-        fresh = run_build(args.region, Path(tmp) / "pack.json")
+        fresh = run(args.region, Path(tmp) / "pack.json")
         if fresh.read_bytes() != committed.read_bytes():
-            print(f"{committed} is out of date; run `agroeco-pipeline build --region {args.region}`.",
+            print(f"{committed} is out of date; run `agroeco-pipeline build --region {args.region}{flag}`.",
                   file=sys.stderr)
             return 1
     print(f"{committed} matches a fresh build.")
@@ -79,10 +87,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             return 0
         if args.command == "build":
             return _cmd_build(args)
-        from agroeco_pipeline.validate import validate_pack
+        from agroeco_pipeline.validate import validate_map_pack, validate_pack
 
         pack = json.loads(args.path.read_text(encoding="utf-8"))
-        problems = validate_pack(pack)
+        is_map = isinstance(pack, dict) and pack.get("format") == "agroeco-mappack"
+        problems = validate_map_pack(pack) if is_map else validate_pack(pack)
         for p in problems:
             print(p, file=sys.stderr)
         print(f"{args.path}: {'OK' if not problems else f'{len(problems)} problem(s)'}")
