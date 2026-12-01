@@ -1,3 +1,4 @@
+// @vitest-environment node
 /**
  * The committed Suwannee map pack loads in the engine and agrees with the
  * pipeline: every parcel is selectable, the stored bbox matches the rings, and
