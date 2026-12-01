@@ -1,0 +1,75 @@
+name: Generate npm lockfiles
+
+# Manually started. Resolves the npm dependencies of game/ and
+# spikes/scorm-roundtrip/ into package-lock.json (no install scripts run, no
+# node_modules kept) and pushes the lockfiles to a new deps/lockfiles-<run id>
+# branch for review as a PR. Once lockfiles are committed, CI and the Pages
+# build use `npm ci`, so every run installs exactly the locked versions.
+# Run it again whenever dependencies in package.json change.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lockfiles
+  cancel-in-progress: false
+
+jobs:
+  lockfiles:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Resolve lockfiles
+        shell: bash
+        run: |
+          set -euo pipefail
+          for dir in game spikes/scorm-roundtrip; do
+            echo "::group::$dir"
+            (cd "$dir" && npm install --package-lock-only --ignore-scripts --no-audit --no-fund)
+            echo "::endgroup::"
+          done
+      - name: Report resolved Playwright versions
+        shell: bash
+        run: |
+          {
+            echo "### Resolved Playwright packages (game/)"
+            echo ""
+            echo '```'
+            node -e '
+              const lock = require("./game/package-lock.json");
+              for (const [path, info] of Object.entries(lock.packages)) {
+                if (/(^|\/)(playwright|playwright-core|@playwright\/test|@axe-core\/playwright)$/.test(path)) {
+                  console.log(`${path}  ${info.version}`);
+                }
+              }'
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Push lockfile branch
+        env:
+          BRANCH: deps/lockfiles-${{ github.run_id }}
+          BASE: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add game/package-lock.json spikes/scorm-roundtrip/package-lock.json
+          if git diff --cached --quiet; then
+            echo "::notice::Lockfiles unchanged."
+            exit 0
+          fi
+          git commit -m "deps: generate npm lockfiles (run ${{ github.run_id }})"
+          git push origin "$BRANCH"
+          {
+            echo "### Lockfile branch pushed"
+            echo ""
+            echo "Open a pull request from \`$BRANCH\` into \`$BASE\`. CI on that PR is the first run with these exact versions."
+          } >> "$GITHUB_STEP_SUMMARY"
