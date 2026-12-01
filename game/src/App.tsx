@@ -1,8 +1,16 @@
 /**
- * Placeholder shell for Increment 0. Establishes the accessible page
- * structure (skip link, landmarks, single h1) that later screens reuse.
+ * Page shell: skip link, landmarks and a single h1, with the county map
+ * screen as the main content (Increment 3).
  */
-export function App() {
+import { MapScreen } from './ui/map/MapScreen';
+import type { PackLoader } from './ui/map/loadPack';
+
+interface Props {
+  /** Map pack loader; tests pass a small fixture. Defaults to the bundled Suwannee pack. */
+  readonly loadPack?: PackLoader;
+}
+
+export function App({ loadPack }: Props = {}) {
   return (
     <>
       <a class="skip-link" href="#main">
@@ -14,24 +22,15 @@ export function App() {
       <main id="main" tabIndex={-1}>
         <h1>Florida Agroecosystem Farm Simulator</h1>
         <p>
-          A farm management game about soils, water, crops and money in Florida,
-          starting with a corn farm in the Suwannee Valley.
+          A farm management game about soils, water, crops and money in Florida, starting in Suwannee County. Begin by
+          choosing the parcel of land you will farm.
         </p>
-        <section aria-labelledby="status-heading">
-          <h2 id="status-heading">Project status</h2>
-          <p>
-            This is a placeholder page. The first playable version is under
-            development.
-          </p>
-        </section>
+        <MapScreen loadPack={loadPack} />
       </main>
       <footer class="site-footer">
         <p>
           Source code under the MIT License.{' '}
-          <a href="https://github.com/Imrobbailey2/AgroEcosystemSim">
-            View the project on GitHub
-          </a>
-          .
+          <a href="https://github.com/Imrobbailey2/AgroEcosystemSim">View the project on GitHub</a>.
         </p>
       </footer>
     </>
