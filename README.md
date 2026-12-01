@@ -8,7 +8,7 @@ and money in Florida. It is packaged as SCORM 2004 3rd Edition for Canvas.
 
 **Live build:** https://imrobbailey2.github.io/AgroEcosystemSim/
 
-> Status: **Increment 2 (Data pack v0) and Increment 2b (owned-land costs and land appreciation) complete and signed off** (2026-11-06 and 2026-11-13; see [docs/increment-2-spot-check.md](docs/increment-2-spot-check.md) and [docs/increment-2b-owned-land-costs.md](docs/increment-2b-owned-land-costs.md)). Increment 1 (Canvas round trip) passed. Next: **Increment 3**, the UI-free game engine that consumes `data/packs/suwannee-v0.1.0.json` (Basic mode end to end, with a basic/advanced mode switch from the start). The live page is a placeholder.
+> Status: **Increment 3 (Suwannee County map and parcel selection) complete, spot-check pending** (2026-12-01; see [docs/increment-3-county-map.md](docs/increment-3-county-map.md) and [docs/increment-3-spot-check.md](docs/increment-3-spot-check.md)). The live page opens on the county map: players choose one farm parcel from the 2026 Florida Statewide Parcels, shown under made-up IDs. Eligibility is provisional (land-use codes, not zoning) until the county zoning layer is obtained. Increments 1 (Canvas round trip), 2 (Data pack v0) and 2b (owned-land costs) are complete and signed off ([docs/increment-2-spot-check.md](docs/increment-2-spot-check.md), [docs/increment-2b-owned-land-costs.md](docs/increment-2b-owned-land-costs.md)).
 
 ## First playable version (planned)
 
@@ -22,10 +22,10 @@ through Canvas. Every screen works from the keyboard.
 
 | Path | Contents |
 |---|---|
-| `game/` | Vite, TypeScript and Preact browser game. `src/engine/` holds UI-free simulation logic. |
+| `game/` | Vite, TypeScript and Preact browser game. `src/engine/` holds UI-free game logic (map pack loader, parcel eligibility, geometry, state and replay); `src/ui/map/` is the county map screen. |
 | `pipeline/` | Python 3.11+ data-pack builder (`agroeco-pipeline`), tested with pytest. See [pipeline/README.md](pipeline/README.md). |
 | `schemas/` | JSON Schemas shared by the game and the pipeline. |
-| `data/packs/` | Built, cited data packs consumed by the game. |
+| `data/packs/` | Built, cited data packs consumed by the game: `suwannee-v0.1.0.json` (soils, weather, budgets) and `suwannee-map-v0.1.0.json` (county map, under 2 MB). |
 | `scripts/` | Repository tooling, including the forbidden-data guard. |
 | `spikes/scorm-roundtrip/` | Increment 1 SCORM 2004 Canvas save/resume/score test package. |
 | `docs/` | Test checklists and project notes. |

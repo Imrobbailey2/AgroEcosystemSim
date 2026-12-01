@@ -1,17 +1,28 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-test('placeholder page has no serious or critical axe violations', async ({ page }) => {
+async function blockingViolations(page: Page) {
+  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  return results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
+}
+
+test('map screen has no serious or critical axe violations', async ({ page }) => {
   await page.goto('/');
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+  await expect(page.getByText(/Showing 1-50 of/)).toBeVisible({ timeout: 30_000 });
 
-  const results = await new AxeBuilder({ page })
-    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
-    .analyze();
+  const blocking = await blockingViolations(page);
+  expect(blocking, JSON.stringify(blocking, null, 2)).toEqual([]);
+});
 
-  const blocking = results.violations.filter(
-    (v) => v.impact === 'serious' || v.impact === 'critical',
-  );
+test('map screen with a parcel selected and shown has no serious or critical axe violations', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText(/Showing 1-50 of/)).toBeVisible({ timeout: 30_000 });
+  await page.getByRole('button', { name: 'Details for P0001' }).click();
+  await page.getByRole('button', { name: 'Select P0001 as your farm' }).click();
+  await expect(page.getByText('This parcel is your farm.')).toBeVisible();
+
+  const blocking = await blockingViolations(page);
   expect(blocking, JSON.stringify(blocking, null, 2)).toEqual([]);
 });
 

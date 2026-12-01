@@ -85,6 +85,16 @@ jobs:
           else
             echo "::notice::No fetched data yet. Run the 'Fetch sources' workflow to create it."
           fi
+      - name: Map pack is reproducible, valid and within the size budget
+        shell: bash
+        run: |
+          if [ -f pipeline/sources/extracted/suwannee/parcel_shapes.json ]; then
+            agroeco-pipeline build --region suwannee --map --check
+            agroeco-pipeline validate data/packs/suwannee-map-v0.1.0.json
+            echo "Map pack: $(wc -c < data/packs/suwannee-map-v0.1.0.json) bytes"
+          else
+            echo "::notice::No county map extracts yet. Run 'Fetch sources' with only = map."
+          fi
 
   scorm-spike:
     name: SCORM round-trip spike (build, test, package)

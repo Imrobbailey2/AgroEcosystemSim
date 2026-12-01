@@ -10,6 +10,12 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     sourcemap: true,
+    // The county map pack (about 1 MB) is its own chunk, loaded when the map opens.
+    chunkSizeWarningLimit: 1500,
+  },
+  server: {
+    // The map pack lives in data/packs/ at the repository root, outside game/.
+    fs: { allow: ['..'] },
   },
   test: {
     environment: 'jsdom',
