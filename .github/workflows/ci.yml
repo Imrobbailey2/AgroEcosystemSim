@@ -37,9 +37,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-      # TODO: switch to `npm ci` once game/package-lock.json is committed.
+          cache: npm
+          cache-dependency-path: game/package-lock.json
+      # npm ci installs exactly the versions in package-lock.json and fails if
+      # it disagrees with package.json. Update the lockfile with the "Generate
+      # npm lockfiles" workflow or a Dependabot PR.
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Lint (ESLint + jsx-a11y)
         run: npm run lint
       - name: Unit tests (Vitest)
@@ -108,8 +112,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: spikes/scorm-roundtrip/package-lock.json
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: npm ci --no-audit --no-fund
       - name: Unit tests (payload, packager)
         run: npm test
       - name: Build (tsc + Vite)
