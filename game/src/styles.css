@@ -12,7 +12,7 @@ body {
 .site-header,
 main,
 .site-footer {
-  max-width: 48rem;
+  max-width: 72rem;
   margin: 0 auto;
   padding: 1rem;
 }
@@ -49,4 +49,270 @@ a {
 .site-footer {
   border-top: 1px solid #c4c4c4;
   font-size: 0.9rem;
+}
+
+button {
+  font: inherit;
+  padding: 0.35rem 0.75rem;
+  border: 1px solid #1f5130;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #1f5130;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #e8f1ea;
+}
+
+button:disabled {
+  border-color: #767676;
+  color: #595959;
+  cursor: not-allowed;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Map screen (Increment 3) */
+
+.disclaimer {
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid #9e6c00;
+  background: #fff8e6;
+}
+
+.announcement:empty {
+  display: none;
+}
+
+.announcement {
+  padding: 0.5rem 0.75rem;
+  border: 2px solid #1f5130;
+  border-radius: 4px;
+}
+
+.map-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 50rem) {
+  .map-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.county-map {
+  margin: 0;
+}
+
+.map-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.map-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  border: 1px solid #767676;
+  background: #eef4f8;
+}
+
+.map-svg path {
+  fill-rule: evenodd;
+  vector-effect: non-scaling-stroke;
+}
+
+.map-county {
+  fill: #fbfbf6;
+  stroke: #4d4d4d;
+  stroke-width: 1.5px;
+}
+
+.map-city {
+  fill: #d4d4d4;
+  stroke: #595959;
+  stroke-width: 1px;
+}
+
+.map-city-label {
+  font-size: 1400px;
+  font-weight: 700;
+  fill: #333333;
+  text-anchor: middle;
+  pointer-events: none;
+}
+
+.map-parcels path {
+  fill: #b9d7a8;
+  stroke: #2f6b3a;
+  stroke-width: 0.5px;
+  cursor: pointer;
+}
+
+.map-parcels path:hover {
+  fill: #8fbf7a;
+}
+
+.map-selected {
+  stroke: #000000;
+  stroke-width: 4px;
+  pointer-events: none;
+}
+
+.map-details {
+  fill: none;
+  stroke: #0b4f8a;
+  stroke-width: 3px;
+  stroke-dasharray: 6 4;
+  pointer-events: none;
+}
+
+.hatch-bg {
+  fill: #f2c14e;
+}
+
+.map-svg .hatch-line {
+  fill: none;
+  stroke: #1b1b1b;
+  stroke-width: 12px;
+  vector-effect: none;
+}
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.swatch {
+  display: inline-block;
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 1px solid #2f6b3a;
+}
+
+.swatch-parcel {
+  background: #b9d7a8;
+}
+
+.swatch-selected {
+  border: 3px solid #000000;
+  background: repeating-linear-gradient(45deg, #f2c14e 0 4px, #1b1b1b 4px 6px);
+}
+
+.swatch-details {
+  border: 2px dashed #0b4f8a;
+  background: transparent;
+}
+
+.swatch-city {
+  border-color: #595959;
+  background: #d4d4d4;
+}
+
+.parcel-details {
+  padding: 0.75rem;
+  border: 1px solid #c4c4c4;
+  border-radius: 4px;
+}
+
+.parcel-details h3 {
+  margin-top: 0;
+}
+
+.details-list {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.25rem 0.75rem;
+}
+
+.details-list dt {
+  font-weight: 700;
+}
+
+.details-list dd {
+  margin: 0;
+}
+
+.your-farm,
+.your-farm-tag {
+  font-weight: 700;
+  color: #1f5130;
+}
+
+.parcel-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+}
+
+.field input,
+.field select {
+  font: inherit;
+  padding: 0.25rem;
+  border: 1px solid #767676;
+  border-radius: 4px;
+}
+
+.parcel-results {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.parcel-results li {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.5rem;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.parcel-results li.is-selected {
+  border-left: 6px solid #000000;
+  background: #fff3d1;
+}
+
+.parcel-actions {
+  display: inline-flex;
+  gap: 0.25rem;
+}
+
+.list-pages {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.75rem;
 }
