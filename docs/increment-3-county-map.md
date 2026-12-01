@@ -1,7 +1,7 @@
 # Increment 3: county map and parcel selection (design note)
 
-Status: **requirements, architecture and plan approved 2026-11-16; step 0
-(docs) done; step 1 (map fetch steps) in progress.** Branch `inc3-county-map`.
+Status: **requirements, architecture and plan approved 2026-11-16; steps 0
+(docs) and 1 (map fetch steps) done; step 2 (map pack build) in progress.** Branch `inc3-county-map`.
 
 ## Decisions (project owner)
 
@@ -13,6 +13,7 @@ Status: **requirements, architecture and plan approved 2026-11-16; step 0
 | 2026-11-16 | Until the county zoning layer is obtained, eligibility uses DOR land-use codes (agricultural 050-069 selectable), flagged in the review register as `parcel-eligibility-interim`. |
 | 2026-11-16 | Kevin Athearn and Zachary Brym consultations deferred to the end (`docs/deferred-items.md`). |
 | 2026-11-16 | Architecture approved with: shapely 2.x (pinned) in the pipeline; a separate map pack file; minimum selectable parcel 10 acres, stored in the pack. |
+| 2026-12-01 | Step 1 measurements reviewed (Fetch sources run 43919871191, `map_measurements.json`). Simplification tolerance **5 m** (77 rings dropped; 2 m saves little, 10 m drops 304). The map pack holds **selectable parcels only** (5,978 parcels, about 1,196,325 bytes at 5 m) plus the county outline and the Live Oak and Branford city limits as background. Drawing all 32,124 parcels does not fit the 2,000,000-byte budget at any measured tolerance (5,769,533-5,980,284 bytes). |
 
 ## Background: where farming is allowed in Suwannee County
 
@@ -53,8 +54,8 @@ then the interim land-use-code rule applies.
 | F1 | Parcel boundaries fetch from the 2026 Florida Statewide Parcels layer, requesting only the shape, `DOR_UC` and `LND_SQFOOT` | Must | Saved file has no owner, address, legal-description, parcel-ID or alternate-key fields; a test shows the code refuses them even if configured; every page hashed in `fetch-lock.json` |
 | F2 | Anonymized IDs P0001... in a fixed order (centroid, then area) | Must | Two builds give byte-identical IDs and pack; no real parcel ID in the pack |
 | F3 | Zoning district on each parcel, with a cited source (interim: `unknown`, eligibility from land-use code) | Must | Every parcel has a district or `unknown`; source listed in `sources.json` |
-| F4 | Selection rules in the engine. Interim: land-use codes 050-069 selectable; inside Live Oak or Branford, other codes, or under 10 acres blocked. With zoning: A-1/A-2 selectable; ESA-1/ESA-2 selectable as "non-intensive only"; CSV, residential, commercial, industrial, municipal, unknown blocked | Must | A blocked parcel is rejected with a reason; a restricted parcel is accepted and flagged |
-| F5 | County map: outline, parcels shaded by eligibility, pan and zoom, details on click | Must | Selectable and blocked parcels differ by more than colour |
+| F4 | Selection rules in the pack build and, as a second check, in the engine. Only selectable parcels are written to the map pack (decision 2026-12-01). Interim: land-use codes 050-069 selectable; inside Live Oak or Branford, other codes, or under 10 acres blocked. With zoning: A-1/A-2 selectable; ESA-1/ESA-2 selectable as "non-intensive only"; CSV, residential, commercial, industrial, municipal, unknown blocked | Must | No blocked parcel is in the map pack; the engine still rejects a blocked parcel with a reason; a restricted parcel is accepted and flagged |
+| F5 | County map: outline, city limits as background, selectable parcels, pan and zoom, details on click | Must | Selected and unselected parcels (and restricted parcels, once zoning is added) differ by more than colour |
 | F6 | Keyboard and screen-reader alternative: filterable parcel list | Must | Find, inspect and select a parcel by keyboard alone; axe reports no serious or critical issues |
 | F7 | Selection recorded as a decision in the UI-free engine | Must | Replaying a log gives an identical state; invalid selections never enter the state |
 | F8 | Soil map units per parcel with area shares | Should | Shares sum to 100% +/- 1% |
@@ -75,8 +76,10 @@ generator; SCORM saving; other counties; parcels inside Live Oak and Branford;
 owner and sale information (never shown or stored).
 
 **Open assumptions:** ESA parcels selectable but non-intensive only; 10-acre
-gameplay minimum (the LDR sets lot minimums for dwellings, not farm use);
-unselectable parcels are still drawn as context.
+gameplay minimum (the LDR sets lot minimums for dwellings, not farm use).
+Unselectable parcels are not drawn (decision 2026-12-01, replacing the earlier
+assumption that they would be drawn as context); when zoning replaces the
+interim rule the selectable set, and so the pack size, must be re-measured.
 
 ## Architecture
 
@@ -103,7 +106,7 @@ flowchart LR
 | `mapdata.py` / `arcgis.py` (fetch step `parcel_shapes`) | Server-side projection to EPSG:3086; requests geometry, `DOR_UC`, `LND_SQFOOT` only; reuses `FORBIDDEN_FIELD_PREFIXES`; strips object IDs |
 | `city_limits`, `county_outline` fetch | City limits from Census TIGERweb Incorporated Places (January 1, 2026; Live Oak and Branford, state 12); county outline from TIGERweb Counties (GEOID 12121). The FGDL/FDOT city-limits layer first planned returned HTTP 403 to GitHub Actions (2026-11-16) |
 | `mapmeasure.py` | Size and interim-eligibility report (`map_measurements.json`) for the step 2 decisions |
-| `mappack.py` (new, step 2) | Douglas-Peucker simplification, whole-metre quantization, P0001... IDs, municipal tagging, eligibility rules, validation and privacy scan |
+| `mappack.py` (new, step 2) | Interim eligibility filter (selectable parcels only), Douglas-Peucker simplification at 5 m, whole-metre quantization, P0001... IDs, map pack size limit and privacy scan |
 | `schemas/mappack.schema.json` (new) | Map pack format |
 | `engine/mappack.ts` | Typed loader with runtime checks |
 | `engine/eligibility.ts` | `evaluate(parcel, rules)` -> selectable / restricted / blocked with reasons; rules are data |
@@ -114,14 +117,16 @@ flowchart LR
 Map pack: header (`schema_version`, `region`, `crs`, `units`, `sources`,
 `review_flags`), `county_outline`, `municipalities`, `land_use_categories`,
 `eligibility_rules` (`basis: interim_land_use`, `min_selectable_acres: 10`),
-`parcels.items[]` (`id`, `acres`, `dor_uc`, `zoning`, `in_municipality`,
-`bbox`, delta-encoded integer-metre rings) with collection-level `prov`.
+`parcels.items[]` (`id`, `acres`, `dor_uc`, `zoning`, `bbox`, delta-encoded
+integer-metre rings) with collection-level `prov`. Only selectable parcels are
+included, so no parcel is inside a municipality and `in_municipality` is not
+stored.
 
 ### Risks
 
 | Risk | Mitigation |
 |---|---|
-| Full county over 2 MB | Measure in step 1; stronger simplification; merge small blocked parcels into background shapes |
+| Full county over 2 MB | Measured in step 1: all parcels about 5.9 MB at every tolerance. Resolved 2026-12-01: selectable parcels only (about 1.2 MB at 5 m); CI size check |
 | Slivers between simplified neighbours | Tolerance 5 m or less; shared-edge simplification later if needed |
 | City limits as of January 1, 2026 (Census) | Review flag; replace with county or city data if annexations matter |
 | Land-use codes are not zoning | Approved interim rule; review flag; shown to the player as provisional eligibility |
@@ -133,8 +138,8 @@ Map pack: header (`schema_version`, `region`, `crs`, `units`, `sources`,
 | # | Step | Status |
 |---|---|---|
 | 0 | Docs: this note, `project-principles.md`, `deferred-items.md` | Done |
-| 1 | Fetch steps `parcel_shapes`, `city_limits`, `county_outline`; size measurement report; review item `parcel-eligibility-interim` (with the new sources registered). Project owner runs Fetch sources once, which also rebuilds the main pack with the new review item | In progress (PR #22) |
-| 2 | Map pack build, schema, validation, privacy scan, CI size limit | |
+| 1 | Fetch steps `parcel_shapes`, `city_limits`, `county_outline`; size measurement report; review item `parcel-eligibility-interim` (with the new sources registered). Project owner runs Fetch sources once, which also rebuilds the main pack with the new review item | Done (PR #22; run 43919871191) |
+| 2 | Map pack build, schema, validation, privacy scan, CI size limit | In progress |
 | 3 | Engine: loader, eligibility, geometry, state and replay | |
 | 4 | Map screen: SVG map, list, details, disclaimer; axe; offline test | |
 | 5 | Spot-check, README status, merge to `main` | |
