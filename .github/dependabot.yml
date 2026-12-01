@@ -1,0 +1,80 @@
+# Dependabot version updates (project-owner decisions 2026-12-01).
+#
+# Once a month Dependabot opens grouped pull requests. CI tests each PR;
+# nothing merges without review. Security updates are separate and arrive
+# whenever an advisory is published (if enabled in repository settings).
+
+version: 2
+updates:
+  # npm: package.json and package-lock.json in game/ and the SCORM spike.
+  # Playwright and @axe-core/playwright are grouped so their playwright-core
+  # versions move in step (see PR #29). Major versions get their own PR so
+  # breaking changes can be reviewed one at a time.
+  - package-ecosystem: npm
+    directories:
+      - /game
+      - /spikes/scorm-roundtrip
+    schedule:
+      interval: monthly
+      time: "09:00"
+      timezone: America/New_York
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: deps
+      prefix-development: deps-dev
+    labels:
+      - dependencies
+    groups:
+      playwright:
+        patterns:
+          - "playwright"
+          - "playwright-core"
+          - "@playwright/*"
+          - "@axe-core/playwright"
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
+
+  # GitHub Actions used in .github/workflows/ (checkout, setup-node,
+  # setup-python, upload-artifact, Pages actions and so on).
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+      time: "09:00"
+      timezone: America/New_York
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: ci
+    labels:
+      - dependencies
+    groups:
+      actions:
+        patterns:
+          - "*"
+
+  # Pipeline Python dependencies (pipeline/pyproject.toml).
+  # shapely is pinned on purpose: map simplification must stay byte-stable so
+  # `agroeco-pipeline build --map --check` reproduces the committed map pack
+  # (Increment 3 architecture, approved 2026-11-16). Upgrade it deliberately,
+  # together with a map pack rebuild, never through Dependabot.
+  - package-ecosystem: pip
+    directory: /pipeline
+    schedule:
+      interval: monthly
+      time: "09:00"
+      timezone: America/New_York
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: deps
+      prefix-development: deps-dev
+    labels:
+      - dependencies
+    ignore:
+      - dependency-name: shapely
+    groups:
+      python-minor-and-patch:
+        update-types:
+          - minor
+          - patch
