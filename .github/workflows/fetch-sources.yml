@@ -22,6 +22,11 @@ on:
         description: "Steps to run. Leave EMPTY to run all. Or type any of: soils budgets weather parcels ers city_limits county_outline parcel_shapes (map = the last three)"
         required: false
         default: ""
+      build_only:
+        description: "Skip downloading; rebuild the data pack and county map pack from the committed extracts"
+        required: false
+        default: false
+        type: boolean
 
 permissions:
   contents: write
@@ -33,7 +38,8 @@ concurrency:
 jobs:
   fetch:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    # The parcel_shapes download alone took over 30 minutes on 2026-12-01 (run 46691739405).
+    timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -58,7 +64,13 @@ jobs:
           picked="$(echo $picked)"  # one line, space-separated
           echo "steps=$picked" >> "$GITHUB_OUTPUT"
           echo "Fetch steps: ${picked:-all (soils budgets weather parcels ers city_limits county_outline parcel_shapes)}" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Build only (no downloads)
+        if: ${{ inputs.build_only }}
+        shell: bash
+        run: |
+          echo "Build only - no sources downloaded; packs rebuilt from the committed extracts." | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Fetch and extract
+        if: ${{ !inputs.build_only }}
         env:
           REGION: ${{ inputs.region }}
           ONLY: ${{ steps.only.outputs.steps }}
@@ -119,6 +131,7 @@ jobs:
           REGION: ${{ inputs.region }}
           BRANCH: data/fetch-${{ github.run_id }}
           BASE: ${{ github.ref_name }}
+          BUILD_ONLY: ${{ inputs.build_only }}
         shell: bash
         run: |
           set -euo pipefail
@@ -130,7 +143,11 @@ jobs:
             echo "::notice::No changes from this fetch."
             exit 0
           fi
-          git commit -m "data: fetch $REGION sources (run ${{ github.run_id }})"
+          if [ "$BUILD_ONLY" = "true" ]; then
+            git commit -m "data: rebuild $REGION packs from committed extracts (run ${{ github.run_id }})"
+          else
+            git commit -m "data: fetch $REGION sources (run ${{ github.run_id }})"
+          fi
           git push origin "$BRANCH"
           {
             echo "### Data branch pushed"
