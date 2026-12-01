@@ -4,7 +4,8 @@ name: Fetch sources
 # Florida statewide parcel values (aggregates only), USDA ERS corn cost lines
 # and the county map extracts (parcel shapes with land-use code and area only,
 # city limits, county outline), writes citable extracts plus a checksum lock,
-# rebuilds the data pack, and pushes everything to a new data/fetch-<run id>
+# rebuilds the data pack and the county map pack (selectable parcels only),
+# and pushes everything to a new data/fetch-<run id>
 # branch for review as a PR. Copyrighted raw files (budget workbooks) are never
 # committed; owner names, addresses and parcel IDs are never requested.
 
@@ -90,6 +91,27 @@ jobs:
           REGION: ${{ inputs.region }}
         shell: bash
         run: bash scripts/annotate-errors.sh agroeco-pipeline build --region "$REGION"
+      - name: Build and validate county map pack
+        env:
+          REGION: ${{ inputs.region }}
+        shell: bash
+        run: |
+          set -uo pipefail
+          if [ ! -f "pipeline/sources/extracted/$REGION/parcel_shapes.json" ]; then
+            echo "::notice::No county map extracts; map pack not built (run with only = map)."
+            exit 0
+          fi
+          bash scripts/annotate-errors.sh agroeco-pipeline build --region "$REGION" --map || exit $?
+          python - "$REGION" >> "$GITHUB_STEP_SUMMARY" <<'PY'
+          import json, pathlib, sys
+          path = sorted(pathlib.Path("data/packs").glob(f"{sys.argv[1]}-map-v*.json"))[-1]
+          pack = json.loads(path.read_text())
+          size, budget = path.stat().st_size, pack["size_budget_bytes"]
+          print(f"### County map pack\n\n`{path}`: {size:,} bytes of {budget:,} "
+                f"({100 * size / budget:.1f}%), {pack['parcels']['count']:,} selectable parcels, "
+                f"tolerance {pack['parcels']['tolerance_m']:g} m.\n")
+          print("Left out: " + ", ".join(f"{k} {v:,}" for k, v in pack["parcels"]["excluded"].items()))
+          PY
       - name: Data guard
         run: python scripts/check_forbidden.py
       - name: Push data branch
