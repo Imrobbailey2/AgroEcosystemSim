@@ -1,8 +1,19 @@
 import { expect, test, type Page } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
+/**
+ * The page type AxeBuilder expects. @axe-core/playwright types it with its own
+ * copy of playwright-core; without a lockfile npm can install a second copy for
+ * @playwright/test, giving two identical but incompatible Page types
+ * (dequelabs/axe-core-npm#1279). The object at runtime is the same.
+ */
+type AxePage = ConstructorParameters<typeof AxeBuilder>[0]['page'];
+
 async function blockingViolations(page: Page) {
-  const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  const axePage = page as unknown as AxePage;
+  const results = await new AxeBuilder({ page: axePage })
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa'])
+    .analyze();
   return results.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical');
 }
 
