@@ -1,7 +1,7 @@
 # Increment 3: county map and parcel selection (design note)
 
 Status: **requirements, architecture and plan approved 2026-11-16; steps 0
-(docs), 1 (map fetch steps) and 2 (map pack build) done; step 3 (engine) in progress.** Branch `inc3-county-map`.
+(docs), 1 (map fetch steps), 2 (map pack build) and 3 (engine) done; step 4 (map screen) in progress.** Branch `inc3-county-map`.
 
 ## Decisions (project owner)
 
@@ -15,6 +15,7 @@ Status: **requirements, architecture and plan approved 2026-11-16; steps 0
 | 2026-11-16 | Architecture approved with: shapely 2.x (pinned) in the pipeline; a separate map pack file; minimum selectable parcel 10 acres, stored in the pack. |
 | 2026-12-01 | Step 1 measurements reviewed (Fetch sources run 43919871191, `map_measurements.json`). Simplification tolerance **5 m** (77 rings dropped; 2 m saves little, 10 m drops 304). The map pack holds **selectable parcels only** (5,978 parcels, about 1,196,325 bytes at 5 m) plus the county outline and the Live Oak and Branford city limits as background. Drawing all 32,124 parcels does not fit the 2,000,000-byte budget at any measured tolerance (5,769,533-5,980,284 bytes). |
 | 2026-12-01 | The player selects **one parcel** for now. The engine keeps a list of selected parcels and a `maxParcels` limit (1 today, so a new selection replaces the old one) so multi-parcel farms can be added later without changing the state format. |
+| 2026-12-01 | The map screen replaces the placeholder home page: the page title and a short introduction stay, followed by the map screen. |
 
 ## Background: where farming is allowed in Suwannee County
 
@@ -144,8 +145,8 @@ stored.
 | 0 | Docs: this note, `project-principles.md`, `deferred-items.md` | Done |
 | 1 | Fetch steps `parcel_shapes`, `city_limits`, `county_outline`; size measurement report; review item `parcel-eligibility-interim` (with the new sources registered). Project owner runs Fetch sources once, which also rebuilds the main pack with the new review item | Done (PR #22; run 43919871191) |
 | 2 | Map pack build, schema, validation, privacy scan, CI size limit. Project owner runs Fetch sources (only = map) on the step branch to build the pack | Done (PR #24; map pack 1,056,666 bytes, build-only run 46704758238, PR #25) |
-| 3 | Engine: loader, eligibility, geometry, state and replay | In progress (branch `inc3-step3-engine`) |
-| 4 | Map screen: SVG map, list, details, disclaimer; axe; offline test | |
+| 3 | Engine: loader, eligibility, geometry, state and replay | Done (PR #26) |
+| 4 | Map screen: SVG map, list, details, disclaimer; axe; offline test | In progress (branch `inc3-step4-map-screen`) |
 | 5 | Spot-check, README status, merge to `main` | |
 
 The review item moved from step 0 to step 1: the pack embeds the register, so
