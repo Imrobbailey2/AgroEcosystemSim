@@ -1,13 +1,16 @@
-"""Format checks for data packs: JSON Schema plus provenance tracing."""
+"""Format checks for data packs and map packs: JSON Schema plus provenance tracing."""
 
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from agroeco_pipeline.common import read_json, schemas_dir
 
 # Top-level sections that describe the pack itself rather than data values.
 EXEMPT_TOP = {"format", "format_version", "pack_version", "region", "inputs", "sources", "review_flags"}
+# Map pack: the same, plus the header fields that describe the file format and limits.
+MAP_EXEMPT_TOP = EXEMPT_TOP | {"crs", "units", "encoding", "size_budget_bytes", "disclaimer"}
 
 
 def _walk(node: Any, path: str, covered: bool, known: set[str], problems: list[str]) -> None:
@@ -36,7 +39,7 @@ def _walk(node: Any, path: str, covered: bool, known: set[str], problems: list[s
             problems.append(f"{path} = {node} has no source (no prov on it or any parent)")
 
 
-def provenance_problems(pack: dict[str, Any]) -> list[str]:
+def provenance_problems(pack: dict[str, Any], exempt: set[str] = EXEMPT_TOP) -> list[str]:
     problems: list[str] = []
     sources = pack.get("sources") or []
     known = set()
@@ -47,7 +50,7 @@ def provenance_problems(pack: dict[str, Any]) -> list[str]:
             if not s.get(field):
                 problems.append(f"source {sid!r} lacks {field}")
     for key, value in pack.items():
-        if key in EXEMPT_TOP:
+        if key in exempt:
             continue
         _walk(value, key, False, known, problems)
     flag_ids = {f["id"] for f in pack.get("review_flags", [])}
@@ -67,12 +70,12 @@ def _check_flags(node: Any, flag_ids: set[str], problems: list[str], path: str =
             _check_flags(v, flag_ids, problems, f"{path}[{i}]")
 
 
-def schema_problems(pack: dict[str, Any]) -> list[str]:
+def schema_problems(pack: dict[str, Any], schema_file: str = "datapack.schema.json") -> list[str]:
     try:
         import jsonschema
     except ImportError:  # pragma: no cover - jsonschema is a declared dependency
         return ["jsonschema is not installed; run `pip install -e ./pipeline[dev]`"]
-    schema = read_json(schemas_dir() / "datapack.schema.json")
+    schema = read_json(schemas_dir() / schema_file)
     validator = jsonschema.Draft202012Validator(schema)
     return [
         f"schema: {'/'.join(str(p) for p in err.absolute_path) or '<root>'}: {err.message}"
@@ -215,4 +218,117 @@ def validate_pack(pack: dict[str, Any], use_schema: bool = True) -> list[str]:
     problems.extend(plausibility_problems(pack))
     if use_schema:
         problems.extend(schema_problems(pack))
+    return problems
+
+
+# --- Map packs (Increment 3) -------------------------------------------------
+
+# Key prefixes that must never appear anywhere in a map pack (personal or identifying
+# parcel data, or row IDs that could be joined back to the source layer).
+MAP_FORBIDDEN_KEY_PREFIXES = ("OWN_", "FIDU_", "PHY_ADDR", "PARCEL_ID", "S_LEGAL", "ALT_KEY", "STATE_PAR",
+                              "OBJECTID", "GLOBALID", "PARCELNO", "PIN")
+# Strings that look like a parcel number (e.g. 12-34-56-0000-0000-0000) or a long numeric key.
+PARCEL_ID_LIKE = re.compile(r"\d{2}-\d{2}-\d{2}-\d{3,}|(?<![A-Za-z0-9])\d{9,}(?![A-Za-z0-9])")
+# Sections holding citation text (titles, licences, review notes) or checksums, not parcel data.
+MAP_TEXT_SCAN_SKIP = {"sources", "review_flags", "inputs"}
+MAP_PARCEL_ID = re.compile(r"^P\d{4,}$")
+
+
+def map_privacy_problems(pack: dict[str, Any]) -> list[str]:
+    """Forbidden field names anywhere; parcel-ID-like strings outside citation text."""
+    from agroeco_pipeline.parcels import FORBIDDEN_FIELD_PREFIXES
+
+    prefixes = tuple(dict.fromkeys((*FORBIDDEN_FIELD_PREFIXES, *MAP_FORBIDDEN_KEY_PREFIXES)))
+    problems: list[str] = []
+
+    def walk(node: Any, path: str, scan_text: bool) -> None:
+        if isinstance(node, dict):
+            for key, value in node.items():
+                if str(key).upper().startswith(prefixes):
+                    problems.append(f"privacy: {path}.{key} is a forbidden field name")
+                walk(value, f"{path}.{key}", scan_text and not (path == "" and key in MAP_TEXT_SCAN_SKIP))
+        elif isinstance(node, list):
+            for i, value in enumerate(node):
+                walk(value, f"{path}[{i}]", scan_text)
+        elif isinstance(node, str) and scan_text and PARCEL_ID_LIKE.search(node):
+            problems.append(f"privacy: {path} contains a parcel-ID-like string")
+
+    walk(pack, "", True)
+    return problems
+
+
+def map_parcel_problems(pack: dict[str, Any]) -> list[str]:
+    """Every parcel is selectable under the pack's rules, numbered P0001... in order, with valid rings."""
+    from agroeco_pipeline.mappack import decode_ring, encoded_bbox, ring_area2
+
+    problems: list[str] = []
+    rules = pack.get("eligibility_rules") or {}
+    parcels = pack.get("parcels") or {}
+    items = parcels.get("items") or []
+    try:
+        lo, hi = rules["agricultural_use_code_range"]
+        min_acres = float(rules["min_selectable_acres"])
+    except (KeyError, TypeError, ValueError):
+        return ["eligibility_rules: agricultural_use_code_range and min_selectable_acres are required"]
+    if parcels.get("count") != len(items):
+        problems.append(f"parcels.count = {parcels.get('count')} but there are {len(items)} items")
+    width = max(4, len(str(len(items))))
+
+    def rings_ok(rings: Any, where: str) -> bool:
+        if not isinstance(rings, list) or not rings:
+            problems.append(f"{where}: no rings")
+            return False
+        for j, r in enumerate(rings):
+            if not isinstance(r, list) or len(r) < 8 or len(r) % 2 or not all(isinstance(v, int) for v in r):
+                problems.append(f"{where}.rings[{j}]: needs an even number (8 or more) of integers")
+                return False
+            if sum(r[2::2]) != 0 or sum(r[3::2]) != 0:
+                problems.append(f"{where}.rings[{j}]: ring is not closed (deltas do not sum to zero)")
+                return False
+            if ring_area2(decode_ring(r)) == 0:
+                problems.append(f"{where}.rings[{j}]: ring has zero area")
+                return False
+        return True
+
+    for name, node in [("county_outline", pack.get("county_outline") or {}),
+                       *((f"municipalities[{i}]", m) for i, m in enumerate(pack.get("municipalities") or []))]:
+        if rings_ok(node.get("rings"), name) and node.get("bbox") != encoded_bbox(node["rings"]):
+            problems.append(f"{name}.bbox does not match its rings")
+
+    for i, item in enumerate(items):
+        where = f"parcels.items[{i}]"
+        expected_id = f"P{i + 1:0{width}d}"
+        if item.get("id") != expected_id or not MAP_PARCEL_ID.match(str(item.get("id"))):
+            problems.append(f"{where}.id = {item.get('id')!r}, expected {expected_id!r}")
+        code = str(item.get("dor_uc", ""))
+        if not code.isdigit() or not lo <= int(code) <= hi:
+            problems.append(f"{where} ({item.get('id')}): land-use code {code!r} is not selectable")
+        acres = item.get("acres")
+        if not isinstance(acres, (int, float)) or acres < min_acres:
+            problems.append(f"{where} ({item.get('id')}): {acres} acres is under the {min_acres:g}-acre minimum")
+        if rings_ok(item.get("rings"), where) and item.get("bbox") != encoded_bbox(item["rings"]):
+            problems.append(f"{where}.bbox does not match its rings")
+    return problems
+
+
+def map_size_problems(pack: dict[str, Any]) -> list[str]:
+    from agroeco_pipeline.mappack import serialize
+
+    budget = pack.get("size_budget_bytes")
+    size = len(serialize(pack))
+    if not isinstance(budget, int) or isinstance(budget, bool):
+        return ["size_budget_bytes must be an integer"]
+    if size > budget:
+        return [f"map pack is {size:,} bytes, over the {budget:,}-byte budget (NF2)"]
+    return []
+
+
+def validate_map_pack(pack: dict[str, Any], use_schema: bool = True) -> list[str]:
+    """All map-pack checks: provenance, privacy, parcels and rings, size, schema."""
+    problems = provenance_problems(pack, MAP_EXEMPT_TOP)
+    problems.extend(map_privacy_problems(pack))
+    problems.extend(map_parcel_problems(pack))
+    problems.extend(map_size_problems(pack))
+    if use_schema:
+        problems.extend(schema_problems(pack, "mappack.schema.json"))
     return problems
