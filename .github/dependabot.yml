@@ -1,0 +1,38 @@
+# Dependabot version updates (project-owner decision 2026-12-01).
+#
+# Once a month Dependabot opens grouped pull requests that update
+# package.json and package-lock.json in game/ and spikes/scorm-roundtrip/.
+# CI tests each PR; nothing merges without review. Security updates are
+# separate and arrive whenever an advisory is published.
+#
+# Playwright and @axe-core/playwright are grouped together so their
+# playwright-core versions move in step (see PR #29). Major versions get
+# their own PR so breaking changes can be reviewed one at a time.
+
+version: 2
+updates:
+  - package-ecosystem: npm
+    directories:
+      - /game
+      - /spikes/scorm-roundtrip
+    schedule:
+      interval: monthly
+      time: "09:00"
+      timezone: America/New_York
+    open-pull-requests-limit: 5
+    commit-message:
+      prefix: deps
+      prefix-development: deps-dev
+    labels:
+      - dependencies
+    groups:
+      playwright:
+        patterns:
+          - "playwright"
+          - "playwright-core"
+          - "@playwright/*"
+          - "@axe-core/playwright"
+      minor-and-patch:
+        update-types:
+          - minor
+          - patch
