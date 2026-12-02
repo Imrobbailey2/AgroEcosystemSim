@@ -43,13 +43,13 @@ Device, browser and screen reader used:
 | 1 | Pass | Outline and acres match the appraiser's map (checked 2026-12-02) |
 | 2 | Pass | Outline and acres match the appraiser's map (checked 2026-12-02) |
 | 3 | Pass | Outline and acres match the appraiser's map (checked 2026-12-02) |
-| 4 | | |
+| 4 | Automated part: Pass. Manual part: pending | CI validates the committed pack with `map_privacy_problems` (run 46912620697, 2026-12-02): no forbidden field names (`OWN_`, `PHY_ADDR`, `PARCEL_ID`, `S_LEGAL`, `ALT_KEY`, `OBJECTID`, `PIN` and others) anywhere, no parcel-ID-like strings (`12-34-56-000...` or 9 or more digits) outside citation text, and every ID is `P` plus digits. Still to do by the project owner: look at the details panel, and search the pack for the real parcel numbers and owner names from rows 1-3 (the automated check does not know them) |
 | 5 | | |
 | 6 | | |
-| 7 | | |
+| 7 | Smallest parcel: Pass. City limits: pending | Every parcel is at least 10 acres: CI `validate` rejects any parcel under `min_selectable_acres` (10), run 46912620697. City limits: the build drops a parcel when its representative point is inside Live Oak or Branford (33 agricultural parcels dropped, `map_measurements.json`), and `build --map --check` confirms the committed pack matches the build. A parcel that crosses a city line can still be drawn partly inside it, so the project owner still needs to zoom into Live Oak and Branford |
 | 8 | | |
 | 9 | | |
-| 10 | | |
+| 10 | Automated part: Pass. Manual part: pending, see note | CI Playwright test "the game makes no requests outside the site (NF1)" blocks every request outside the site and still loads the map, list and disclaimer (run 46912620697). Note: the build has no service worker and the game is not yet SCORM-packaged, so reloading the live page with the network off is expected to fail. Suggested manual method: `npm run build && npm run preview`, open the page, then disconnect the network and use the map, list and details |
 | 11 | | |
 
 ## Sign-off
