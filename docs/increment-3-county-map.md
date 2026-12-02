@@ -17,6 +17,8 @@ Status: **requirements, architecture and plan approved 2026-11-16; steps 0
 | 2026-12-01 | The player selects **one parcel** for now. The engine keeps a list of selected parcels and a `maxParcels` limit (1 today, so a new selection replaces the old one) so multi-parcel farms can be added later without changing the state format. |
 | 2026-12-01 | The map screen replaces the placeholder home page: the page title and a short introduction stay, followed by the map screen. |
 | 2026-12-01 | Increment 3 merges to `main` before the spot-check, so the spot-check runs on the live GitHub Pages build; any failed row is fixed in a follow-up PR. |
+| 2026-12-02 | Increment 3 keeps the interim land-use eligibility rule (DOR codes 050-069, at least 10 acres, outside city limits). Zoning is not required to close Increment 3; review item `parcel-eligibility-interim` stays open. |
+| 2026-12-02 | Planned follow-up (own increment): keep land-use selection and add a "restricted" tier from public environmental layers (wetlands, flood zones, river and stream setbacks), approximating the ESA districts and LDR setbacks. The county zoning layer is still requested; if it arrives it can replace or join this. |
 
 ## Background: where farming is allowed in Suwannee County
 
@@ -49,6 +51,12 @@ public ArcGIS base map has parcels, roads, fire stations and county lines but
 no zoning layer. Request the current layer from Suwannee County Planning &
 Zoning (Ronald Meeks, Director, ronaldm@suwcountyfl.gov, 386-364-3401). Until
 then the interim land-use-code rule applies.
+
+Checked 2026-12-02: the Suwannee County Property Appraiser's public map
+(GSA viewer, service `SuwanneeCounty_Thematic_214`) offers Neighborhoods,
+Homestead, Parcels by Use, Taxable Value, Assessed Value, Latest Sale Price,
+Latest Sale Date and Damaged Parcels layers. "Parcels by Use" is the DOR
+land-use code, not zoning; no zoning layer is published there.
 
 ## Requirements
 
