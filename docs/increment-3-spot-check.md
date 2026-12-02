@@ -40,9 +40,9 @@ Device, browser and screen reader used:
 
 | # | Result | Notes |
 |---|---|---|
-| 1 | | |
-| 2 | | |
-| 3 | | |
+| 1 | Pass | Outline and acres match the appraiser's map (checked 2026-12-02) |
+| 2 | Pass | Outline and acres match the appraiser's map (checked 2026-12-02) |
+| 3 | Pass | Outline and acres match the appraiser's map (checked 2026-12-02) |
 | 4 | | |
 | 5 | | |
 | 6 | | |
