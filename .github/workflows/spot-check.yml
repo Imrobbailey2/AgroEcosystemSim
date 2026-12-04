@@ -1,0 +1,66 @@
+name: Map pack spot-check
+
+# Read-only checks of the county map pack for the Increment 3 spot-check
+# (rows 4 and 7: privacy, farmable parcels only). Runs on pushes to the
+# fix-spot-check-script branch, or manually. The report is written to the job
+# summary and committed to docs/spot-check-results/ on the branch that ran it,
+# so it can be read without opening the Actions log. Pushes made with
+# GITHUB_TOKEN do not start another run.
+
+on:
+  push:
+    branches: [fix-spot-check-script]
+    paths:
+      - scripts/spot_check_map_pack.py
+      - .github/workflows/spot-check.yml
+      - data/packs/suwannee-map-v*.json
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: spot-check-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  map-pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check map pack
+        id: check
+        shell: bash
+        run: |
+          set -uo pipefail
+          status=0
+          python scripts/spot_check_map_pack.py data/packs/suwannee-map-v0.1.0.json \
+            --out docs/spot-check-results/map-pack-check.md || status=$?
+          {
+            echo "Run: ${{ github.run_id }}, commit ${{ github.sha }}"
+            echo ""
+          } >> docs/spot-check-results/map-pack-check.md
+          cat docs/spot-check-results/map-pack-check.md >> "$GITHUB_STEP_SUMMARY"
+          echo "status=$status" >> "$GITHUB_OUTPUT"
+      - name: Commit report
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/spot-check-results/map-pack-check.md
+          if git diff --cached --quiet; then
+            echo "::notice::Report unchanged."
+          else
+            git commit -m "spot-check: map pack report (run ${{ github.run_id }})"
+            git push origin "HEAD:${{ github.ref_name }}"
+          fi
+      - name: Fail if any check failed
+        if: steps.check.outputs.status != '0'
+        run: |
+          echo "::error::One or more map pack checks failed; see docs/spot-check-results/map-pack-check.md"
+          exit 1
