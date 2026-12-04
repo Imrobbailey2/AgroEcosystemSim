@@ -1,13 +1,13 @@
 # Map pack spot-check (rows 4 and 7)
 
 Pack: `data/packs/suwannee-map-v0.1.0.json` (1,056,666 bytes), format agroeco-mappack v1, pack version 0.1.0
-Overall: **FAIL**
+Overall: **PASS**
 
 ## Row 4: privacy
 
 | Check | Result | Detail |
 |---|---|---|
-| Forbidden key names | FAIL | `decision_owner` at `$.review_flags[0].decision_owner` |
+| Forbidden key names | PASS | none (allowed: `decision_owner` at `$.review_flags[0].decision_owner`) |
 | Parcel IDs are P-numbers only | PASS | 5974 parcels; bad: none |
 | Parcel IDs unique | PASS | 0 duplicates |
 | Parcel-number-like strings | PASS | none |
@@ -31,5 +31,5 @@ Informational: 28 parcels have at least one corner inside a city limit (edge ove
 Most corners inside: P1712 (9), P1255 (6), P1290 (6), P1305 (6), P1482 (4), P5782 (3), P1288 (2), P1294 (2), P1313 (2), P1317 (2)
 
 Informational: 365 of 5974 parcels have drawn area more than 10% from the stated acres (appraiser land area). Examples: P0007 stated 33.0 vs drawn 36.4, P0012 stated 14.14 vs drawn 10.8, P0042 stated 12.1 vs drawn 10.8, P0049 stated 30.62 vs drawn 38.1, P0063 stated 16.19 vs drawn 19.5, P0084 stated 259.0 vs drawn 591.2, P0096 stated 230.0 vs drawn 253.1, P0112 stated 19.0 vs drawn 13.9, P0120 stated 10.7 vs drawn 9.3, P0121 stated 28.99 vs drawn 22.1
-Run: 47363201526, commit 35d56df97effc8927ca879a02492ffb7cdcdf9a4
+Run: 47363655605, commit 4b38c0aa18783340962cad467d19de817e88f1e1
 
