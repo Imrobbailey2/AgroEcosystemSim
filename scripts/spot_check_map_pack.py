@@ -30,6 +30,9 @@ FORBIDDEN_KEY = re.compile(
     r"objectid|^fid$|strap|folio|co_no|asmnt|jv$|tv_",
     re.I,
 )
+# Known-safe keys that match the pattern above: the review register names who owns a
+# project decision (the project owner), not a parcel owner.
+ALLOWED_KEYS = frozenset({"decision_owner"})
 # String values that look like a Florida parcel number (dashed digit groups) or a long digit run.
 PARCEL_NUMBER = re.compile(r"\b\d{1,3}(?:-\d{1,5}){3,6}\b|\b\d{12,}\b")
 STREET_ADDRESS = re.compile(
@@ -117,8 +120,11 @@ def check(pack: dict[str, Any]) -> tuple[list[str], bool]:
     keys: dict[str, str] = {}
     strings: list[tuple[str, str]] = []
     walk(pack, "$", keys, strings)
-    bad_keys = sorted(k for k in keys if FORBIDDEN_KEY.search(k))
-    result("Forbidden key names", not bad_keys, ", ".join(f"`{k}` at `{keys[k]}`" for k in bad_keys) or "none")
+    bad_keys = sorted(k for k in keys if FORBIDDEN_KEY.search(k) and k not in ALLOWED_KEYS)
+    allowed = sorted(k for k in keys if k in ALLOWED_KEYS)
+    result("Forbidden key names", not bad_keys,
+           (", ".join(f"`{k}` at `{keys[k]}`" for k in bad_keys) or "none")
+           + (f" (allowed: {', '.join(f'`{k}` at `{keys[k]}`' for k in allowed)})" if allowed else ""))
     bad_ids = [p["id"] for p in items if not re.fullmatch(r"P\d{4,}", str(p.get("id", "")))]
     result("Parcel IDs are P-numbers only", not bad_ids, f"{len(items)} parcels; bad: {bad_ids[:10] or 'none'}")
     dupes = len(items) - len({p["id"] for p in items})
