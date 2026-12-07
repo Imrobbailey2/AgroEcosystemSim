@@ -59,14 +59,14 @@ Device, browser and screen reader used:
 | 1 | Pass | Outline and acres match the appraiser's map (checked 2026-12-02) |
 | 2 | Pass | Outline and acres match the appraiser's map (checked 2026-12-02) |
 | 3 | Pass | Outline and acres match the appraiser's map (checked 2026-12-02) |
-| 4 | | |
-| 5 | | |
-| 6 | | |
-| 7 | | |
-| 8 | | |
-| 9 | | |
-| 10 | | |
-| 11 | | |
+| 4 | Pass | Manual check passed; scripted check passed in CI (PR #43) (checked 2026-12-07) |
+| 5 | Pass | Checked 2026-12-07 |
+| 6 | Pass | Checked 2026-12-07 |
+| 7 | Pass (deferred) | Passes for now; scripted check passed in CI (PR #43). Final decision deferred to a later review (checked 2026-12-07) |
+| 8 | Pass | Checked 2026-12-07 |
+| 9 | Pass with exception | Selecting a different parcel does not announce the replacement. Follow-up needed before Increment 4 (checked 2026-12-07) |
+| 10 | Pass | Manual check passed; scripted check passed in CI (PR #43). Packaged-build check runs when the game is packaged for SCORM (checked 2026-12-07) |
+| 11 | Deferred | Not yet checked on a low-end device |
 
 ## Sign-off
 
