@@ -18,6 +18,22 @@ so match a game parcel to a real one by its location and shape, not by ID.
 | `census-tigerweb-counties-2026` | Suwannee County outline (GEOID 12121) | Census TIGERweb (Counties) |
 | DOR land-use codes 050-069 | Names shown in parcel details | Florida DOR code list as published by the Manatee and Hernando County Property Appraisers (links in `game/src/ui/map/landUse.ts`) |
 
+## Scripted checks
+
+Parts of rows 4, 7 and 10 are scripted and run in CI on every pull request.
+They support the rows below; they do not replace the manual checks.
+
+| Rows | Command | What it covers |
+|---|---|---|
+| 4, 7 | `python scripts/spot_check_inc3.py` (in CI through `pytest scripts/tests`; the report is printed in the Pipeline job log) | The map pack file: no owner, address, sale or record-ID fields or text; only P-numbers, in order; every parcel at least 10 acres with an agricultural land-use code and its interior point outside Live Oak and Branford. Parcels whose edges overlap a city limit are listed as notes to look at on the map |
+| 4 | `python scripts/spot_check_inc3.py --search "..."` | Owner names, addresses or parcel numbers you saw on the appraiser's map for rows 1-3. Run on your own computer only; never put them in a commit, issue or workflow input |
+| 4, 7, 10 | `cd game && npm run test:a11y` (`tests/a11y/spotcheck.spec.ts`) | Details panel shows only size, land use, zoning and eligibility; the smallest listed parcel is at least 10 acres and the map draws exactly the listed parcels; with the network turned off after loading, filter, details, zoom, select and paging still work and no request is made |
+
+Row 10 note: the GitHub Pages build has no service worker, so reloading the
+page while offline is not expected to work. NF1 is about the packaged build
+needing nothing from outside the package; the packaged-build check runs when
+the game is packaged for SCORM.
+
 ## Checklist
 
 | # | Check | How | Expected | Pass/fail | Notes |
