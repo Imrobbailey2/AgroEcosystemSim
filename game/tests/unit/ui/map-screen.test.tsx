@@ -106,7 +106,7 @@ describe('MapScreen', () => {
     expect(document.activeElement).toBe(heading);
   });
 
-  it('rebuilds the details panel for each parcel so reading restarts at its heading (issue #48)', async () => {
+  it('updates the details panel in place and focuses its heading when another parcel is shown (issue #48)', async () => {
     const { container } = await renderLoaded();
     const clickParcel = (id: string) => {
       const shape = container.querySelector(`[data-parcel="${id}"]`);
@@ -117,12 +117,9 @@ describe('MapScreen', () => {
     const first = (await screen.findByRole('heading', { name: 'Parcel P0001' })).closest('section');
     clickParcel('P0003');
     const heading = await screen.findByRole('heading', { name: 'Parcel P0003' });
-    const second = heading.closest('section');
     expect(first).not.toBeNull();
-    expect(second).not.toBeNull();
-    expect(second).not.toBe(first);
-    expect(first?.isConnected).toBe(false);
-    await new Promise((r) => setTimeout(r, 0));
+    expect(heading.closest('section')).toBe(first);
+    expect(first?.isConnected).toBe(true);
     expect(document.activeElement).toBe(heading);
   });
 

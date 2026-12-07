@@ -7,11 +7,13 @@
  * choosing another replaces it.
  *
  * Showing a parcel in the details panel (from the list or the map) moves focus
- * to the panel heading, and the panel is rebuilt for each parcel, so a screen
- * reader starts reading the new parcel from its heading (issue #48).
+ * to the panel heading in the same frame as the update, so a screen reader
+ * starts reading the new parcel from its heading (issue #48). The panel is
+ * updated in place, not rebuilt: removing it under the reading cursor sends
+ * the screen reader back to the map legend.
  */
 
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import {
   applyDecision,
   loadMapPack,
@@ -74,7 +76,7 @@ function MapWorkspace({ pack }: { readonly pack: MapPack }) {
   const detailsHeading = useRef<HTMLHeadingElement>(null);
   const byId = useMemo(() => parcelLookup(pack), [pack]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (focusTick > 0) detailsHeading.current?.focus();
   }, [focusTick]);
 
@@ -122,7 +124,6 @@ function MapWorkspace({ pack }: { readonly pack: MapPack }) {
           onParcelClick={(id) => showDetails(id, true)}
         />
         <ParcelDetails
-          key={detailsId ?? 'none'}
           pack={pack}
           parcel={detailsParcel}
           selected={detailsParcel ? game.selectedParcelIds.includes(detailsParcel.id) : false}
