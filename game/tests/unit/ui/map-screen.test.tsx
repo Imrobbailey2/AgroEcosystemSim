@@ -106,7 +106,7 @@ describe('MapScreen', () => {
     expect(document.activeElement).toBe(heading);
   });
 
-  it('updates the details panel in place and focuses its heading when another parcel is shown (issue #48)', async () => {
+  it('gives each parcel its own focused heading while keeping the panel (issue #48)', async () => {
     const { container } = await renderLoaded();
     const clickParcel = (id: string) => {
       const shape = container.querySelector(`[data-parcel="${id}"]`);
@@ -114,12 +114,15 @@ describe('MapScreen', () => {
       fireEvent.click(shape);
     };
     clickParcel('P0001');
-    const first = (await screen.findByRole('heading', { name: 'Parcel P0001' })).closest('section');
+    const firstHeading = await screen.findByRole('heading', { name: 'Parcel P0001' });
+    const panel = firstHeading.closest('section');
+    expect(document.activeElement).toBe(firstHeading);
     clickParcel('P0003');
     const heading = await screen.findByRole('heading', { name: 'Parcel P0003' });
-    expect(first).not.toBeNull();
-    expect(heading.closest('section')).toBe(first);
-    expect(first?.isConnected).toBe(true);
+    expect(heading).not.toBe(firstHeading);
+    expect(firstHeading.isConnected).toBe(false);
+    expect(panel).not.toBeNull();
+    expect(heading.closest('section')).toBe(panel);
     expect(document.activeElement).toBe(heading);
   });
 
