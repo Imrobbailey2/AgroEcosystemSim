@@ -5,6 +5,10 @@
  * selections never reach the game state and are announced with their reason.
  * The game holds one parcel for now (project-owner decision 2026-12-01);
  * choosing another replaces it.
+ *
+ * Showing a parcel in the details panel (from the list or the map) moves focus
+ * to the panel heading, and the panel is rebuilt for each parcel, so a screen
+ * reader starts reading the new parcel from its heading (issue #48).
  */
 
 import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
@@ -115,9 +119,10 @@ function MapWorkspace({ pack }: { readonly pack: MapPack }) {
           pack={pack}
           selectedIds={game.selectedParcelIds}
           detailsId={detailsId}
-          onParcelClick={(id) => showDetails(id, false)}
+          onParcelClick={(id) => showDetails(id, true)}
         />
         <ParcelDetails
+          key={detailsId ?? 'none'}
           pack={pack}
           parcel={detailsParcel}
           selected={detailsParcel ? game.selectedParcelIds.includes(detailsParcel.id) : false}

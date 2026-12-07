@@ -96,6 +96,36 @@ describe('MapScreen', () => {
     expect(screen.getByRole('button', { name: 'Zoom to P0003' })).toBeDefined();
   });
 
+  it('moves focus to the details heading when a parcel on the map is clicked (issue #48)', async () => {
+    const { container } = await renderLoaded();
+    const shape = container.querySelector('[data-parcel="P0003"]');
+    if (!shape) throw new Error('parcel shape missing');
+    fireEvent.click(shape);
+    const heading = await screen.findByRole('heading', { name: 'Parcel P0003' });
+    await new Promise((r) => setTimeout(r, 0));
+    expect(document.activeElement).toBe(heading);
+  });
+
+  it('rebuilds the details panel for each parcel so reading restarts at its heading (issue #48)', async () => {
+    const { container } = await renderLoaded();
+    const clickParcel = (id: string) => {
+      const shape = container.querySelector(`[data-parcel="${id}"]`);
+      if (!shape) throw new Error(`parcel shape ${id} missing`);
+      fireEvent.click(shape);
+    };
+    clickParcel('P0001');
+    const first = (await screen.findByRole('heading', { name: 'Parcel P0001' })).closest('section');
+    clickParcel('P0003');
+    const heading = await screen.findByRole('heading', { name: 'Parcel P0003' });
+    const second = heading.closest('section');
+    expect(first).not.toBeNull();
+    expect(second).not.toBeNull();
+    expect(second).not.toBe(first);
+    expect(first?.isConnected).toBe(false);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(document.activeElement).toBe(heading);
+  });
+
   it('zooms and resets the map view', async () => {
     const { container } = await renderLoaded();
     const svg = container.querySelector('svg.map-svg');
