@@ -1,7 +1,8 @@
 # Increment 4: parcel to farm, first season, Canvas save and resume (design note)
 
 Status: **requirements approved 2026-12-08** (project owner). Architecture for
-sub-increment 4a is next. Branch `inc4-farm-season`.
+sub-increment 4a **proposed 2026-12-08, awaiting owner approval** (see
+"Architecture (4a)" and "Resume here"). Branch `inc4-farm-season`, umbrella PR #51.
 
 Increment 4 combines three options the owner approved together on 2026-12-08:
 A (parcel to farm), B (first season loop) and C (Canvas save and resume). It is
@@ -89,15 +90,157 @@ screen-reader fix.
 | A4 | Irrigation: assumed irrigated, matching the irrigated corn budget; weather mainly affects cost rather than yield. |
 | A5 | Season length: one season in Increment 4; the second year comes in Increment 5. |
 
-## Architecture
+## Architecture (4a): proposed 2026-12-08, awaiting approval
 
-Pending (solution architecture for 4a is the next step).
+**Approach:** follow the Increment 3 map pattern. A new fetch step downloads
+FL121 soil map-unit polygons once; the offline build intersects them with the
+selectable parcels and stores only **map-unit area shares** in the packs (no
+soil polygons shipped to the browser). The engine gains an `establishFarm`
+decision that makes 2 fields; a farm summary screen shows them.
+
+```mermaid
+flowchart LR
+  subgraph Fetch["fetch (CI, network)"]
+    SDA[USDA Soil Data Access<br/>mupolygon, FL121] --> SP[(soil_polygons.json<br/>EPSG:3086, 1 m)]
+    SDA2[SDA tabular<br/>mapunit, component, chorizon] --> T[(sda_*.json)]
+  end
+  subgraph Build["build (offline, deterministic)"]
+    PS[(parcel_shapes.json)] --> X[parcel x map-unit intersection]
+    SP --> X
+    X --> MP[(map pack: soil shares per parcel)]
+    T --> DP[(data pack: soil_units for every<br/>map unit on a selectable parcel)]
+    X --> DP
+  end
+  subgraph Game["game (browser)"]
+    MP --> L[engine/mappack.ts]
+    DP --> D[engine/datapack.ts new]
+    L --> F[engine/farm.ts new: 2 fields]
+    D --> F
+    F --> S[engine/state.ts v2]
+    S --> UI[ui/farm: Farm this parcel, summary]
+  end
+```
+
+### Approaches considered
+
+| Approach | Pros | Cons |
+|---|---|---|
+| **A. Fetch county soil polygons once, intersect in build (recommended)** | Same pattern as parcels; SDA already used (`sda.py`); deterministic; one locked extract | New pinned dependency `pyproj` (SDA serves WGS84 / Web Mercator, parcels are EPSG:3086) |
+| B. SDA server-side clip per parcel | No local geometry | About 6,000 requests; slow, fragile; results depend on the server; not re-checkable in CI |
+| C. Web Soil Survey SSURGO zip (shapefile) | Official versioned download | Shapefile reader; large zip; download links less stable for automation |
+
+### Components
+
+| Component | Responsibility | Interface |
+|---|---|---|
+| `soilpoly.py`, fetch step `soil_polygons` (new) | Page FL121 `mupolygon` geometry from SDA; project to EPSG:3086; round to whole metres; `make_valid` | `sources/extracted/suwannee/soil_polygons.json` + pages in `fetch-lock.json` |
+| `soilshare.py` (new, build) | Intersect each selectable parcel with map units; shares rounded to 0.1%; stable order | Called by `build --map` |
+| `mappack.py` (extended) | Write per-parcel shares | `parcels.items[].soils` |
+| `soils.py` / `build.py` (extended) | `soil_units` for every map unit on any selectable parcel (existing format: dominant component, layers to 150 cm, TAW) | Data pack `soil_units` |
+| `validate.py` (extended) | Shares sum 100% +/- 1%; every map-pack mukey exists in the data pack; pack versions match; map pack size <= 2,000,000 | `validate`, CI |
+| `engine/datapack.ts` (new) | Typed loader with runtime checks for the soil fields the game needs | `loadDataPack()` |
+| `engine/farm.ts` (new) | Field selection and acres | Pure functions |
+| `engine/state.ts` (v2) | Decisions `establishFarm`, `setTenure`; `farm` in state; v1 -> v2 migration | `applyDecision`, `replay` |
+| `ui/farm/*` (new) | "Farm this parcel" button in details; farm summary screen | Keyboard + screen reader |
+
+### Data model
+
+- **Map pack**, per parcel: `soils: [{ "mu": <index into pack-level map-unit list>, "pct": 61.4 }, ...]`
+  sorted by share, descending. Pack level: `map_units: [{ "mukey", "musym" }]` and
+  per-parcel `coverage_pct`. Estimate: about 6,000 parcels x about 3 units x about
+  20 bytes = about 0.35 MB, taking the map pack from 1,056,666 bytes to about 1.4 MB.
+- **Data pack** `soil_units`: every map unit present on a selectable parcel (expected
+  a few dozen), existing fields plus `farmable: bool` (false for water, pits, urban
+  land and other non-soil units).
+- **State v2**: `farm: { parcelId, tenure: 'owned' | 'rented' | null, fields: [{ id: 'F1' | 'F2', mukey, acres }] } | null`.
+  v1 saves migrate with `farm: null`.
+- **Field rule**: 2 largest farmable units; `acres_i = parcel.acres x pct_i / (pct_1 + pct_2)`,
+  so the fields always cover the parcel. One farmable unit: both fields on it, half the acres each.
+
+### Integrations
+
+SDA `post.rest` (already used by `sda.py`). Table `mupolygon` holds geometry
+in WGS84 (`mupolygongeo`) and Web Mercator (`mupolygonproj`), joined by `mukey`
+(SDA Advanced Queries). Immediate queries time out at 30 s and return at most
+10,000 records, so the fetch pages (SDA Query page). No new runtime services.
+
+### Security and privacy
+
+No personal data added; soils are public and parcels stay anonymised. Existing
+privacy scan unchanged. SDA query values go through the `sda.py` allow-list.
+
+### Deployment
+
+No change: packs are static files in the Pages build (and the SCORM package in
+4c). New pinned dependency: `pyproj`. `shapely` 2.x is already pinned.
+
+### Observability
+
+Fetch writes `soil_measurements.json` and a run summary: polygon count, extract
+bytes, survey version (`saverest`), parcels with coverage under 95%, map pack
+size before and after.
+
+### Testing
+
+- Pipeline: synthetic-polygon tests (shares sum, order, non-farmable flag); `build --check` byte-identical; `validate` catches mismatched packs.
+- Engine: `establishFarm` acres sum within 1%; single-unit parcel; rejects an unselected parcel; replay identical; v1 -> v2 migration.
+- UI (Playwright): keyboard-only parcel -> Farm this parcel -> summary; axe; announcement; offline.
+- Spot-check 4a: 3 parcels' shares vs. Web Soil Survey AOI at the same place (within about 5 percentage points).
+
+### Risks
+
+| Risk | Likelihood | Impact | Mitigation |
+|---|---|---|---|
+| SDA timeouts / record limits | Med | Med | Page by mukey; retry; fail loudly with the query |
+| Soil polygon extract too large to commit | Med | Low | Step 1 measures first; 1 m simplification |
+| CRS / sliver mismatches | Med | Low | Same projection and quantisation as parcels; `make_valid`; +/- 1% tolerance |
+| Map pack over 2 MB | Low | High | Index-encoded shares; fallback: separate soils file |
+| Soil-map coverage under 100% at the county edge | Low | Low | Renormalise; flag parcels under 95% coverage |
+| SSURGO refresh between fetches | Low | Med | `saverest` and hashes in the lock file; `--check` detects drift |
+
+### Vertical slice (step 1)
+
+Fetch FL121 polygons, measure count, size and coverage, and compute shares for
+the Increment 3 spot-check rows 1-3 parcels, compared with Web Soil Survey.
+This proves source, CRS and size budget before any game code.
+
+### Open decisions (recommendations, awaiting approval)
+
+| # | Decision | Options | Recommendation |
+|---|---|---|---|
+| D1 | Soil polygon source | SDA + pyproj / an NRCS ArcGIS service with `outSR=3086` / WSS zip | **SDA + pyproj** |
+| D2 | Where shares live | Map pack / separate file | **Map pack**; separate file only if over 2 MB |
+| D3 | Commit the soil polygon extract | Yes, like `parcel_shapes.json` (5,025,593 bytes) / hash only | **Commit if 10 MB or less**, decided after step 1 |
+| D4 | Non-farmable units (water, pits, urban) | Excluded from fields, kept in shares / dropped | **Exclude from fields, keep in shares** |
+| D5 | Data pack `soil_units` | Replace `field-1`/`field-2` with all present map units and bump the format version / keep both | **Replace and bump**, after step 2 confirms the game does not read `field-1`/`field-2` yet |
 
 ## Implementation plan
 
 | # | Step | Status |
 |---|---|---|
 | 0 | Docs: this note (requirements) | Done (this PR) |
-| 4a | Architecture, then fetch/build/engine/UI steps for parcel to farm, spot-check | Not started |
+| 4a | Architecture (proposed 2026-12-08, awaiting approval), then: 4a.1 `soil_polygons` fetch + measurement (owner runs Fetch sources); 4a.2 shares in map pack + all map units in data pack, schema, validate; 4a.3 engine (`datapack.ts`, `farm.ts`, state v2, `establishFarm`, `setTenure`); 4a.4 UI (Farm this parcel, farm summary, a11y, offline); 4a.5 spot-check | Architecture proposed |
 | 4b | Architecture, then season engine and screens, spot-check | Not started |
 | 4c | Architecture, then SCORM integration and packaging, Canvas check | Not started |
+
+## Resume here (saved 2026-12-08)
+
+Where work stopped, so it can be picked up later:
+
+1. **Next action:** project owner approves (or changes) the 4a architecture and
+   decisions D1-D5 above. Then record the approval in "Decisions" and start step
+   4a.1 (`soil_polygons` fetch step and measurement report) as a PR into
+   `inc4-farm-season`.
+2. **Housekeeping still open:**
+   - Dependabot #36 (vitest 3.2.7 -> 5.1.2): a rebase was requested on
+     2026-12-08; merge when CI on the new base is green. #40 and #41 were closed
+     as superseded by #36.
+   - Close #35 (TypeScript 7 in `game`) and #38 (eslint 10): both fail CI. Hold
+     #37 (preact 11) and #39 (TypeScript 7 in the SCORM spike) for a separate
+     toolchain-upgrade task.
+   - Old branches: the owner runs the `gh` delete loop (26 branches; it only
+     deletes branches whose PR is merged or closed). Consider enabling
+     "Automatically delete head branches".
+   - Optional: create a `deferred` label and add it to #48.
+3. **Parked:** #48 (VoiceOver issue, `docs/deferred-items.md` item 3) and PR #50
+   (candidate fix, not merged, not yet tested with VoiceOver).
