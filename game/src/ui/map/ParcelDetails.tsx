@@ -1,10 +1,10 @@
 /**
  * Details for one parcel, with its eligibility and a Select or Deselect button.
  *
- * The heading is keyed by parcel ID so each parcel gets its own heading
- * element: moving focus to it is then always a change of focused element,
- * which VoiceOver announces. Focusing the same element again is ignored
- * (issue #48). The rest of the panel is updated in place.
+ * The heading is one element for every parcel and is never removed: removing
+ * the element under VoiceOver's reading position sent VoiceOver back to the
+ * map legend (issue #48). MapScreen moves focus to it and announces the parcel
+ * shown in its status region. The whole panel is updated in place.
  */
 
 import type { Ref } from 'preact';
@@ -44,7 +44,7 @@ export function ParcelDetails({ pack, parcel, selected, headingRef, onSelect, on
   const e = evaluate(parcel, pack.eligibilityRules);
   return (
     <section class="parcel-details" aria-labelledby="details-heading">
-      <h3 key={parcel.id} id="details-heading" ref={headingRef} tabIndex={-1}>
+      <h3 id="details-heading" ref={headingRef} tabIndex={-1}>
         Parcel {parcel.id}
       </h3>
       {selected ? <p class="your-farm">This parcel is your farm.</p> : null}

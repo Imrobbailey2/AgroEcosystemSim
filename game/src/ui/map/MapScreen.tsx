@@ -8,9 +8,10 @@
  *
  * Showing a parcel in the details panel (from the list or the map) moves focus
  * to the panel heading in the same frame as the update, so a screen reader
- * starts reading the new parcel from its heading (issue #48). Each parcel has
- * its own heading element (see ParcelDetails), so every move is a real focus
- * change that VoiceOver announces.
+ * starts reading the new parcel from its heading, and announces "Showing
+ * details for P...." in the status region (issue #48). The heading element is
+ * kept across parcels (see ParcelDetails); the announcement makes the change
+ * heard even when focus returns to the same heading, which VoiceOver ignores.
  */
 
 import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
@@ -78,15 +79,13 @@ function MapWorkspace({ pack }: { readonly pack: MapPack }) {
 
   useLayoutEffect(() => {
     if (focusTick === 0) return;
-    // The heading element is replaced per parcel; fall back to the ID in case
-    // the ref was cleared while the old heading was removed.
-    const heading = detailsHeading.current ?? document.getElementById('details-heading');
-    heading?.focus();
+    detailsHeading.current?.focus();
   }, [focusTick]);
 
-  const showDetails = (id: string, moveFocus: boolean) => {
+  const showDetails = (id: string) => {
     setDetailsId(id);
-    if (moveFocus) setFocusTick((n) => n + 1);
+    setAnnouncement(`Showing details for ${id}.`);
+    setFocusTick((n) => n + 1);
   };
 
   const decide = (decision: Decision, describe: (before: GameState, after: GameState) => string) => {
@@ -125,7 +124,7 @@ function MapWorkspace({ pack }: { readonly pack: MapPack }) {
           pack={pack}
           selectedIds={game.selectedParcelIds}
           detailsId={detailsId}
-          onParcelClick={(id) => showDetails(id, true)}
+          onParcelClick={showDetails}
         />
         <ParcelDetails
           pack={pack}
@@ -139,7 +138,7 @@ function MapWorkspace({ pack }: { readonly pack: MapPack }) {
       <ParcelList
         parcels={pack.parcels}
         selectedIds={game.selectedParcelIds}
-        onDetails={(id) => showDetails(id, true)}
+        onDetails={showDetails}
         onSelect={select}
         onDeselect={deselect}
       />

@@ -76,6 +76,7 @@ describe('MapScreen', () => {
     const heading = await screen.findByRole('heading', { name: 'Parcel P0002' });
     await new Promise((r) => setTimeout(r, 0));
     expect(document.activeElement).toBe(heading);
+    expect(status().textContent).toBe('Showing details for P0002.');
     const details = heading.closest('section');
     if (!details) throw new Error('details section missing');
     const d = within(details);
@@ -106,7 +107,7 @@ describe('MapScreen', () => {
     expect(document.activeElement).toBe(heading);
   });
 
-  it('gives each parcel its own focused heading while keeping the panel (issue #48)', async () => {
+  it('keeps the details heading and announces each parcel shown from the map (issue #48)', async () => {
     const { container } = await renderLoaded();
     const clickParcel = (id: string) => {
       const shape = container.querySelector(`[data-parcel="${id}"]`);
@@ -115,15 +116,30 @@ describe('MapScreen', () => {
     };
     clickParcel('P0001');
     const firstHeading = await screen.findByRole('heading', { name: 'Parcel P0001' });
-    const panel = firstHeading.closest('section');
+    await new Promise((r) => setTimeout(r, 0));
     expect(document.activeElement).toBe(firstHeading);
+    expect(status().textContent).toBe('Showing details for P0001.');
+
     clickParcel('P0003');
     const heading = await screen.findByRole('heading', { name: 'Parcel P0003' });
-    expect(heading).not.toBe(firstHeading);
-    expect(firstHeading.isConnected).toBe(false);
-    expect(panel).not.toBeNull();
-    expect(heading.closest('section')).toBe(panel);
+    await new Promise((r) => setTimeout(r, 0));
+    // Same element: removing it sent VoiceOver back to the map legend.
+    expect(heading).toBe(firstHeading);
+    expect(heading.isConnected).toBe(true);
     expect(document.activeElement).toBe(heading);
+    expect(status().textContent).toBe('Showing details for P0003.');
+  });
+
+  it('a selection announcement replaces the details announcement', async () => {
+    const { container } = await renderLoaded();
+    const shape = container.querySelector('[data-parcel="P0001"]');
+    if (!shape) throw new Error('parcel shape missing');
+    fireEvent.click(shape);
+    const heading = await screen.findByRole('heading', { name: 'Parcel P0001' });
+    const details = heading.closest('section');
+    if (!details) throw new Error('details section missing');
+    fireEvent.click(within(details).getByRole('button', { name: 'Select P0001 as your farm' }));
+    expect(status().textContent).toBe('P0001 is now your farm.');
   });
 
   it('zooms and resets the map view', async () => {
