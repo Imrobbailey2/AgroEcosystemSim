@@ -5,9 +5,15 @@
  * selections never reach the game state and are announced with their reason.
  * The game holds one parcel for now (project-owner decision 2026-12-01);
  * choosing another replaces it.
+ *
+ * Showing a parcel in the details panel (from the list or the map) moves focus
+ * to the panel heading in the same frame as the update, so a screen reader
+ * starts reading the new parcel from its heading (issue #48). Each parcel has
+ * its own heading element (see ParcelDetails), so every move is a real focus
+ * change that VoiceOver announces.
  */
 
-import { useEffect, useMemo, useRef, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'preact/hooks';
 import {
   applyDecision,
   loadMapPack,
@@ -70,8 +76,12 @@ function MapWorkspace({ pack }: { readonly pack: MapPack }) {
   const detailsHeading = useRef<HTMLHeadingElement>(null);
   const byId = useMemo(() => parcelLookup(pack), [pack]);
 
-  useEffect(() => {
-    if (focusTick > 0) detailsHeading.current?.focus();
+  useLayoutEffect(() => {
+    if (focusTick === 0) return;
+    // The heading element is replaced per parcel; fall back to the ID in case
+    // the ref was cleared while the old heading was removed.
+    const heading = detailsHeading.current ?? document.getElementById('details-heading');
+    heading?.focus();
   }, [focusTick]);
 
   const showDetails = (id: string, moveFocus: boolean) => {
@@ -115,7 +125,7 @@ function MapWorkspace({ pack }: { readonly pack: MapPack }) {
           pack={pack}
           selectedIds={game.selectedParcelIds}
           detailsId={detailsId}
-          onParcelClick={(id) => showDetails(id, false)}
+          onParcelClick={(id) => showDetails(id, true)}
         />
         <ParcelDetails
           pack={pack}

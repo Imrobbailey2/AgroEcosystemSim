@@ -47,6 +47,15 @@ test('clicking a parcel on the map shows its details (F5)', async ({ page }) => 
   await expect(page.locator('[data-details="P0002"]')).toHaveCount(1);
 });
 
+test('showing another parcel from the map moves focus to its details heading (issue #48)', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.getByText(/Showing 1-50 of/)).toBeVisible({ timeout: 30_000 });
+  await page.locator('[data-parcel="P0001"]').dispatchEvent('click');
+  await expect(page.getByRole('heading', { name: 'Parcel P0001' })).toBeFocused();
+  await page.locator('[data-parcel="P0002"]').dispatchEvent('click');
+  await expect(page.getByRole('heading', { name: 'Parcel P0002' })).toBeFocused();
+});
+
 test('the game makes no requests outside the site (NF1)', async ({ page, baseURL }) => {
   const origin = new URL(baseURL ?? 'http://localhost').origin;
   const outside: string[] = [];
