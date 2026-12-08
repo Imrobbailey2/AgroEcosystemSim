@@ -18,8 +18,8 @@ jobs:
     name: Data guard (no UF validation data)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
       - name: Check for forbidden files
@@ -33,8 +33,8 @@ jobs:
       run:
         working-directory: game
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -56,7 +56,7 @@ jobs:
         run: npm run test:a11y
       - name: Upload Playwright report on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: playwright-report
           path: game/playwright-report
@@ -70,8 +70,8 @@ jobs:
       matrix:
         python-version: ['3.11', '3.12']
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
       - name: Install pipeline
@@ -108,8 +108,8 @@ jobs:
       run:
         working-directory: spikes/scorm-roundtrip
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -129,14 +129,14 @@ jobs:
       - name: Standalone round trip (Playwright)
         run: npm run test:e2e
       - name: Upload SCORM zip for the Canvas test
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: agroeco-scorm-roundtrip
           path: spikes/scorm-roundtrip/artifacts/agroeco-scorm-roundtrip.zip
           if-no-files-found: error
       - name: Upload Playwright report on failure
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: scorm-spike-playwright-report
           path: spikes/scorm-roundtrip/playwright-report
