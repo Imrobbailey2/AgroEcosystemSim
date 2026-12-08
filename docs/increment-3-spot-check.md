@@ -50,7 +50,7 @@ the game is packaged for SCORM.
 | 10 | Offline | Load the page, then turn off the network (browser dev tools: Offline, or disconnect) and reload from cache, or open the packaged build with no network | The map, list and details still work; no external requests | | |
 | 11 | Performance on a low-end device | On a Chromebook or similar: open the page, zoom in and out, scroll the list, select parcels | Map appears within a few seconds; zoom and selection respond without long freezes | | |
 
-Device, browser and screen reader used:
+Device, browser and screen reader used: row 9 retest, VoiceOver with Microsoft Edge (2026-12-08).
 
 ## Results
 
@@ -64,14 +64,16 @@ Device, browser and screen reader used:
 | 6 | Pass | Checked 2026-12-07 |
 | 7 | Pass (deferred) | Passes for now; scripted check passed in CI (PR #43). Final decision deferred to a later review (checked 2026-12-07) |
 | 8 | Pass | Checked 2026-12-07 |
-| 9 | Pass with exception | Selecting a different parcel does not announce the replacement. Follow-up needed before Increment 4 (checked 2026-12-07) |
+| 9 | Pass (known issue deferred) | The disclaimer is read and "P.... is now your farm." is announced. Known issue: with VoiceOver in Edge, clicking a second parcel on the map does not read that parcel's details (retest 2026-12-08 on the live build with PR #49). The project owner judged the screen-reader experience usable for now and deferred the fix to a later code change: issue #48, [deferred-items.md](deferred-items.md) item 3; candidate fix PR #50 (not merged, not yet tested with VoiceOver) (checked 2026-12-08) |
 | 10 | Pass | Manual check passed; scripted check passed in CI (PR #43). Packaged-build check runs when the game is packaged for SCORM (checked 2026-12-07) |
 | 11 | Deferred | Not yet checked on a low-end device |
 
 ## Sign-off
 
 > Left blank for the project owner. Any failed row becomes a follow-up issue
-> or PR before Increment 4 starts.
+> or PR before Increment 4 starts. Deferred rows and known issues (row 7
+> decision, row 9 VoiceOver issue #48, row 11 device check) do not block
+> Increment 4 (decision 2026-12-08).
 
 Checked by:
 

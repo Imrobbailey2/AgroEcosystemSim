@@ -1,7 +1,7 @@
 # Increment 3: county map and parcel selection (design note)
 
-Status: **requirements, architecture and plan approved 2026-11-16; steps 0
-(docs), 1 (map fetch steps), 2 (map pack build), 3 (engine) and 4 (map screen) done; step 5 (spot-check) in progress.** Branch `inc3-county-map`.
+Status: **requirements, architecture and plan approved 2026-11-16; steps 0-5
+done; spot-check recorded 2026-12-08 with deferred items (see below).** Branch `inc3-county-map`.
 
 ## Decisions (project owner)
 
@@ -19,6 +19,7 @@ Status: **requirements, architecture and plan approved 2026-11-16; steps 0
 | 2026-12-01 | Increment 3 merges to `main` before the spot-check, so the spot-check runs on the live GitHub Pages build; any failed row is fixed in a follow-up PR. |
 | 2026-12-02 | Increment 3 keeps the interim land-use eligibility rule (DOR codes 050-069, at least 10 acres, outside city limits). Zoning is not required to close Increment 3; review item `parcel-eligibility-interim` stays open. |
 | 2026-12-02 | Planned follow-up (own increment): keep land-use selection and add a "restricted" tier from public environmental layers (wetlands, flood zones, river and stream setbacks), approximating the ESA districts and LDR setbacks. The county zoning layer is still requested; if it arrives it can replace or join this. |
+| 2026-12-08 | Spot-check row 9 passes with a known issue: VoiceOver in Edge does not read the newly shown parcel after a second map click (#48). The fix is deferred to a later code change (`docs/deferred-items.md` item 3; candidate PR #50). Deferred rows 7 and 11 and this issue do not block Increment 4. |
 
 ## Background: where farming is allowed in Suwannee County
 
@@ -156,7 +157,7 @@ stored.
 | 2 | Map pack build, schema, validation, privacy scan, CI size limit. Project owner runs Fetch sources (only = map) on the step branch to build the pack | Done (PR #24; map pack 1,056,666 bytes, build-only run 46704758238, PR #25) |
 | 3 | Engine: loader, eligibility, geometry, state and replay | Done (PR #26) |
 | 4 | Map screen: SVG map, list, details, disclaimer; axe; offline test | Done (PR #27) |
-| 5 | Spot-check, README status, merge to `main` | In progress: checklist [increment-3-spot-check.md](increment-3-spot-check.md); merged to `main` before the spot-check so it runs on the live build (decision 2026-12-01) |
+| 5 | Spot-check, README status, merge to `main` | Done: results recorded in [increment-3-spot-check.md](increment-3-spot-check.md) (PR #45, 2026-12-08); row 9 known issue deferred (#48), row 7 decision and row 11 device check deferred |
 
 The review item moved from step 0 to step 1: the pack embeds the register, so
 adding it here would fail `build --check` until the next Fetch sources run,
