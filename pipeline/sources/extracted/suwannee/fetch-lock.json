@@ -1,30 +1,6 @@
 {
   "downloads": [
     {
-      "bytes": 268,
-      "note": "mapunits",
-      "sha256": "5e61f3023204e9c51c6bee84c0a80b5f68ba4113ff281c2c8d5898e62316a21e",
-      "source": "ssurgo-fl121",
-      "step": "soils",
-      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
-    },
-    {
-      "bytes": 1313,
-      "note": "components",
-      "sha256": "c90655252f73f4d049bc40b68c790e63c04be1845ba23bada168fdf0a8d9d9a4",
-      "source": "ssurgo-fl121",
-      "step": "soils",
-      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
-    },
-    {
-      "bytes": 3663,
-      "note": "horizons",
-      "sha256": "e9a44a6a33f9df0782f5f13f0e21cb25659d1907317c187cb27a7e1078b3e684",
-      "source": "ssurgo-fl121",
-      "step": "soils",
-      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
-    },
-    {
       "bytes": 8627,
       "note": "figshare article metadata",
       "sha256": "720d678d26bb146e1afa934a3ca8b58d28d6cac506c6252b6d1c190b37279ca9",
@@ -1423,6 +1399,30 @@
       "source": "ssurgo-fl121",
       "step": "soil_polygons",
       "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
+    },
+    {
+      "bytes": 5002,
+      "note": "mapunits",
+      "sha256": "0196a44ee20f24f67e8939405350823e5a585a605c827d50d70fbe5ae2cf02b8",
+      "source": "ssurgo-fl121",
+      "step": "soils",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
+    },
+    {
+      "bytes": 24814,
+      "note": "components",
+      "sha256": "db8496de28da529f02602c25fa54bae45fffb2b0c6952d08358610a6e9699c95",
+      "source": "ssurgo-fl121",
+      "step": "soils",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
+    },
+    {
+      "bytes": 75767,
+      "note": "horizons",
+      "sha256": "c856f4db7d4a2cd1fc1678e42b3bbee785f049a7f1b74d6fdf2fecaa9f291e2d",
+      "source": "ssurgo-fl121",
+      "step": "soils",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
     }
   ],
   "fetched_at": {
@@ -1433,7 +1433,7 @@
     "parcel_shapes": "2026-11-16T17:35:10Z",
     "parcels": "2026-11-09T16:17:20Z",
     "soil_polygons": "2026-12-09T18:24:07Z",
-    "soils": "2026-10-20T19:58:05Z",
+    "soils": "2026-12-09T21:24:32Z",
     "weather": "2026-10-20T19:58:05Z"
   },
   "region": "suwannee"
