@@ -80,14 +80,58 @@ def test_fetch_weather_uses_configured_location_without_metadata_file(tmp_path: 
         fetch.fetch_weather(REGION, tmp_path, fetch.Lock(), get=fake_get)
 
 
-def test_fetch_soils_fails_on_missing_map_unit(tmp_path: Path) -> None:
-    def fake_post(url: str, body: bytes, headers: dict[str, str]) -> bytes:
-        return json.dumps({"Table": [["areasymbol", "saverest", "mukey", "musym", "muname"],
-                                     ["FL121", "v", "1", "13", "Something else"]]}).encode()
+def _soils_post(mapunits: list[list[str]]) -> tuple[list[str], object]:
+    """Fake SDA: the area's map units, one component each, two horizons per component."""
+    queries: list[str] = []
+    comp_cols = ["mukey", "cokey", "compname", "comppct_r", "majcompflag", "hydgrp", "drainagecl", "taxclname"]
+    hz_cols = ["cokey", "chkey", "hzname", "hzdept_r", "hzdepb_r", "sandtotal_r", "silttotal_r", "claytotal_r",
+               "om_r", "dbthirdbar_r", "wthirdbar_r", "wfifteenbar_r", "awc_r", "ksat_r", "ph1to1h2o_r", "cec7_r"]
 
-    with pytest.raises(PipelineError, match="map units not found"):
-        fetch.fetch_soils(REGION, tmp_path, fetch.Lock(), post=fake_post)
+    def fake_post(url: str, body: bytes, headers: dict[str, str]) -> bytes:
+        sql = json.loads(body)["query"]
+        queries.append(sql)
+        if "FROM legend" in sql:
+            table = [["areasymbol", "saverest", "mukey", "musym", "muname"], *mapunits]
+        elif "FROM component" in sql:
+            table = [comp_cols, *([m[2], f"{m[2]}0", m[4].split()[0], "90", "Yes", "A", "x", "x"] for m in mapunits)]
+        else:
+            water = {f"{m[2]}0" for m in mapunits if m[4] == "Water"}
+            table = [hz_cols, *([f"{m[2]}0", f"{m[2]}{d}", "H", str(d), str(d + 100), "90", "5", "5", "1", "1.5",
+                                 "10", "4", "0.06", "40", "5.5", "3"]
+                                for m in mapunits if f"{m[2]}0" not in water for d in (0, 100))]
+        return json.dumps({"Table": table}).encode()
+
+    return queries, fake_post
+
+
+AREA_UNITS = [
+    ["FL121", "v", "1", "13", "Blanton-Alpin-Bonneau complex, 0 to 5 percent slopes"],
+    ["FL121", "v", "2", "61", "Udorthents-Pits complex, 1 to 8 percent slopes"],
+    ["FL121", "v", "3", "99", "Water"],
+]
+
+
+def test_fetch_soils_takes_every_map_unit_in_the_survey_area(tmp_path: Path) -> None:
+    queries, post = _soils_post(AREA_UNITS)
+    lock = fetch.Lock()
+    fetch.fetch_soils(REGION, tmp_path, lock, post=post)
+    assert "mu.muname IN" not in queries[0] and "'FL121'" in queries[0]
+    assert "IN (1,2,3)" in queries[1]
+    assert [m["musym"] for m in read_json(tmp_path / "sda_mapunits.json")] == ["13", "61", "99"]
+    assert [e["note"] for e in lock.entries] == ["mapunits", "components", "horizons"]
+
+
+def test_fetch_soils_fails_when_a_non_farmable_unit_is_missing(tmp_path: Path) -> None:
+    _, post = _soils_post(AREA_UNITS[:2])  # no Water (99) in the survey area
+    with pytest.raises(PipelineError, match="symbol '99'"):
+        fetch.fetch_soils(REGION, tmp_path, fetch.Lock(), post=post)
     assert not (tmp_path / "sda_mapunits.json").exists()
+
+
+def test_fetch_soils_fails_on_empty_survey_area(tmp_path: Path) -> None:
+    _, post = _soils_post([])
+    with pytest.raises(PipelineError, match="no map units"):
+        fetch.fetch_soils(REGION, tmp_path, fetch.Lock(), post=post)
 
 
 def test_region_parcels_config_is_registered() -> None:
