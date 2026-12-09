@@ -1,7 +1,8 @@
 """Command-line entry point.
 
     agroeco-pipeline fetch --region suwannee [--only soils budgets weather parcels ers
-                                                     city_limits county_outline parcel_shapes]
+                                                     city_limits county_outline parcel_shapes
+                                                     soil_polygons]
     agroeco-pipeline build --region suwannee [--map] [--out PATH] [--check]
     agroeco-pipeline validate PATH          (data pack or map pack)
 """
@@ -19,7 +20,8 @@ from agroeco_pipeline import __version__
 from agroeco_pipeline.common import PipelineError, packs_dir
 
 KNOWN_REGIONS = ("suwannee",)
-FETCH_STEPS = ("soils", "budgets", "weather", "parcels", "ers", "city_limits", "county_outline", "parcel_shapes")
+FETCH_STEPS = ("soils", "budgets", "weather", "parcels", "ers", "city_limits", "county_outline", "parcel_shapes",
+               "soil_polygons")
 
 
 def build_parser() -> argparse.ArgumentParser:

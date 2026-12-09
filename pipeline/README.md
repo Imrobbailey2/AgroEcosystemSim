@@ -18,7 +18,7 @@ sources/manual/*.csv (hand-entered, cited) ────────────�
 | `sources/manual/` | Hand-entered tables (SL129, interim N rule, custom rates). Every row names its source and location. |
 | `sources/review/needs-expert-review.json` | Items awaiting expert decisions (e.g. the corn N rule). Exported into the pack as `review_flags`. |
 | `sources/regions/<region>.json` | Region settings: map units, weather station, budgets, label-to-field mapping, county map (`map`) |
-| `sources/extracted/<region>/` | Written by `fetch`: SSURGO responses, budget lines with cell references, daily weather, county map extracts, lock file |
+| `sources/extracted/<region>/` | Written by `fetch`: SSURGO responses, budget lines with cell references, daily weather, county map extracts, soil map polygons, lock file |
 
 Copyrighted raw files (budget workbooks) are never committed; only extracted
 values with cell references and checksums.
@@ -56,12 +56,43 @@ parcels only** (project-owner decision 2026-12-01).
 The Fetch sources workflow builds the map pack after the data pack whenever
 `parcel_shapes.json` exists, and shows its size in the run summary.
 
+## Soil map polygons (Increment 4a, step 1)
+
+Fetch step `soil_polygons` (`soilpoly.py`; type `soil polygons` in the Fetch
+sources workflow) downloads every SSURGO map-unit polygon of the survey area
+(`soils.areasymbol`, FL121) from Soil Data Access, table `mupolygon`.
+
+- Queries go through the `sda.py` allow-list. Polygons are keyset-paged by
+  `mupolygonkey` (`soils.polygons.page_size`, default 200), because immediate
+  queries stop at 30 s and 10,000 records. Every page is hashed in
+  `fetch-lock.json`.
+- Geometry arrives as WGS84 WKT and is projected to the map CRS (EPSG:3086)
+  with pinned `pyproj`, snapped to whole metres and made valid
+  (`shapely.set_precision`). Rings use the parcel layout: outer clockwise,
+  holes counter-clockwise. Polygon keys are not written.
+- `soil_polygons.json` holds the map units (`mukey`, `musym`, `muname`), the
+  survey version (`saverest`) and the polygons, sorted by map unit and position.
+- `soil_measurements.json` measures the extract against the committed map pack:
+  bytes, polygon and vertex counts, coverage of every selectable parcel (and the
+  parcels under `soils.polygons.min_coverage_pct`, 95%), map units per parcel,
+  the map units by selectable acres, the estimated map-pack size with shares
+  added, and the shares for the Increment 3 spot-check rows 1-3 parcels (P0001,
+  the middle of the list, the largest; override with
+  `soils.polygons.spot_check_parcels`).
+
+The workflow prints the measurements in the run summary and always uploads the
+extract as an artifact. It commits `soil_polygons.json` only if it is no larger
+than `soils.polygons.commit_max_bytes` (10,000,000; decision D3). Nothing in the
+data pack or map pack reads the soil polygons yet; that is step 4a.2. See
+`docs/increment-4-farm-season-canvas.md`.
+
 ## Commands
 
 ```bash
 python -m pip install -e ".[dev]"
 agroeco-pipeline fetch --region suwannee           # needs network; normally run by the "Fetch sources" workflow
 agroeco-pipeline fetch --region suwannee --only city_limits county_outline parcel_shapes
+agroeco-pipeline fetch --region suwannee --only soil_polygons   # needs the committed map pack
 agroeco-pipeline build --region suwannee           # writes data/packs/suwannee-v0.1.0.json
 agroeco-pipeline build --region suwannee --check   # CI: committed pack must match a fresh build
 agroeco-pipeline build --region suwannee --map     # writes data/packs/suwannee-map-v0.1.0.json

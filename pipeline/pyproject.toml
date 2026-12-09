@@ -12,7 +12,10 @@ license = "MIT"
 authors = [{ name = "Rob Bailey" }]
 # shapely is pinned so map simplification (and so the committed map pack) is
 # byte-stable across CI runs (Increment 3 architecture, approved 2026-11-16).
-dependencies = ["jsonschema>=4.18", "shapely==2.1.2"]
+# pyproj is pinned for the same reason: it projects the SSURGO soil polygons
+# from WGS84 to EPSG:3086 (Increment 4a, decision D1). 3.7.2 is the last
+# release that supports Python 3.11 (3.8 needs 3.12).
+dependencies = ["jsonschema>=4.18", "shapely==2.1.2", "pyproj==3.7.2"]
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "ruff>=0.6"]

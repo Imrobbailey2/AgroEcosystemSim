@@ -23,7 +23,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from agroeco_pipeline import budget, ers, mapdata, parcels, sda, soils, weather
+from agroeco_pipeline import budget, ers, mapdata, parcels, sda, soilpoly, soils, weather
 from agroeco_pipeline.common import (
     PipelineError,
     read_json,
@@ -37,8 +37,10 @@ from agroeco_pipeline.xlsx import read_workbook
 USER_AGENT = "AgroEcosystemSim-pipeline/0.1 (+https://github.com/Imrobbailey2/AgroEcosystemSim)"
 FIGSHARE_API = "https://api.figshare.com/v2/articles/{id}"
 # City limits and the county outline run before parcel shapes so the map size
-# report can count parcels inside city limits.
-STEPS = ("soils", "budgets", "weather", "parcels", "ers", "city_limits", "county_outline", "parcel_shapes")
+# report can count parcels inside city limits. Soil polygons (Increment 4a) run
+# last; their measurement report reads the committed county map pack.
+STEPS = ("soils", "budgets", "weather", "parcels", "ers", "city_limits", "county_outline", "parcel_shapes",
+         "soil_polygons")
 MAP_STEPS = {
     "city_limits": mapdata.fetch_city_limits,
     "county_outline": mapdata.fetch_county_outline,
@@ -230,6 +232,13 @@ def fetch_map_step(step: str, region: dict[str, Any], out: Path, lock: Lock,
     MAP_STEPS[step](region, out, lambda url, raw, note: lock.add(source, url, raw, note), get)
 
 
+def fetch_soil_polygons(region: dict[str, Any], out: Path, lock: Lock,
+                        post: Callable[[str, bytes, dict[str, str]], bytes] = _post) -> None:
+    """SSURGO map-unit polygons for the survey area, projected to the map CRS (see soilpoly.py)."""
+    source = soilpoly.polygons_cfg(region)["source"]
+    soilpoly.fetch_soil_polygons(region, out, lambda url, raw, note: lock.add(source, url, raw, note), post)
+
+
 def run_fetch(region_id: str, only: list[str] | None = None) -> Path:
     base = sources_dir()
     region = read_json(base / "regions" / f"{region_id}.json")
@@ -258,6 +267,8 @@ def run_fetch(region_id: str, only: list[str] | None = None) -> Path:
             fetch_parcels(region, out, lock)
         elif step == "ers":
             fetch_ers(region, out, lock)
+        elif step == "soil_polygons":
+            fetch_soil_polygons(region, out, lock)
         else:
             fetch_map_step(step, region, out, lock)
         fetched_at[step] = now

@@ -58,7 +58,9 @@ updates:
   # shapely is pinned on purpose: map simplification must stay byte-stable so
   # `agroeco-pipeline build --map --check` reproduces the committed map pack
   # (Increment 3 architecture, approved 2026-11-16). Upgrade it deliberately,
-  # together with a map pack rebuild, never through Dependabot.
+  # together with a map pack rebuild, never through Dependabot. pyproj is
+  # pinned for the same reason (soil polygon projection, Increment 4a), and
+  # pyproj 3.8 drops Python 3.11, which CI still tests.
   - package-ecosystem: pip
     directory: /pipeline
     schedule:
@@ -73,6 +75,7 @@ updates:
       - dependencies
     ignore:
       - dependency-name: shapely
+      - dependency-name: pyproj
     groups:
       python-minor-and-patch:
         update-types:
