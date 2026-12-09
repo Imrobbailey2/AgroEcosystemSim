@@ -26,6 +26,7 @@ following the Increment 3 pattern.
 | 2026-12-08 | Requirements below approved with open assumptions A1-A5 as written. |
 | 2026-12-09 | 4a architecture approved as proposed, with D1-D5 as recommended: D1 SDA + pyproj; D2 shares in the map pack (separate file only if over 2 MB); D3 commit the soil polygon extract if 10 MB or less, decided from the step 4a.1 measurement; D4 non-farmable units kept in shares, excluded from fields; D5 replace `soil_units` and bump the data-pack format, after step 4a.2 confirms the game does not read `field-1`/`field-2`. |
 | 2026-12-09 | Step 4a.1 registers the soil polygons under the existing source `ssurgo-fl121` (same SSURGO database and Soil Data Access endpoint), so `sources.json`, and with it the committed data pack, does not change. `pyproj` is pinned to 3.7.2, the last release for Python 3.11. |
+| 2026-12-09 | Step 4a.2 plan approved: shares in the map pack, every map unit in the data pack, schema and validate checks. |
 | 2026-12-09 | Farmable rule A: only the non-soil units 99 Water and 61 Udorthents-Pits get `farmable: false`. Flooded, depressional and poorly drained units (for example 7, 46, 69, 25) stay farmable; their limits are left to later agronomy (yield and drainage effects), not to field placement. |
 
 ## Requirements
@@ -225,7 +226,7 @@ This proves source, CRS and size budget before any game code.
 | # | Step | Status |
 |---|---|---|
 | 0 | Docs: this note (requirements) | Done (this PR) |
-| 4a | Architecture (approved 2026-12-09), then: 4a.1 `soil_polygons` fetch + measurement (owner runs Fetch sources); 4a.2 shares in map pack + all map units in data pack, schema, validate; 4a.3 engine (`datapack.ts`, `farm.ts`, state v2, `establishFarm`, `setTenure`); 4a.4 UI (Farm this parcel, farm summary, a11y, offline); 4a.5 spot-check | 4a.1 merged (#52) and measured (run 48373297478); D2 and D3 confirmed; WSS comparison pending |
+| 4a | Architecture (approved 2026-12-09), then: 4a.1 `soil_polygons` fetch + measurement (owner runs Fetch sources); 4a.2 shares in map pack + all map units in data pack, schema, validate; 4a.3 engine (`datapack.ts`, `farm.ts`, state v2, `establishFarm`, `setTenure`); 4a.4 UI (Farm this parcel, farm summary, a11y, offline); 4a.5 spot-check | 4a.1 merged (#52) and measured (run 48373297478); D2 and D3 confirmed; WSS export tool merged (#54), comparison pending; 4a.2 code in review, data run pending |
 | 4b | Architecture, then season engine and screens, spot-check | Not started |
 | 4c | Architecture, then SCORM integration and packaging, Canvas check | Not started |
 
@@ -291,14 +292,52 @@ Notes for step 4a.2:
 - P2988 shows why D4 matters: 15.5% of it is Water, which must stay in the
   shares but never become a field.
 
+## Step 4a.2: soil shares in the packs (plan approved 2026-12-09)
+
+Code: `soilshare.py` (new), `mappack.py`, `soils.py`, `fetch.py`, `build.py`,
+`validate.py`, both schemas, `regions/suwannee.json` (see `pipeline/README.md`,
+"Soil shares and soil units").
+
+| Pack | Change |
+|---|---|
+| Map pack | Per parcel `coverage_pct` and `soils [{mu, pct}]`; pack-level `soils` block (`map_units [{mukey, musym}]`, survey version, 95% coverage threshold); `inputs.soil_polygons_sha256`; `ssurgo-fl121` cited. **`format_version` stays 1**: the fields are additive and the current game loader ignores them, so the bump moves to step 4a.3, together with the loader that needs the soils. |
+| Data pack | `format_version` 2. `soil_units` = every map unit in FL121 (D5; replaces `field-1`/`field-2`, which nothing in the game reads), ID `fl121-<musym>`, `farmable` (rule A). |
+| Fetch | The `soils` step downloads all map units, components and horizons of FL121, so it must run again. |
+
+Checks added: shares sum to 100% +/- 1%, sorted, valid `mu`; coverage at least
+95%; every listed map unit used; data-pack soil units unique, at least one
+farmable, every farmable unit with layers and plant-available water; map units
+in the map pack exist in the data pack (checked by `build --map` when the data
+pack is present). `build --map` and the Fetch sources summary report selectable
+parcels with no farmable soil (only water or pits); the engine (step 4a.3) will
+refuse to farm those, so parcel IDs stay stable.
+
+Other changes: the Increment 3 privacy spot-check (`scripts/spot_check_inc3.py`)
+allows the two soil fields; datapack schema `theta_fc`/`theta_wp` maximum raised
+to 1 for organic (muck) horizons. If a farmable map unit's dominant component has
+no water-retention data, layers come from the largest component that has it
+(`profile_component`); if none has, the fetch fails and lists the units.
+
+To finish (project owner):
+
+1. Merge PR #53 (soil polygons) into `inc4-farm-season`, then the step 4a.2 PR
+   branch is just the code.
+2. Run **Fetch sources** from the step 4a.2 branch with `only` = `soils`. It
+   refetches the soil tables and rebuilds both packs. Record here: data pack
+   soil units, map pack bytes, parcels with no farmable soil.
+3. Open the `data/fetch-<run>` PR into the step 4a.2 branch; CI must be green
+   (the committed packs only match a fresh build after this run), then merge
+   the step 4a.2 PR into `inc4-farm-season`.
+
 ## Resume here (saved 2026-12-09)
 
 Where work stopped, so it can be picked up later:
 
-1. **Next action:** compare spot-check rows 1-3 with Web Soil Survey (use the
-   Export AOI shapefiles workflow) and record the result above, merge the
-   `data/fetch-48373297478` PR, then approve the step 4a.2 plan (shares in the
-   map pack, all 51 map units in the data pack, farmable rule A).
+1. **Next action:** merge PR #53, run Fetch sources (`only` = `soils`) from
+   the step 4a.2 branch and merge its data PR, then merge step 4a.2 (see "To
+   finish" above). In parallel, compare spot-check rows 1-3 with Web Soil Survey
+   (Export AOI shapefiles workflow) and record the result. Then step 4a.3
+   (engine: `datapack.ts`, `farm.ts`, state v2, map-pack format 2).
 2. **Housekeeping still open:**
    - Dependabot #36 (vitest 3.2.7 -> 5.1.2): a rebase was requested on
      2026-12-08; merge when CI on the new base is green. #40 and #41 were closed
