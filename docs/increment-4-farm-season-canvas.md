@@ -1,8 +1,9 @@
 # Increment 4: parcel to farm, first season, Canvas save and resume (design note)
 
 Status: **requirements approved 2026-12-08** (project owner). Architecture for
-sub-increment 4a **proposed 2026-12-08, awaiting owner approval** (see
-"Architecture (4a)" and "Resume here"). Branch `inc4-farm-season`, umbrella PR #51.
+sub-increment 4a **approved 2026-12-09** with decisions D1-D5 as recommended.
+Step 4a.1 (soil polygon fetch and measurement) in review. Branch
+`inc4-farm-season`, umbrella PR #51.
 
 Increment 4 combines three options the owner approved together on 2026-12-08:
 A (parcel to farm), B (first season loop) and C (Canvas save and resume). It is
@@ -22,6 +23,8 @@ following the Increment 3 pattern.
 | 2026-12-08 | Increment 4 = options A + B + C, delivered as 4a, 4b, 4c. |
 | 2026-12-08 | Increment 3 closed with deferred items (spot-check rows 7 and 11; screen-reader issue #48, `docs/deferred-items.md` item 3). They do not block Increment 4. |
 | 2026-12-08 | Requirements below approved with open assumptions A1-A5 as written. |
+| 2026-12-09 | 4a architecture approved as proposed, with D1-D5 as recommended: D1 SDA + pyproj; D2 shares in the map pack (separate file only if over 2 MB); D3 commit the soil polygon extract if 10 MB or less, decided from the step 4a.1 measurement; D4 non-farmable units kept in shares, excluded from fields; D5 replace `soil_units` and bump the data-pack format, after step 4a.2 confirms the game does not read `field-1`/`field-2`. |
+| 2026-12-09 | Step 4a.1 registers the soil polygons under the existing source `ssurgo-fl121` (same SSURGO database and Soil Data Access endpoint), so `sources.json`, and with it the committed data pack, does not change. `pyproj` is pinned to 3.7.2, the last release for Python 3.11. |
 
 ## Requirements
 
@@ -90,7 +93,7 @@ screen-reader fix.
 | A4 | Irrigation: assumed irrigated, matching the irrigated corn budget; weather mainly affects cost rather than yield. |
 | A5 | Season length: one season in Increment 4; the second year comes in Increment 5. |
 
-## Architecture (4a): proposed 2026-12-08, awaiting approval
+## Architecture (4a): proposed 2026-12-08, approved 2026-12-09
 
 **Approach:** follow the Increment 3 map pattern. A new fetch step downloads
 FL121 soil map-unit polygons once; the offline build intersects them with the
@@ -191,7 +194,7 @@ size before and after.
 
 | Risk | Likelihood | Impact | Mitigation |
 |---|---|---|---|
-| SDA timeouts / record limits | Med | Med | Page by mukey; retry; fail loudly with the query |
+| SDA timeouts / record limits | Med | Med | Keyset paging by `mupolygonkey` (200 per page, configurable); retry; fail loudly with the page |
 | Soil polygon extract too large to commit | Med | Low | Step 1 measures first; 1 m simplification |
 | CRS / sliver mismatches | Med | Low | Same projection and quantisation as parcels; `make_valid`; +/- 1% tolerance |
 | Map pack over 2 MB | Low | High | Index-encoded shares; fallback: separate soils file |
@@ -204,7 +207,7 @@ Fetch FL121 polygons, measure count, size and coverage, and compute shares for
 the Increment 3 spot-check rows 1-3 parcels, compared with Web Soil Survey.
 This proves source, CRS and size budget before any game code.
 
-### Open decisions (recommendations, awaiting approval)
+### Decisions (approved 2026-12-09 as recommended)
 
 | # | Decision | Options | Recommendation |
 |---|---|---|---|
@@ -219,18 +222,35 @@ This proves source, CRS and size budget before any game code.
 | # | Step | Status |
 |---|---|---|
 | 0 | Docs: this note (requirements) | Done (this PR) |
-| 4a | Architecture (proposed 2026-12-08, awaiting approval), then: 4a.1 `soil_polygons` fetch + measurement (owner runs Fetch sources); 4a.2 shares in map pack + all map units in data pack, schema, validate; 4a.3 engine (`datapack.ts`, `farm.ts`, state v2, `establishFarm`, `setTenure`); 4a.4 UI (Farm this parcel, farm summary, a11y, offline); 4a.5 spot-check | Architecture proposed |
+| 4a | Architecture (approved 2026-12-09), then: 4a.1 `soil_polygons` fetch + measurement (owner runs Fetch sources); 4a.2 shares in map pack + all map units in data pack, schema, validate; 4a.3 engine (`datapack.ts`, `farm.ts`, state v2, `establishFarm`, `setTenure`); 4a.4 UI (Farm this parcel, farm summary, a11y, offline); 4a.5 spot-check | 4a.1 code in review; fetch run pending |
 | 4b | Architecture, then season engine and screens, spot-check | Not started |
 | 4c | Architecture, then SCORM integration and packaging, Canvas check | Not started |
 
-## Resume here (saved 2026-12-08)
+## Step 4a.1: soil polygon fetch and measurement
+
+Code: `pipeline/src/agroeco_pipeline/soilpoly.py`, fetch step `soil_polygons`
+(see `pipeline/README.md`, "Soil map polygons"). Tests use synthetic polygons
+and a stand-in projector (no network); one test checks the real pyproj
+projection of Live Oak into EPSG:3086.
+
+To measure (project owner):
+
+1. Merge the step 4a.1 PR into `inc4-farm-season`.
+2. Run **Fetch sources** from `inc4-farm-season` with `only` = `soil polygons`.
+3. Read "Soil map measurements" in the run summary and record here:
+   polygon count, extract bytes (D3), parcels under 95% coverage, map units per
+   parcel, estimated map-pack bytes (D2), and the shares for spot-check rows 1-3.
+4. Compare those three parcels' shares with a Web Soil Survey AOI drawn over the
+   same parcels (within about 5 percentage points), then merge the
+   `data/fetch-<run>` PR.
+
+## Resume here (saved 2026-12-09)
 
 Where work stopped, so it can be picked up later:
 
-1. **Next action:** project owner approves (or changes) the 4a architecture and
-   decisions D1-D5 above. Then record the approval in "Decisions" and start step
-   4a.1 (`soil_polygons` fetch step and measurement report) as a PR into
-   `inc4-farm-season`.
+1. **Next action:** review and merge the step 4a.1 PR, then run the fetch and
+   record the measurements (above). Step 4a.2 (shares in the map pack, all map
+   units in the data pack) starts once D2 and D3 are confirmed by the numbers.
 2. **Housekeeping still open:**
    - Dependabot #36 (vitest 3.2.7 -> 5.1.2): a rebase was requested on
      2026-12-08; merge when CI on the new base is green. #40 and #41 were closed
@@ -242,5 +262,6 @@ Where work stopped, so it can be picked up later:
      deletes branches whose PR is merged or closed). Consider enabling
      "Automatically delete head branches".
    - Optional: create a `deferred` label and add it to #48.
-3. **Parked:** #48 (VoiceOver issue, `docs/deferred-items.md` item 3) and PR #50
-   (candidate fix, not merged, not yet tested with VoiceOver).
+3. **Parked:** #48 (VoiceOver issue, `docs/deferred-items.md` item 3). PR #50
+   (candidate fix, not tested with VoiceOver) was closed unmerged on 2026-12-08;
+   its branch `fix-48-details-announce` is kept for the deferred fix.
