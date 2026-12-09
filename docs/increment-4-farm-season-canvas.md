@@ -2,7 +2,8 @@
 
 Status: **requirements approved 2026-12-08** (project owner). Architecture for
 sub-increment 4a **approved 2026-12-09** with decisions D1-D5 as recommended.
-Step 4a.1 (soil polygon fetch and measurement) in review. Branch
+Step 4a.1 (soil polygon fetch and measurement) merged and measured; D2 and D3
+confirmed by the measurements. Branch
 `inc4-farm-season`, umbrella PR #51.
 
 Increment 4 combines three options the owner approved together on 2026-12-08:
@@ -222,7 +223,7 @@ This proves source, CRS and size budget before any game code.
 | # | Step | Status |
 |---|---|---|
 | 0 | Docs: this note (requirements) | Done (this PR) |
-| 4a | Architecture (approved 2026-12-09), then: 4a.1 `soil_polygons` fetch + measurement (owner runs Fetch sources); 4a.2 shares in map pack + all map units in data pack, schema, validate; 4a.3 engine (`datapack.ts`, `farm.ts`, state v2, `establishFarm`, `setTenure`); 4a.4 UI (Farm this parcel, farm summary, a11y, offline); 4a.5 spot-check | 4a.1 code in review; fetch run pending |
+| 4a | Architecture (approved 2026-12-09), then: 4a.1 `soil_polygons` fetch + measurement (owner runs Fetch sources); 4a.2 shares in map pack + all map units in data pack, schema, validate; 4a.3 engine (`datapack.ts`, `farm.ts`, state v2, `establishFarm`, `setTenure`); 4a.4 UI (Farm this parcel, farm summary, a11y, offline); 4a.5 spot-check | 4a.1 merged (#52) and measured (run 48373297478); D2 and D3 confirmed; WSS comparison pending |
 | 4b | Architecture, then season engine and screens, spot-check | Not started |
 | 4c | Architecture, then SCORM integration and packaging, Canvas check | Not started |
 
@@ -244,13 +245,53 @@ To measure (project owner):
    same parcels (within about 5 percentage points), then merge the
    `data/fetch-<run>` PR.
 
+### Measurements (Fetch sources run 48373297478, 2026-12-09)
+
+Source: `pipeline/sources/extracted/suwannee/soil_measurements.json`. SSURGO
+FL121, survey version `saverest` 9/2/2026 3:58:00 PM.
+
+| Measure | Value | Decision |
+|---|---|---|
+| Soil polygons / vertices / SDA pages | 2,996 / 362,045 / 15 | |
+| Map units in the survey area | 52 | |
+| `soil_polygons.json` size | 5,895,979 bytes (limit 10,000,000) | **D3 confirmed: committed** |
+| Selectable parcels measured | 5,974 | |
+| Parcels under 95% soil coverage | 0; no parcel without soil data | |
+| Share sums per parcel | 99.8% to 100.2% (F2 needs 100% +/- 1%) | |
+| Map units on selectable parcels | 51 (D5: the data pack needs `soil_units` for all of them) | |
+| Map units per parcel | 1: 2,143; 2: 2,038; 3: 943; 4: 434; 5: 192; 6: 114; 7: 65; 8: 26; 9: 9; 10: 4; 11: 3; 12: 3 | |
+| Map pack estimate with shares | 1,056,666 + 458,646 = 1,515,312 bytes (budget 2,000,000) | **D2 confirmed: shares in the map pack** |
+
+Largest map units by selectable acres (297,888 acres in total): 13
+Blanton-Alpin-Bonneau 22.0%, 29 Alpin fine sand 16.3%, 11
+Bonneau-Blanton-Padlock 13.6%, 5 Blanton-Bonneau 7.8%, 43
+Blanton-Foxworth-Alpin 6.6%. Non-soil units on selectable parcels: 99 Water
+(818 acres) and 61 Udorthents-Pits (808 acres).
+
+Spot-check rows 1-3 (compare with a Web Soil Survey AOI over the same parcel):
+
+| Row | Parcel | Acres | Coverage | Shares |
+|---|---|---|---|---|
+| 1 | P0001 | 30.48 | 100.0% | 43 Blanton-Foxworth-Alpin 70.7%; 14 Blanton-Bonneau 5-8% slopes 29.3% |
+| 2 | P2988 | 11.04 | 100.0% | 7 Bigbee-Garcon-Meggett (occasionally flooded) 70.6%; 99 Water 15.5%; 2 Ocilla-Albany-Blanton 7.4%; 43 Blanton-Foxworth-Alpin 6.4% |
+| 3 | P2891 | 640.00 | 100.0% | 35 Mascotte-Sapelo 72.3%; 46 Pamlico-Olustee-Pottsburg (depressional) 20.6%; 69 Osier-Bibb-Albany (frequently flooded) 3.6%; 25 Pantego 3.5% |
+
+WSS comparison: _pending (project owner)_.
+
+Notes for step 4a.2:
+
+- 36% of selectable parcels (2,143) lie on a single map unit, so assumption A1
+  (both fields on the same unit) applies to many farms.
+- P2988 shows why D4 matters: 15.5% of it is Water, which must stay in the
+  shares but never become a field.
+
 ## Resume here (saved 2026-12-09)
 
 Where work stopped, so it can be picked up later:
 
-1. **Next action:** review and merge the step 4a.1 PR, then run the fetch and
-   record the measurements (above). Step 4a.2 (shares in the map pack, all map
-   units in the data pack) starts once D2 and D3 are confirmed by the numbers.
+1. **Next action:** compare spot-check rows 1-3 with Web Soil Survey and record
+   the result above, merge the `data/fetch-48373297478` PR, then approve the
+   step 4a.2 plan (shares in the map pack, all 51 map units in the data pack).
 2. **Housekeeping still open:**
    - Dependabot #36 (vitest 3.2.7 -> 5.1.2): a rebase was requested on
      2026-12-08; merge when CI on the new base is green. #40 and #41 were closed
