@@ -57,8 +57,9 @@ def test_content(tmp_path: Path) -> None:
     assert len(pack["weather_years"][0]["daily"]["et0_mm"]) == 365
     assert pack["format_version"] == 2
     units = {u["musym"]: u for u in pack["soil_units"]}
-    assert [u["mukey"] for u in pack["soil_units"]] == ["1001", "1002", "1061", "1099"]  # every map unit, by mukey
-    assert {m: u["farmable"] for m, u in units.items()} == {"13": True, "11": True, "61": False, "99": False}
+    assert [u["mukey"] for u in pack["soil_units"]] == ["1001", "1002", "1061", "1083", "1099"]  # every unit, by mukey
+    assert {m: u["farmable"] for m, u in units.items()} == {"13": True, "11": True, "61": False, "83": False,
+                                                            "99": False}
     assert units["13"]["id"] == "fl121-13" and units["13"]["dominant_component"]["name"] == "Blanton"
     assert units["99"]["layers"] == [] and units["99"]["taw_mm_top_100cm"] is None  # water: no profile
     assert units["61"]["layers"] and "non-farmable" in units["61"]["prov"]["method"]

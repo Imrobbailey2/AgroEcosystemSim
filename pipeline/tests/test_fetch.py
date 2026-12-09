@@ -108,6 +108,7 @@ AREA_UNITS = [
     ["FL121", "v", "1", "13", "Blanton-Alpin-Bonneau complex, 0 to 5 percent slopes"],
     ["FL121", "v", "2", "61", "Udorthents-Pits complex, 1 to 8 percent slopes"],
     ["FL121", "v", "3", "99", "Water"],
+    ["FL121", "v", "4", "83", "Urban land"],
 ]
 
 
@@ -116,8 +117,8 @@ def test_fetch_soils_takes_every_map_unit_in_the_survey_area(tmp_path: Path) -> 
     lock = fetch.Lock()
     fetch.fetch_soils(REGION, tmp_path, lock, post=post)
     assert "mu.muname IN" not in queries[0] and "'FL121'" in queries[0]
-    assert "IN (1,2,3)" in queries[1]
-    assert [m["musym"] for m in read_json(tmp_path / "sda_mapunits.json")] == ["13", "61", "99"]
+    assert "IN (1,2,3,4)" in queries[1]
+    assert [m["musym"] for m in read_json(tmp_path / "sda_mapunits.json")] == ["13", "61", "99", "83"]
     assert [e["note"] for e in lock.entries] == ["mapunits", "components", "horizons"]
 
 
