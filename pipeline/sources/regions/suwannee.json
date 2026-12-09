@@ -8,7 +8,8 @@
     "max_depth_cm": 150,
     "non_farmable": [
       {"musym": "99", "muname": "Water"},
-      {"musym": "61", "muname": "Udorthents-Pits complex, 1 to 8 percent slopes"}
+      {"musym": "61", "muname": "Udorthents-Pits complex, 1 to 8 percent slopes"},
+      {"musym": "83", "muname": "Urban land"}
     ],
     "polygons": {
       "source": "ssurgo-fl121",

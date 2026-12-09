@@ -127,12 +127,13 @@ def _comp(mukey: str, cokey: str, name: str, pct: int, drainage: str = "Well dra
             "hydgrp": "A", "drainagecl": drainage, "taxclname": "x"}
 
 
-# The whole synthetic survey area: two soils plus the two non-farmable units named in
-# the real region config (soils.non_farmable, rule A). Water has no horizons.
+# The whole synthetic survey area: two soils plus the three non-farmable units named in
+# the real region config (soils.non_farmable, rule A). Water and Urban land have no horizons.
 SDA_MAPUNITS = [
     _mu("1001", "13", "Blanton-Alpin-Bonneau complex, 0 to 5 percent slopes"),
     _mu("1002", "11", "Bonneau-Blanton-Padlock complex, 0 to 5 percent slopes"),
     _mu("1061", "61", "Udorthents-Pits complex, 1 to 8 percent slopes"),
+    _mu("1083", "83", "Urban land"),
     _mu("1099", "99", "Water"),
 ]
 SDA_COMPONENTS = [
@@ -140,6 +141,7 @@ SDA_COMPONENTS = [
     _comp("1001", "12", "Alpin", 30, "Excessively drained"),
     _comp("1002", "21", "Bonneau", 50),
     _comp("1061", "61", "Udorthents", 60),
+    _comp("1083", "83", "Urban land", 96, ""),
     _comp("1099", "99", "Water", 100, ""),
 ]
 
