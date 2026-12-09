@@ -1436,7 +1436,7 @@
   "format": "agroeco-datapack",
   "format_version": 1,
   "inputs": {
-    "fetch_lock_sha256": "0a5ac62e62b40196f3664a2dbfb5f89d1901274f06a762cb79593aee5eed0185",
+    "fetch_lock_sha256": "8946bfbb5cdd78f51ebc8754a3076b1187979cb82228f91fb345b523acd7ac56",
     "fetched_at": {
       "budgets": "2026-11-13T20:46:42Z",
       "city_limits": "2026-11-16T17:35:10Z",
@@ -1444,6 +1444,7 @@
       "ers": "2026-11-09T16:17:20Z",
       "parcel_shapes": "2026-11-16T17:35:10Z",
       "parcels": "2026-11-09T16:17:20Z",
+      "soil_polygons": "2026-12-09T18:24:07Z",
       "soils": "2026-10-20T19:58:05Z",
       "weather": "2026-10-20T19:58:05Z"
     }
