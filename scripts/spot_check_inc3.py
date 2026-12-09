@@ -5,7 +5,8 @@ the map pack file itself:
 
 - Row 4 (privacy): no forbidden field names, no parcel-ID-like strings, no
   street addresses, sale or price fields; every parcel has only the fields
-  id, acres, dor_uc, zoning, bbox and rings, and its ID is P0001, P0002, ...
+  id, acres, dor_uc, zoning, bbox and rings (and, since Increment 4a, its soil
+  shares coverage_pct and soils), and its ID is P0001, P0002, ...
   in order. ``--search`` also looks for strings you saw on the Property
   Appraiser's map (an owner name, an address, a real parcel number).
 - Row 7 (only farmable parcels drawn): every parcel is at least the pack's
@@ -47,8 +48,9 @@ from agroeco_pipeline.validate import MAP_PARCEL_ID, MAP_TEXT_SCAN_SKIP, map_pri
 REPO_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_PACK = REPO_ROOT / "data" / "packs" / "suwannee-map-v0.1.0.json"
 
-# The only fields a parcel may carry (decision 2026-11-16, option A).
-PARCEL_KEYS = frozenset({"id", "acres", "dor_uc", "zoning", "bbox", "rings"})
+# The only fields a parcel may carry (decision 2026-11-16, option A), plus the soil
+# map-unit shares added in Increment 4a step 2 (public SSURGO data, no identifiers).
+PARCEL_KEYS = frozenset({"id", "acres", "dor_uc", "zoning", "bbox", "rings", "coverage_pct", "soils"})
 # Key fragments that would mean owner, address, sale or record-ID data got into the pack.
 FORBIDDEN_KEY_PARTS = ("OWN", "ADDR", "SITUS", "MAIL", "SALE", "PRICE", "LEGAL", "PARCEL_ID", "PARCELNO",
                        "ALT_KEY", "STATE_PAR", "OBJECTID", "GLOBALID", "FIDU")
