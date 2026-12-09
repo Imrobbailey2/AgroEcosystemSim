@@ -1295,6 +1295,134 @@
       "source": "fgio-fl-statewide-parcels",
       "step": "parcel_shapes",
       "url": "https://services9.arcgis.com/Gh9awoU677aKree0/arcgis/rest/services/Florida_Statewide_Cadastral/FeatureServer/0/query?where=%28CO_NO+%3D+71%29+AND+%3CID+range%2C+132+ids%3E&outFields=CO_NO%2CDOR_UC%2CLND_SQFOOT&returnGeometry=true&outSR=3086&geometryPrecision=0&f=json&maxAllowableOffset=1"
+    },
+    {
+      "bytes": 5002,
+      "note": "map units in FL121",
+      "sha256": "0196a44ee20f24f67e8939405350823e5a585a605c827d50d70fbe5ae2cf02b8",
+      "source": "ssurgo-fl121",
+      "step": "soil_polygons",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
+    },
+    {
+      "bytes": 852916,
+      "note": "mupolygon page 1 (mupolygonkey > 0, top 200)",
+      "sha256": "25216d85e9e5427bbaaeec1c882b01cf7749b05604c5b49538b68941b2adc2a9",
+      "source": "ssurgo-fl121",
+      "step": "soil_polygons",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
+    },
+    {
+      "bytes": 635910,
+      "note": "mupolygon page 2 (mupolygonkey > 382882842, top 200)",
+      "sha256": "f07caabda32f7110a0f6d6137160b59611424445c5811793ff3ad266f32b17af",
+      "source": "ssurgo-fl121",
+      "step": "soil_polygons",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
+    },
+    {
+      "bytes": 717965,
+      "note": "mupolygon page 3 (mupolygonkey > 382883042, top 200)",
+      "sha256": "be4a10dd2e5543978b622c992173b3cf1050f0f285251b3b846932bcf9d09a3c",
+      "source": "ssurgo-fl121",
+      "step": "soil_polygons",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
+    },
+    {
+      "bytes": 877881,
+      "note": "mupolygon page 4 (mupolygonkey > 382883242, top 200)",
+      "sha256": "5aa036eecad1b02a77f2722b72b23883c2ad29e45ff9a7d2af729c7d3d91abf3",
+      "source": "ssurgo-fl121",
+      "step": "soil_polygons",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
+    },
+    {
+      "bytes": 1237667,
+      "note": "mupolygon page 5 (mupolygonkey > 382883442, top 200)",
+      "sha256": "753d85bf0eabfc39a90ee69771ff9519de755468267306fe5e7ffdb3bed0b03c",
+      "source": "ssurgo-fl121",
+      "step": "soil_polygons",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
+    },
+    {
+      "bytes": 638885,
+      "note": "mupolygon page 6 (mupolygonkey > 382883642, top 200)",
+      "sha256": "8f247d8ef9712e1840ff0026605010c9ca68e61b8aacd3f0431544f83a5541e9",
+      "source": "ssurgo-fl121",
+      "step": "soil_polygons",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
+    },
+    {
+      "bytes": 1405010,
+      "note": "mupolygon page 7 (mupolygonkey > 382883842, top 200)",
+      "sha256": "e63b76974834bc587228793b0d6be05396c9da6ae6b4938fd78f23ac93f3930d",
+      "source": "ssurgo-fl121",
+      "step": "soil_polygons",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
+    },
+    {
+      "bytes": 933601,
+      "note": "mupolygon page 8 (mupolygonkey > 382884042, top 200)",
+      "sha256": "796ff1c49ee421aea3a79fd52013cc314f3f2cb3d22ee2fe7c32d22be651b1b0",
+      "source": "ssurgo-fl121",
+      "step": "soil_polygons",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
+    },
+    {
+      "bytes": 886108,
+      "note": "mupolygon page 9 (mupolygonkey > 382884242, top 200)",
+      "sha256": "932a4286d333e1d4cf45bdfe06a038c6e169768dc1336fbf2758ec387dd8130e",
+      "source": "ssurgo-fl121",
+      "step": "soil_polygons",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
+    },
+    {
+      "bytes": 825042,
+      "note": "mupolygon page 10 (mupolygonkey > 382884442, top 200)",
+      "sha256": "64dec3f76262efdfc78ff736de0e06a9051a11be4fbaff2bb71dd9cbd783bc82",
+      "source": "ssurgo-fl121",
+      "step": "soil_polygons",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
+    },
+    {
+      "bytes": 511099,
+      "note": "mupolygon page 11 (mupolygonkey > 382884642, top 200)",
+      "sha256": "bdb649f603f6c6217beecdcba2d465f11ca186b0f602c5c83f0ac979b0dc17fc",
+      "source": "ssurgo-fl121",
+      "step": "soil_polygons",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
+    },
+    {
+      "bytes": 1335750,
+      "note": "mupolygon page 12 (mupolygonkey > 382884842, top 200)",
+      "sha256": "3ac788fd030992dc7a9f724780ba11804f91526b880c091adc9244a064303a46",
+      "source": "ssurgo-fl121",
+      "step": "soil_polygons",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
+    },
+    {
+      "bytes": 1078038,
+      "note": "mupolygon page 13 (mupolygonkey > 382885042, top 200)",
+      "sha256": "57e4d5815f6875e85ae1a7aef308ee80c3440029135280122dacf7a6bbe4307c",
+      "source": "ssurgo-fl121",
+      "step": "soil_polygons",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
+    },
+    {
+      "bytes": 591554,
+      "note": "mupolygon page 14 (mupolygonkey > 382885242, top 200)",
+      "sha256": "d59b8b019f868a5dd5c49988b027b4bca1e28b72f8aa546044486f39bae1396d",
+      "source": "ssurgo-fl121",
+      "step": "soil_polygons",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
+    },
+    {
+      "bytes": 539142,
+      "note": "mupolygon page 15 (mupolygonkey > 382885442, top 200)",
+      "sha256": "7a164e2ec8f8be453d626317dd94b97cd465573f7604eb234c9d93e5f2953c10",
+      "source": "ssurgo-fl121",
+      "step": "soil_polygons",
+      "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest"
     }
   ],
   "fetched_at": {
@@ -1304,6 +1432,7 @@
     "ers": "2026-11-09T16:17:20Z",
     "parcel_shapes": "2026-11-16T17:35:10Z",
     "parcels": "2026-11-09T16:17:20Z",
+    "soil_polygons": "2026-12-09T18:24:07Z",
     "soils": "2026-10-20T19:58:05Z",
     "weather": "2026-10-20T19:58:05Z"
   },
