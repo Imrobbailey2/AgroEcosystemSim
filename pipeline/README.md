@@ -98,7 +98,7 @@ than `soils.polygons.commit_max_bytes` (10,000,000; decision D3). See
   unit in the survey area (D5; replaces `field-1`/`field-2`), sorted by mukey,
   with ID `<areasymbol>-<musym>` (e.g. `fl121-13`) and `farmable`. Farmable rule A
   (2026-12-09): only the units in `soils.non_farmable` (99 Water, 61
-  Udorthents-Pits) are not farmable; each entry names the symbol and the exact
+  Udorthents-Pits, 83 Urban land) are not farmable; each entry names the symbol and the exact
   map-unit name, so a renamed unit fails the build. Layers come from the dominant
   component, or from the largest component with water-retention data
   (`profile_component`). Non-farmable units may have no layers; a farmable unit
