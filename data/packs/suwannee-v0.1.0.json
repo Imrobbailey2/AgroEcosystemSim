@@ -5901,7 +5901,7 @@
         "pct": 96.0,
         "taxonomic_class": null
       },
-      "farmable": true,
+      "farmable": false,
       "id": "fl121-83",
       "layers": [
         {
@@ -5986,6 +5986,7 @@
       },
       "prov": {
         "loc": "areasymbol=FL121; mukey=1023397; cokey=28122311; layers from cokey=28122312",
+        "method": "non-farmable: soils.non_farmable in the region config (farmable rule A)",
         "sources": [
           "ssurgo-fl121"
         ]
