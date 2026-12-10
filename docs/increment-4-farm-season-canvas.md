@@ -3,7 +3,8 @@
 Status: **requirements approved 2026-12-08** (project owner). Architecture for
 sub-increment 4a **approved 2026-12-09** with decisions D1-D5 as recommended.
 Step 4a.1 (soil polygon fetch and measurement) merged and measured; D2 and D3
-confirmed by the measurements. Step 4a.2 merged (#55). Step 4a.3 (engine) in
+confirmed by the measurements. Step 4a.2 merged (#55). Step 4a.3 (engine)
+merged (#58, map pack rebuilt as format 2 in #59). Step 4a.4 (UI, with D8) in
 review. Branch
 `inc4-farm-season`, umbrella PR #51.
 
@@ -31,6 +32,8 @@ following the Increment 3 pattern.
 | 2026-12-09 | Farmable rule A: only the non-soil units 99 Water and 61 Udorthents-Pits get `farmable: false`. Flooded, depressional and poorly drained units (for example 7, 46, 69, 25) stay farmable; their limits are left to later agronomy (yield and drainage effects), not to field placement. |
 | 2026-12-09 | Rule A extended: 83 Urban land is also not farmable. It is 96% Urban land; the first data run gave it the soil profile of a 4% Blanton inclusion. |
 | 2026-12-10 | Step 4a.3 approved with D6 (a): the map pack goes to `format_version` 2 and the game loader requires the soil shares; and D7 (a): once a farm exists, selecting, deselecting or clearing parcels is rejected (`farm_established`). |
+| 2026-12-10 | D8 (option B): the second soil gets its own field only if that field is at least 10% of the parcel and at least 2 acres; otherwise both fields go on the largest farmable soil, half each, and the smaller soils are listed in the farm summary. Basis: NRCS National Soil Survey Handbook part 627 (a single limiting dissimilar inclusion of 10% or less stays part of a map unit; delineations of about 2 acres need unusually detailed field work). Changes spot-check row 2 (P2988). |
+| 2026-12-10 | Step 4a.4 approved, including the owned or rented choice in the farm summary. |
 
 ## Requirements
 
@@ -229,7 +232,7 @@ This proves source, CRS and size budget before any game code.
 | # | Step | Status |
 |---|---|---|
 | 0 | Docs: this note (requirements) | Done (this PR) |
-| 4a | Architecture (approved 2026-12-09), then: 4a.1 `soil_polygons` fetch + measurement (owner runs Fetch sources); 4a.2 shares in map pack + all map units in data pack, schema, validate; 4a.3 engine (`datapack.ts`, `farm.ts`, state v2, `establishFarm`, `setTenure`); 4a.4 UI (Farm this parcel, farm summary, a11y, offline); 4a.5 spot-check | 4a.1 merged (#52) and measured (run 48373297478); D2 and D3 confirmed; WSS export tool merged (#54), comparison pending; 4a.2 merged (#55; 6 parcels with no farmable soil); 4a.3 engine in review (branch `inc4a-engine`) |
+| 4a | Architecture (approved 2026-12-09), then: 4a.1 `soil_polygons` fetch + measurement (owner runs Fetch sources); 4a.2 shares in map pack + all map units in data pack, schema, validate; 4a.3 engine (`datapack.ts`, `farm.ts`, state v2, `establishFarm`, `setTenure`); 4a.4 UI (Farm this parcel, farm summary, a11y, offline); 4a.5 spot-check | 4a.1 merged (#52) and measured (run 48373297478); D2 and D3 confirmed; WSS export tool merged (#54), comparison pending; 4a.2 merged (#55; 6 parcels with no farmable soil); 4a.3 engine merged (#58, #59); 4a.4 UI with D8 in review (branch `inc4a-ui`) |
 | 4b | Architecture, then season engine and screens, spot-check | Not started |
 | 4c | Architecture, then SCORM integration and packaging, Canvas check | Not started |
 
@@ -351,7 +354,7 @@ Code: `game/src/engine/` `mappack.ts` (format 2, soil shares), `datapack.ts`
 
 | Item | Behaviour |
 |---|---|
-| Fields (F4) | 2 largest farmable map units; `acres_1 = acres x pct_1 / (pct_1 + pct_2)` rounded to 0.01, field 2 takes the rest, so the fields sum to the parcel's acres. One farmable unit: two half-size fields. |
+| Fields (F4) | 2 largest farmable map units; `acres_1 = acres x pct_1 / (pct_1 + pct_2)` rounded to 0.01, field 2 takes the rest, so the fields sum to the parcel's acres. One farmable unit: two half-size fields. Step 4a.4 adds D8: a second field under 10% of the parcel or under 2 acres is not made; both fields go on the largest unit instead. |
 | Not farmable | 6 parcels (P0822, P0854, P0867, P0948, P0967, P5761): `establishFarm` is rejected with `no_farmable_soil`. |
 | Selection lock (D7) | With a farm, `selectParcel`, `deselectParcel` and `clearSelection` are rejected with `farm_established`; `setMode` still works. |
 | Tenure (F6) | `setTenure` with `owned` or `rented` (from the data pack's `tenure_options`); land costs are charged in 4b. |
@@ -360,25 +363,45 @@ Code: `game/src/engine/` `mappack.ts` (format 2, soil shares), `datapack.ts`
 
 Expected spot-check values (real packs, tested in `real-packs.test.ts`): P0001
 fields on 43 and 14 (about 21.55 and 8.93 acres); P2988 fields on 7 and 2
-(about 9.99 and 1.05 acres; its 15.5% water is never a field); P2891 fields on
-35 and 46.
+(about 9.99 and 1.05 acres; its 15.5% water is never a field; changed by D8 in
+step 4a.4, see below); P2891 fields on 35 and 46.
 
-To finish (project owner):
+Finished: map pack rebuilt as format 2 (run 48602480880, #59), step PR #58
+merged 2026-12-10.
 
-1. Run **Fetch sources** from `inc4a-engine` with **build_only** (the map pack
-   becomes `format_version` 2; nothing else in it changes).
-2. Merge its `data/fetch-<run>` PR into `inc4a-engine` once CI is green, then
-   merge the step 4a.3 PR into `inc4-farm-season`.
+## Step 4a.4: UI (approved 2026-12-10)
 
-## Resume here (saved 2026-12-10, step 4a.3)
+Code: `game/src/ui/farm/` (new: `FarmSummary.tsx`, `soilData.ts`),
+`game/src/ui/map/` (`MapScreen.tsx`, `ParcelDetails.tsx`, `ParcelList.tsx`,
+`loadPack.ts`), `game/src/engine/farm.ts` (D8). See `game/src/ui/farm/README.md`.
+
+| Item | Behaviour |
+|---|---|
+| Data pack | `data/packs/suwannee-v0.1.0.json` is bundled as its own chunk (works offline, NF1) and loads alongside the map. `checkPackPair` must pass; otherwise the details panel says the soil data could not be loaded and farming is unavailable. The map still works. |
+| Soils (F5) | The details panel lists every soil on the parcel, largest first, with water, pits and urban land marked "not farmable". |
+| Farm this parcel (F4) | Shown for the selected parcel once the soil data is loaded. A parcel with no farmable soil gets an explanation instead. The button sends `establishFarm`; the farm summary appears and its heading takes focus. |
+| Farm summary | Table of the 2 fields: soil, acres (2 decimals), drainage class, plant-available water in the top 1 m (mm and inches). Smaller soils without a field are listed below it. |
+| Tenure (F6) | Owned or Rented radio buttons, sending `setTenure`; the choice is announced. Costs come in 4b. |
+| Selection lock (D7) | Once the farm exists, Select and Deselect disappear from the details panel and the list; Details stays. |
+| Field rule (D8) | `planFields` makes the second field only if it would be at least `MIN_FIELD_SHARE` (0.10) of the parcel and at least `MIN_FIELD_ACRES` (2). Otherwise both fields go on the largest farmable unit, half each. |
+
+Expected spot-check values with D8 (in `real-packs.test.ts`): P0001 unchanged
+(43 and 14, about 21.55 and 8.93 acres); **P2988 now has both fields on 7**
+(half the parcel each; soil 2 would have been 1.05 acres); P2891 unchanged (35
+and 46). The real-pack test also prints how many parcels have their second soil
+merged ("D8: N of 5,974 parcels") in the CI log.
+
+Not saved yet: the farm is lost on reload until 4c (SCORM save and resume).
+
+## Resume here (saved 2026-12-10, step 4a.4)
 
 Where work stopped, so it can be picked up later:
 
-1. **Next action:** finish step 4a.3 (rebuild with `build_only` from
-   `inc4a-engine`, merge the data PR, then the step PR; see "To finish" in
-   step 4a.3). In parallel, compare spot-check rows 1-3 with Web Soil Survey
-   (Export AOI shapefiles workflow) and record the result. Then step 4a.4
-   (UI: load the data pack, "Farm this parcel", farm summary).
+1. **Next action:** review and merge the step 4a.4 PR (`inc4a-ui` into
+   `inc4-farm-season`); record the D8 count from the CI log of
+   `real-packs.test.ts`. In parallel, compare spot-check rows 1-3 with Web Soil
+   Survey (Export AOI shapefiles workflow) and record the result. Then step
+   4a.5 (spot-check of the farm screens).
 2. **Housekeeping still open:**
    - Dependabot #36 (vitest 3.2.7 -> 5.1.2): a rebase was requested on
      2026-12-08; merge when CI on the new base is green. #40 and #41 were closed
