@@ -3,7 +3,8 @@
 Status: **requirements approved 2026-12-08** (project owner). Architecture for
 sub-increment 4a **approved 2026-12-09** with decisions D1-D5 as recommended.
 Step 4a.1 (soil polygon fetch and measurement) merged and measured; D2 and D3
-confirmed by the measurements. Branch
+confirmed by the measurements. Step 4a.2 data runs merged (#56, #57); 4a.2
+ready to merge (#55). Branch
 `inc4-farm-season`, umbrella PR #51.
 
 Increment 4 combines three options the owner approved together on 2026-12-08:
@@ -227,7 +228,7 @@ This proves source, CRS and size budget before any game code.
 | # | Step | Status |
 |---|---|---|
 | 0 | Docs: this note (requirements) | Done (this PR) |
-| 4a | Architecture (approved 2026-12-09), then: 4a.1 `soil_polygons` fetch + measurement (owner runs Fetch sources); 4a.2 shares in map pack + all map units in data pack, schema, validate; 4a.3 engine (`datapack.ts`, `farm.ts`, state v2, `establishFarm`, `setTenure`); 4a.4 UI (Farm this parcel, farm summary, a11y, offline); 4a.5 spot-check | 4a.1 merged (#52) and measured (run 48373297478); D2 and D3 confirmed; WSS export tool merged (#54), comparison pending; 4a.2 code in review, data run pending |
+| 4a | Architecture (approved 2026-12-09), then: 4a.1 `soil_polygons` fetch + measurement (owner runs Fetch sources); 4a.2 shares in map pack + all map units in data pack, schema, validate; 4a.3 engine (`datapack.ts`, `farm.ts`, state v2, `establishFarm`, `setTenure`); 4a.4 UI (Farm this parcel, farm summary, a11y, offline); 4a.5 spot-check | 4a.1 merged (#52) and measured (run 48373297478); D2 and D3 confirmed; WSS export tool merged (#54), comparison pending; 4a.2 data merged (#56, #57; 6 parcels with no farmable soil), PR #55 ready to merge |
 | 4b | Architecture, then season engine and screens, spot-check | Not started |
 | 4c | Architecture, then SCORM integration and packaging, Canvas check | Not started |
 
@@ -329,26 +330,26 @@ no water-retention data, layers come from the largest component that has it
 | Profile from a minor component (`profile_component`) | 19 and 20 Chiefland (no water-retention data for Chiefland): Otela 10% and Blanton 10%; both stay farmable |
 | Organic horizon | 54 Plummer muck, `theta_fc` 0.9 (schema maximum raised to 1) |
 | Map pack | 1,517,037 bytes of 2,000,000 (estimate 1,515,312) |
-| Parcels with no farmable soil | _to record from the rebuild run summary_ |
+| Parcels with no farmable soil | 6 of 5,974 (P0822, P0854, P0867, P0948, P0967, P5761); unchanged after adding 83 Urban land (rebuild run 48561794852, 2026-12-10). The engine will refuse to farm them (step 4a.3). |
 
 To finish (project owner):
 
 1. Done: PR #53 merged; Fetch sources (`only` = `soils`) run 48408705419.
-2. Merge `data/fetch-48408705419` into the step 4a.2 branch (its packs predate
-   the Urban land change, so the reproducible checks fail until step 3).
-3. Run **Fetch sources** from the step 4a.2 branch with **build_only**; merge
-   its `data/fetch-<run>` PR (CI green), record the parcels with no farmable
-   soil above, then merge the step 4a.2 PR into `inc4-farm-season`.
+2. Done (2026-12-10): `data/fetch-48408705419` merged into the step 4a.2 branch (#56).
+3. Done (2026-12-10): Fetch sources `build_only` run 48561794852 merged (#57);
+   only change: `fl121-83` set to non-farmable. Map pack unchanged (1,517,037
+   bytes). Parcels with no farmable soil recorded above.
+4. Merge the step 4a.2 PR (#55) into `inc4-farm-season` once CI is green.
 
-## Resume here (saved 2026-12-09)
+## Resume here (saved 2026-12-10)
 
 Where work stopped, so it can be picked up later:
 
-1. **Next action:** finish step 4a.2 (merge the soils data PR, rebuild with
-   `build_only`, merge its data PR, then PR #55; see "To finish" above). In
-   parallel, compare spot-check rows 1-3 with Web Soil Survey (Export AOI
+1. **Next action:** merge PR #55 (step 4a.2; data PRs #56 and #57 are merged).
+   In parallel, compare spot-check rows 1-3 with Web Soil Survey (Export AOI
    shapefiles workflow) and record the result. Then step 4a.3
-   (engine: `datapack.ts`, `farm.ts`, state v2, map-pack format 2).
+   (engine: `datapack.ts`, `farm.ts`, state v2, map-pack format 2; refuse to
+   farm the 6 parcels with no farmable soil).
 2. **Housekeeping still open:**
    - Dependabot #36 (vitest 3.2.7 -> 5.1.2): a rebase was requested on
      2026-12-08; merge when CI on the new base is green. #40 and #41 were closed
