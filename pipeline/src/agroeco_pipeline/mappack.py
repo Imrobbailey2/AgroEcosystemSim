@@ -1,7 +1,8 @@
 """County map pack (Increment 3, step 2): selectable parcels, city limits and county outline.
 
 Builds ``data/packs/<region>-map-v<version>.json`` from the committed map extracts
-(``parcel_shapes.json``, ``city_limits.json``, ``county_outline.json``). The build
+(``parcel_shapes.json``, ``city_limits.json``, ``county_outline.json``,
+``soil_polygons.json``). The build
 is offline and deterministic (byte-identical output for the same inputs).
 
 Project-owner decisions:
@@ -10,6 +11,11 @@ Project-owner decisions:
   from DOR land-use codes (review item ``parcel-eligibility-interim``).
 - 2026-12-01: simplification tolerance 5 m; the pack holds only the selectable
   parcels, with the county outline and the city limits as background.
+- 2026-12-09 (Increment 4a step 2, D2): each parcel also carries its SSURGO soil
+  map-unit shares (``coverage_pct``, ``soils``), indexing the pack-level
+  ``soils.map_units`` list (see soilshare.py).
+- 2026-12-10 (Increment 4a step 3, D6): ``format_version`` 2, because the game
+  loader now requires the soil shares; it rejects version 1 packs.
 
 Geometry is in the region's map CRS (EPSG:3086, metres). Each ring is simplified
 (Douglas-Peucker), rounded to whole metres and delta-encoded as
@@ -27,12 +33,13 @@ from typing import Any
 
 import shapely
 
-from agroeco_pipeline import mapmeasure
+from agroeco_pipeline import mapmeasure, soilshare
 from agroeco_pipeline.common import PipelineError, packs_dir, read_json, sha256_bytes, sources_dir
 from agroeco_pipeline.mapdata import CITY_LIMITS_FILE, COUNTY_OUTLINE_FILE, PARCEL_SHAPES_FILE, map_cfg
+from agroeco_pipeline.soilpoly import SOIL_POLYGONS_FILE, polygons_cfg
 
 FORMAT = "agroeco-mappack"
-FORMAT_VERSION = 1
+FORMAT_VERSION = 2
 INCLUDE_MODES = ("selectable_only",)
 ELIGIBILITY_BASIS = "interim_land_use"
 REVIEW_FLAG = "parcel-eligibility-interim"
@@ -182,25 +189,41 @@ def selectable_parcels(
     return items, dict(sorted(excluded.items()))
 
 
+def _read_soil_extract(extracted: Path) -> tuple[dict[str, Any], bytes]:
+    path = extracted / SOIL_POLYGONS_FILE
+    if not path.exists():
+        raise PipelineError(
+            f"missing soil map extract {path}: run the 'Fetch sources' workflow with only = soil polygons "
+            f"(or `agroeco-pipeline fetch --region <region> --only soil_polygons`)"
+        )
+    return _read_extract(extracted, SOIL_POLYGONS_FILE)
+
+
 def build_map_pack(region_id: str) -> dict[str, Any]:
     """Assemble the map pack dict (not yet validated or written)."""
     base = sources_dir()
     region = read_json(base / "regions" / f"{region_id}.json")
     cfg = map_cfg(region)
     pcfg = pack_cfg(region)
+    scfg = polygons_cfg(region)
     tol = float(pcfg["tolerance_m"])
     lo, hi, min_acres = _rules(cfg)
     extracted = base / "extracted" / region_id
     shapes, shapes_raw = _read_extract(extracted, PARCEL_SHAPES_FILE)
     cities, cities_raw = _read_extract(extracted, CITY_LIMITS_FILE)
     county, county_raw = _read_extract(extracted, COUNTY_OUTLINE_FILE)
+    soil, soil_raw = _read_soil_extract(extracted)
     expected_crs = f"EPSG:{cfg.get('crs_epsg')}"
-    for name, extract in ((PARCEL_SHAPES_FILE, shapes), (CITY_LIMITS_FILE, cities), (COUNTY_OUTLINE_FILE, county)):
+    for name, extract in ((PARCEL_SHAPES_FILE, shapes), (CITY_LIMITS_FILE, cities), (COUNTY_OUTLINE_FILE, county),
+                          (SOIL_POLYGONS_FILE, soil)):
         if extract.get("crs") != expected_crs:
-            raise PipelineError(f"{name} is in {extract.get('crs')}, expected {expected_crs}; re-run the map fetch")
+            raise PipelineError(f"{name} is in {extract.get('crs')}, expected {expected_crs}; re-run that fetch step")
+    if soil.get("source") != scfg["source"]:
+        raise PipelineError(f"{SOIL_POLYGONS_FILE} cites {soil.get('source')!r}, region config "
+                            f"soils.polygons.source is {scfg['source']!r}; re-run the soil_polygons fetch")
 
     registry = {s["id"]: s for s in read_json(base / "sources.json")["sources"]}
-    cited = sorted({shapes["source"], cities["source"], county["source"]})
+    cited = sorted({shapes["source"], cities["source"], county["source"], soil["source"]})
     unknown = [s for s in cited if s not in registry]
     if unknown:
         raise PipelineError(f"map extracts cite sources not in sources.json: {unknown}")
@@ -224,6 +247,10 @@ def build_map_pack(region_id: str) -> dict[str, Any]:
     items, excluded = selectable_parcels(shapes["parcels"], cities["cities"], cfg, tol)
     if not items:
         raise PipelineError("no selectable parcels: check map.agricultural_use_code_range and min_selectable_acres")
+    map_units, per_item = soilshare.parcel_soils(items, soil)
+    for item, extra in zip(items, per_item, strict=True):
+        item.update(extra)
+    min_cov = float(scfg.get("min_coverage_pct", 95))
     excluded_total = {**{f"at_fetch_{k}": v for k, v in (shapes.get("excluded") or {}).items()}, **excluded}
     return {
         "format": FORMAT,
@@ -234,6 +261,7 @@ def build_map_pack(region_id: str) -> dict[str, Any]:
             "parcel_shapes_sha256": sha256_bytes(shapes_raw),
             "city_limits_sha256": sha256_bytes(cities_raw),
             "county_outline_sha256": sha256_bytes(county_raw),
+            "soil_polygons_sha256": sha256_bytes(soil_raw),
         },
         "crs": expected_crs,
         "units": "m",
@@ -260,24 +288,43 @@ def build_map_pack(region_id: str) -> dict[str, Any]:
                           "point outside every city limit (decision 2026-11-16)",
             },
         },
+        "soils": soilshare.soils_block(soil, map_units, min_cov, soil["source"]),
         "parcels": {
             "count": len(items),
             "tolerance_m": tol,
             "order": ORDER,
             "parcels_in_extract": shapes.get("count", len(shapes["parcels"])),
             "excluded": excluded_total,
-            "prov": _prov(shapes["source"], shapes, f"{method} Acres from LND_SQFOOT / 43,560."),
+            "prov": {
+                "sources": sorted({shapes["source"], soil["source"]}),
+                "loc": f"{shapes['layer']} where {shapes['where']}; soil_polygons.json",
+                "method": f"{method} Acres from LND_SQFOOT / 43,560. coverage_pct and soils: "
+                          f"{soilshare.PACK_METHOD}",
+            },
             "items": items,
         },
     }
 
 
+def data_pack_path(region_id: str) -> Path:
+    """The region's data pack (holds the soil units the map pack's map units refer to)."""
+    region = read_json(sources_dir() / "regions" / f"{region_id}.json")
+    return packs_dir() / f"{region_id}-v{region['pack_version']}.json"
+
+
 def run_map_build(region_id: str, out: Path | None = None) -> Path:
-    """Build, validate and write the map pack; return its path."""
-    from agroeco_pipeline.validate import validate_map_pack
+    """Build, validate and write the map pack; return its path.
+
+    When the region's data pack exists, every map unit in the map pack must also be
+    one of its soil units (the data pack is built first by the fetch workflow).
+    """
+    from agroeco_pipeline.validate import cross_pack_problems, validate_map_pack
 
     pack = build_map_pack(region_id)
     problems = validate_map_pack(pack)
+    data_path = data_pack_path(region_id)
+    if data_path.exists():
+        problems.extend(cross_pack_problems(read_json(data_path), pack))
     if problems:
         raise PipelineError("map pack failed validation:\n  " + "\n  ".join(problems[:50]))
     target = out or map_pack_path(region_id, pack["pack_version"])

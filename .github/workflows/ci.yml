@@ -28,7 +28,9 @@ jobs:
   game:
     name: Game (lint, test, build, a11y)
     needs: data-guard
-    runs-on: ubuntu-latest
+    # Pinned: jobs that install Playwright's Chromium run on one known image.
+    # See scripts/ci_install_chromium.sh for why the install skips apt.
+    runs-on: ubuntu-26.04
     defaults:
       run:
         working-directory: game
@@ -50,8 +52,8 @@ jobs:
         run: npm test
       - name: Build (tsc + Vite)
         run: npm run build
-      - name: Install Playwright browser
-        run: npx playwright install --with-deps chromium
+      - name: Install Playwright browser (no apt) and check its libraries
+        run: bash "$GITHUB_WORKSPACE/scripts/ci_install_chromium.sh"
       - name: Accessibility check (axe, serious/critical = fail)
         run: npm run test:a11y
       - name: Upload Playwright report on failure
@@ -103,7 +105,8 @@ jobs:
   scorm-spike:
     name: SCORM round-trip spike (build, test, package)
     needs: data-guard
-    runs-on: ubuntu-latest
+    # Pinned for the same reason as the game job.
+    runs-on: ubuntu-26.04
     defaults:
       run:
         working-directory: spikes/scorm-roundtrip
@@ -124,8 +127,8 @@ jobs:
         run: npm run package
       - name: Check zip with an independent reader
         run: python3 -m zipfile -l artifacts/agroeco-scorm-roundtrip.zip
-      - name: Install Playwright browser
-        run: npx playwright install --with-deps chromium
+      - name: Install Playwright browser (no apt) and check its libraries
+        run: bash "$GITHUB_WORKSPACE/scripts/ci_install_chromium.sh"
       - name: Standalone round trip (Playwright)
         run: npm run test:e2e
       - name: Upload SCORM zip for the Canvas test

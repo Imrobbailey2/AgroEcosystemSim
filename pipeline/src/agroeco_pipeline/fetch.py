@@ -23,7 +23,7 @@ from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
 
-from agroeco_pipeline import budget, ers, mapdata, parcels, sda, soils, weather
+from agroeco_pipeline import budget, ers, mapdata, parcels, sda, soilpoly, soils, weather
 from agroeco_pipeline.common import (
     PipelineError,
     read_json,
@@ -37,8 +37,10 @@ from agroeco_pipeline.xlsx import read_workbook
 USER_AGENT = "AgroEcosystemSim-pipeline/0.1 (+https://github.com/Imrobbailey2/AgroEcosystemSim)"
 FIGSHARE_API = "https://api.figshare.com/v2/articles/{id}"
 # City limits and the county outline run before parcel shapes so the map size
-# report can count parcels inside city limits.
-STEPS = ("soils", "budgets", "weather", "parcels", "ers", "city_limits", "county_outline", "parcel_shapes")
+# report can count parcels inside city limits. Soil polygons (Increment 4a) run
+# last; their measurement report reads the committed county map pack.
+STEPS = ("soils", "budgets", "weather", "parcels", "ers", "city_limits", "county_outline", "parcel_shapes",
+         "soil_polygons")
 MAP_STEPS = {
     "city_limits": mapdata.fetch_city_limits,
     "county_outline": mapdata.fetch_county_outline,
@@ -82,21 +84,21 @@ class Lock:
 
 def fetch_soils(region: dict[str, Any], out: Path, lock: Lock,
                 post: Callable[[str, bytes, dict[str, str]], bytes] = _post) -> None:
+    """Every map unit in the survey area, with components and horizons (decision D5, step 4a.2)."""
     cfg = region["soils"]
-    names = [f["muname"] for f in cfg["fields"]]
-    raw, mapunits = sda.run_query(post, sda.mapunit_query(cfg["areasymbol"], names))
+    raw, mapunits = sda.run_query(post, sda.area_mapunits_query(cfg["areasymbol"]))
     lock.add(cfg["source"], sda.SDA_URL, raw, "mapunits")
-    found = {m["muname"] for m in mapunits}
-    missing = [n for n in names if n not in found]
-    if missing:
-        raise PipelineError(f"map units not found in {cfg['areasymbol']}: {missing}")
+    if not mapunits:
+        raise PipelineError(f"Soil Data Access returned no map units for {cfg['areasymbol']}")
     raw_c, comps = sda.run_query(post, sda.component_query([str(m["mukey"]) for m in mapunits]))
     lock.add(cfg["source"], sda.SDA_URL, raw_c, "components")
+    if not comps:
+        raise PipelineError(f"Soil Data Access returned no components for {cfg['areasymbol']}")
     raw_h, hz = sda.run_query(post, sda.horizon_query([str(c["cokey"]) for c in comps]))
     lock.add(cfg["source"], sda.SDA_URL, raw_h, "horizons")
     # Validate before writing so a bad fetch never lands.
-    soils.build_soil_units(cfg["fields"], mapunits, comps, hz, cfg["max_depth_cm"],
-                           cfg["source"], cfg["areasymbol"])
+    soils.build_soil_units(mapunits, comps, hz, cfg["max_depth_cm"], cfg["source"], cfg["areasymbol"],
+                           cfg.get("non_farmable"))
     write_json(out / "sda_mapunits.json", mapunits)
     write_json(out / "sda_components.json", comps)
     write_json(out / "sda_horizons.json", hz)
@@ -230,6 +232,13 @@ def fetch_map_step(step: str, region: dict[str, Any], out: Path, lock: Lock,
     MAP_STEPS[step](region, out, lambda url, raw, note: lock.add(source, url, raw, note), get)
 
 
+def fetch_soil_polygons(region: dict[str, Any], out: Path, lock: Lock,
+                        post: Callable[[str, bytes, dict[str, str]], bytes] = _post) -> None:
+    """SSURGO map-unit polygons for the survey area, projected to the map CRS (see soilpoly.py)."""
+    source = soilpoly.polygons_cfg(region)["source"]
+    soilpoly.fetch_soil_polygons(region, out, lambda url, raw, note: lock.add(source, url, raw, note), post)
+
+
 def run_fetch(region_id: str, only: list[str] | None = None) -> Path:
     base = sources_dir()
     region = read_json(base / "regions" / f"{region_id}.json")
@@ -258,6 +267,8 @@ def run_fetch(region_id: str, only: list[str] | None = None) -> Path:
             fetch_parcels(region, out, lock)
         elif step == "ers":
             fetch_ers(region, out, lock)
+        elif step == "soil_polygons":
+            fetch_soil_polygons(region, out, lock)
         else:
             fetch_map_step(step, region, out, lock)
         fetched_at[step] = now

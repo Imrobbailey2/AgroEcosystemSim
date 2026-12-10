@@ -1,9 +1,10 @@
 name: Fetch sources
 
 # Manually started. Downloads SSURGO soils, UF/IFAS budgets, FAWN weather,
-# Florida statewide parcel values (aggregates only), USDA ERS corn cost lines
-# and the county map extracts (parcel shapes with land-use code and area only,
-# city limits, county outline), writes citable extracts plus a checksum lock,
+# Florida statewide parcel values (aggregates only), USDA ERS corn cost lines,
+# the county map extracts (parcel shapes with land-use code and area only,
+# city limits, county outline) and the SSURGO soil map-unit polygons (public
+# domain), writes citable extracts plus a checksum lock,
 # rebuilds the data pack and the county map pack (selectable parcels only),
 # and pushes everything to a new data/fetch-<run id>
 # branch for review as a PR. Copyrighted raw files (budget workbooks) are never
@@ -19,7 +20,7 @@ on:
         type: choice
         options: [suwannee]
       only:
-        description: "Steps to run. Leave EMPTY to run all. Or type any of: soils budgets weather parcels ers city_limits county_outline parcel_shapes (map = the last three)"
+        description: "Steps to run. Leave EMPTY to run all. Or type any of: soils budgets weather parcels ers city_limits county_outline parcel_shapes soil_polygons (map = city_limits county_outline parcel_shapes)"
         required: false
         default: ""
       build_only:
@@ -63,7 +64,7 @@ jobs:
           fi
           picked="$(echo $picked)"  # one line, space-separated
           echo "steps=$picked" >> "$GITHUB_OUTPUT"
-          echo "Fetch steps: ${picked:-all (soils budgets weather parcels ers city_limits county_outline parcel_shapes)}" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Fetch steps: ${picked:-all (soils budgets weather parcels ers city_limits county_outline parcel_shapes soil_polygons)}" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Build only (no downloads)
         if: ${{ inputs.build_only }}
         shell: bash
@@ -98,6 +99,33 @@ jobs:
               echo '```'
             } >> "$GITHUB_STEP_SUMMARY"
           fi
+      - name: Soil map measurements
+        env:
+          REGION: ${{ inputs.region }}
+        shell: bash
+        run: |
+          f="pipeline/sources/extracted/$REGION/soil_measurements.json"
+          if [ -f "$f" ]; then
+            {
+              echo "### Soil map measurements (Increment 4a step 1)"
+              echo ""
+              echo '```json'
+              cat "$f"
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      # The soil polygon extract is always kept as a workflow artifact. It is
+      # committed only if it fits soils.polygons.commit_max_bytes (decision D3:
+      # commit if 10 MB or less); otherwise it is left out of the data branch.
+      - name: Upload soil polygon extract
+        if: ${{ hashFiles(format('pipeline/sources/extracted/{0}/soil_polygons.json', inputs.region)) != '' }}
+        uses: actions/upload-artifact@v7
+        with:
+          name: soil-polygons-${{ inputs.region }}-${{ github.run_id }}
+          path: |
+            pipeline/sources/extracted/${{ inputs.region }}/soil_polygons.json
+            pipeline/sources/extracted/${{ inputs.region }}/soil_measurements.json
+          if-no-files-found: ignore
       - name: Build and validate data pack
         env:
           REGION: ${{ inputs.region }}
@@ -123,6 +151,15 @@ jobs:
                 f"({100 * size / budget:.1f}%), {pack['parcels']['count']:,} selectable parcels, "
                 f"tolerance {pack['parcels']['tolerance_m']:g} m.\n")
           print("Left out: " + ", ".join(f"{k} {v:,}" for k, v in pack["parcels"]["excluded"].items()))
+          soils = pack.get("soils")
+          if soils:
+              from agroeco_pipeline.validate import farmable_summary
+              data = sorted(p for p in pathlib.Path("data/packs").glob(f"{sys.argv[1]}-v*.json"))[-1]
+              summary = farmable_summary(json.loads(data.read_text()), pack)
+              n = summary["parcels_without_farmable_soil"]
+              print(f"\nSoil shares: {len(soils['map_units'])} map units on selectable parcels "
+                    f"(SSURGO {soils['areasymbol']}, {soils['survey_version']}); parcels with no farmable soil "
+                    f"(only water or pits): {n}" + (f" ({', '.join(summary['ids'])})" if n else "") + "\n")
           PY
       - name: Data guard
         run: python scripts/check_forbidden.py
@@ -138,6 +175,11 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
+          m="pipeline/sources/extracted/$REGION/soil_measurements.json"
+          if [ -f "$m" ] && [ "$(python -c 'import json,sys; print(json.load(open(sys.argv[1]))["extract"]["fits_commit_limit"])' "$m")" != "True" ]; then
+            rm -f "pipeline/sources/extracted/$REGION/soil_polygons.json"
+            echo "::notice::soil_polygons.json is over the commit limit; it is in the workflow artifact only (decision D3)."
+          fi
           git add "pipeline/sources/extracted/$REGION" data/packs
           if git diff --cached --quiet; then
             echo "::notice::No changes from this fetch."

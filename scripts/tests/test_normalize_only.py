@@ -27,6 +27,10 @@ def run(text: str) -> subprocess.CompletedProcess[str]:
         ("map, budgets", ["budgets", "city_limits", "county_outline", "parcel_shapes"]),
         ("parcels parcel_shapes", ["parcels", "parcel_shapes"]),
         ("'cities' and 'outline'", ["city_limits", "county_outline"]),
+        ("soil_polygons", ["soil_polygons"]),
+        ("Soil polygons", ["soil_polygons"]),
+        ("soil map, soils", ["soils", "soil_polygons"]),
+        ("map polygons", ["city_limits", "county_outline", "parcel_shapes", "soil_polygons"]),
     ],
 )
 def test_normalizes_steps(text: str, expected: list[str]) -> None:
@@ -39,3 +43,4 @@ def test_unknown_word_lists_choices() -> None:
     result = run("zoning")
     assert result.returncode == 2
     assert "'zoning' is not a fetch step" in result.stderr and "parcel_shapes" in result.stderr
+    assert "soil_polygons" in result.stderr

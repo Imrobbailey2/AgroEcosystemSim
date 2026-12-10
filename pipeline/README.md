@@ -17,8 +17,8 @@ sources/manual/*.csv (hand-entered, cited) ────────────�
 | `sources/sources.json` | Source registry: citation, URL, access date and license for every source |
 | `sources/manual/` | Hand-entered tables (SL129, interim N rule, custom rates). Every row names its source and location. |
 | `sources/review/needs-expert-review.json` | Items awaiting expert decisions (e.g. the corn N rule). Exported into the pack as `review_flags`. |
-| `sources/regions/<region>.json` | Region settings: map units, weather station, budgets, label-to-field mapping, county map (`map`) |
-| `sources/extracted/<region>/` | Written by `fetch`: SSURGO responses, budget lines with cell references, daily weather, county map extracts, lock file |
+| `sources/regions/<region>.json` | Region settings: soil survey area and non-farmable map units, weather station, budgets, label-to-field mapping, county map (`map`) |
+| `sources/extracted/<region>/` | Written by `fetch`: SSURGO responses, budget lines with cell references, daily weather, county map extracts, soil map polygons, lock file |
 
 Copyrighted raw files (budget workbooks) are never committed; only extracted
 values with cell references and checksums.
@@ -56,12 +56,67 @@ parcels only** (project-owner decision 2026-12-01).
 The Fetch sources workflow builds the map pack after the data pack whenever
 `parcel_shapes.json` exists, and shows its size in the run summary.
 
+## Soil map polygons (Increment 4a, step 1)
+
+Fetch step `soil_polygons` (`soilpoly.py`; type `soil polygons` in the Fetch
+sources workflow) downloads every SSURGO map-unit polygon of the survey area
+(`soils.areasymbol`, FL121) from Soil Data Access, table `mupolygon`.
+
+- Queries go through the `sda.py` allow-list. Polygons are keyset-paged by
+  `mupolygonkey` (`soils.polygons.page_size`, default 200), because immediate
+  queries stop at 30 s and 10,000 records. Every page is hashed in
+  `fetch-lock.json`.
+- Geometry arrives as WGS84 WKT and is projected to the map CRS (EPSG:3086)
+  with pinned `pyproj`, snapped to whole metres and made valid
+  (`shapely.set_precision`). Rings use the parcel layout: outer clockwise,
+  holes counter-clockwise. Polygon keys are not written.
+- `soil_polygons.json` holds the map units (`mukey`, `musym`, `muname`), the
+  survey version (`saverest`) and the polygons, sorted by map unit and position.
+- `soil_measurements.json` measures the extract against the committed map pack:
+  bytes, polygon and vertex counts, coverage of every selectable parcel (and the
+  parcels under `soils.polygons.min_coverage_pct`, 95%), map units per parcel,
+  the map units by selectable acres, the estimated map-pack size with shares
+  added, and the shares for the Increment 3 spot-check rows 1-3 parcels (P0001,
+  the middle of the list, the largest; override with
+  `soils.polygons.spot_check_parcels`).
+
+The workflow prints the measurements in the run summary and always uploads the
+extract as an artifact. It commits `soil_polygons.json` only if it is no larger
+than `soils.polygons.commit_max_bytes` (10,000,000; decision D3). See
+`docs/increment-4-farm-season-canvas.md`.
+
+## Soil shares and soil units (Increment 4a, step 2)
+
+- **Map pack** (`soilshare.py`, called by `build --map`): every selectable parcel
+  gets `coverage_pct` and `soils: [{"mu": 0, "pct": 61.4}, ...]`, its soil
+  map-unit shares (largest first, 0.1%), computed from its stored 5 m rings and
+  `soil_polygons.json` with the same method as the step 4a.1 measurement. `mu`
+  indexes the pack-level `soils.map_units` list (`mukey`, `musym`). No soil
+  geometry goes into the pack (D2). The map pack is `format_version` 2 (D6,
+  step 4a.3): the game loader requires the shares and rejects version 1.
+  `build --map` needs `soil_polygons.json`.
+- **Data pack** (`soils.py`, `format_version` 2): `soil_units` holds every map
+  unit in the survey area (D5; replaces `field-1`/`field-2`), sorted by mukey,
+  with ID `<areasymbol>-<musym>` (e.g. `fl121-13`) and `farmable`. Farmable rule A
+  (2026-12-09): only the units in `soils.non_farmable` (99 Water, 61
+  Udorthents-Pits, 83 Urban land) are not farmable; each entry names the symbol and the exact
+  map-unit name, so a renamed unit fails the build. Layers come from the dominant
+  component, or from the largest component with water-retention data
+  (`profile_component`). Non-farmable units may have no layers; a farmable unit
+  without any usable horizons fails the fetch and the build.
+- The `soils` fetch step now downloads every map unit, component and horizon of
+  the survey area, so run it again (`only` = `soils`) after this change.
+- When the data pack exists, `build --map` checks that every map unit in the map
+  pack is a soil unit of the data pack, and prints how many selectable parcels
+  have no farmable soil.
+
 ## Commands
 
 ```bash
 python -m pip install -e ".[dev]"
 agroeco-pipeline fetch --region suwannee           # needs network; normally run by the "Fetch sources" workflow
 agroeco-pipeline fetch --region suwannee --only city_limits county_outline parcel_shapes
+agroeco-pipeline fetch --region suwannee --only soil_polygons   # needs the committed map pack
 agroeco-pipeline build --region suwannee           # writes data/packs/suwannee-v0.1.0.json
 agroeco-pipeline build --region suwannee --check   # CI: committed pack must match a fresh build
 agroeco-pipeline build --region suwannee --map     # writes data/packs/suwannee-map-v0.1.0.json
@@ -90,3 +145,10 @@ For map packs, `validate` also checks (`validate_map_pack`):
   `P0001...` without gaps, rings are closed with non-zero area, and each `bbox`
   matches its rings.
 - The serialized pack is no larger than `size_budget_bytes` (2,000,000).
+- Soil shares: every parcel has shares that index `soils.map_units`, sorted
+  largest first and summing to 100% +/- 1%, with coverage at least
+  `soils.min_coverage_pct` (95%); every listed map unit is used.
+
+For data packs, `validate` also checks that soil-unit IDs and mukeys are unique,
+at least one unit is farmable, and every farmable unit has layers and
+plant-available water.
