@@ -8,9 +8,11 @@ import type { PackLoader } from './ui/map/loadPack';
 interface Props {
   /** Map pack loader; tests pass a small fixture. Defaults to the bundled Suwannee pack. */
   readonly loadPack?: PackLoader;
+  /** Data pack loader; tests pass a small fixture. Defaults to the bundled Suwannee data pack. */
+  readonly loadData?: PackLoader;
 }
 
-export function App({ loadPack }: Props = {}) {
+export function App({ loadPack, loadData }: Props = {}) {
   return (
     <>
       <a class="skip-link" href="#main">
@@ -25,7 +27,7 @@ export function App({ loadPack }: Props = {}) {
           A farm management game about soils, water, crops and money in Florida, starting in Suwannee County. Begin by
           choosing the parcel of land you will farm.
         </p>
-        <MapScreen loadPack={loadPack} />
+        <MapScreen loadPack={loadPack} loadData={loadData} />
       </main>
       <footer class="site-footer">
         <p>

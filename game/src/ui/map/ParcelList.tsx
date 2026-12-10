@@ -1,6 +1,7 @@
 /**
  * Filterable parcel list (requirement F6): find, inspect and select a parcel
- * with the keyboard alone. Results are shown 50 at a time.
+ * with the keyboard alone. Results are shown 50 at a time. Once the farm is
+ * set up (`locked`) only the Details buttons remain (decision D7).
  */
 
 import { useMemo, useState } from 'preact/hooks';
@@ -12,12 +13,14 @@ import { DEFAULT_FILTER, filterParcels, pageOf, parseAcres, type ParcelFilter, t
 interface Props {
   readonly parcels: readonly Parcel[];
   readonly selectedIds: readonly string[];
+  /** True once the farm is set up: the selection can no longer change. */
+  readonly locked?: boolean;
   readonly onDetails: (id: string) => void;
   readonly onSelect: (id: string) => void;
   readonly onDeselect: (id: string) => void;
 }
 
-export function ParcelList({ parcels, selectedIds, onDetails, onSelect, onDeselect }: Props) {
+export function ParcelList({ parcels, selectedIds, locked = false, onDetails, onSelect, onDeselect }: Props) {
   const [idQuery, setIdQuery] = useState(DEFAULT_FILTER.idQuery);
   const [minText, setMinText] = useState('');
   const [maxText, setMaxText] = useState('');
@@ -124,7 +127,7 @@ export function ParcelList({ parcels, selectedIds, onDetails, onSelect, onDesele
                 <button type="button" onClick={() => onDetails(p.id)}>
                   Details<span class="visually-hidden"> for {p.id}</span>
                 </button>
-                {isSelected ? (
+                {locked ? null : isSelected ? (
                   <button type="button" onClick={() => onDeselect(p.id)}>
                     Deselect<span class="visually-hidden"> {p.id}</span>
                   </button>
