@@ -4,8 +4,8 @@ Status: **requirements approved 2026-12-08** (project owner). Architecture for
 sub-increment 4a **approved 2026-12-09** with decisions D1-D5 as recommended.
 Step 4a.1 (soil polygon fetch and measurement) merged and measured; D2 and D3
 confirmed by the measurements. Step 4a.2 merged (#55). Step 4a.3 (engine)
-merged (#58, map pack rebuilt as format 2 in #59). Step 4a.4 (UI, with D8) in
-review. Branch
+merged (#58, map pack rebuilt as format 2 in #59). Step 4a.4 (UI, with D8)
+merged (#60). Step 4a.5 (spot-check) next. Branch
 `inc4-farm-season`, umbrella PR #51.
 
 Increment 4 combines three options the owner approved together on 2026-12-08:
@@ -232,7 +232,7 @@ This proves source, CRS and size budget before any game code.
 | # | Step | Status |
 |---|---|---|
 | 0 | Docs: this note (requirements) | Done (this PR) |
-| 4a | Architecture (approved 2026-12-09), then: 4a.1 `soil_polygons` fetch + measurement (owner runs Fetch sources); 4a.2 shares in map pack + all map units in data pack, schema, validate; 4a.3 engine (`datapack.ts`, `farm.ts`, state v2, `establishFarm`, `setTenure`); 4a.4 UI (Farm this parcel, farm summary, a11y, offline); 4a.5 spot-check | 4a.1 merged (#52) and measured (run 48373297478); D2 and D3 confirmed; WSS export tool merged (#54), comparison pending; 4a.2 merged (#55; 6 parcels with no farmable soil); 4a.3 engine merged (#58, #59); 4a.4 UI with D8 in review (branch `inc4a-ui`) |
+| 4a | Architecture (approved 2026-12-09), then: 4a.1 `soil_polygons` fetch + measurement (owner runs Fetch sources); 4a.2 shares in map pack + all map units in data pack, schema, validate; 4a.3 engine (`datapack.ts`, `farm.ts`, state v2, `establishFarm`, `setTenure`); 4a.4 UI (Farm this parcel, farm summary, a11y, offline); 4a.5 spot-check | 4a.1 merged (#52) and measured (run 48373297478); D2 and D3 confirmed; WSS export tool merged (#54), comparison pending; 4a.2 merged (#55; 6 parcels with no farmable soil); 4a.3 engine merged (#58, #59); 4a.4 UI with D8 merged (#60; D8 merges 953 of 5,974 parcels; CI fix #61); 4a.5 spot-check next |
 | 4b | Architecture, then season engine and screens, spot-check | Not started |
 | 4c | Architecture, then SCORM integration and packaging, Canvas check | Not started |
 
@@ -388,20 +388,24 @@ Code: `game/src/ui/farm/` (new: `FarmSummary.tsx`, `soilData.ts`),
 Expected spot-check values with D8 (in `real-packs.test.ts`): P0001 unchanged
 (43 and 14, about 21.55 and 8.93 acres); **P2988 now has both fields on 7**
 (half the parcel each; soil 2 would have been 1.05 acres); P2891 unchanged (35
-and 46). The real-pack test also prints how many parcels have their second soil
-merged ("D8: N of 5,974 parcels") in the CI log.
+and 46). **D8 effect (CI run 48637432762, `real-packs.test.ts`): 953 of 5,974
+parcels have their second soil merged into the first**, so their two fields lie
+on the same soil; the test also checks that every merge, and every kept second
+field, follows the 10% and 2-acre limits.
+
+Finished: step PR #60 merged into `inc4-farm-season` 2026-12-10, after the CI
+fix #61.
 
 Not saved yet: the farm is lost on reload until 4c (SCORM save and resume).
 
-## Resume here (saved 2026-12-10, step 4a.4)
+## Resume here (saved 2026-12-10, after step 4a.4)
 
 Where work stopped, so it can be picked up later:
 
-1. **Next action:** review and merge the step 4a.4 PR (`inc4a-ui` into
-   `inc4-farm-season`); record the D8 count from the CI log of
-   `real-packs.test.ts`. In parallel, compare spot-check rows 1-3 with Web Soil
-   Survey (Export AOI shapefiles workflow) and record the result. Then step
-   4a.5 (spot-check of the farm screens).
+1. **Next action:** step 4a.5, the spot-check of the farm screens. In
+   parallel, compare spot-check rows 1-3 with Web Soil Survey (Export AOI
+   shapefiles workflow) and record the result. Row 2 (P2988) now expects both
+   fields on soil 7 (D8).
 2. **Housekeeping still open:**
    - Dependabot #36 (vitest 3.2.7 -> 5.1.2): a rebase was requested on
      2026-12-08; merge when CI on the new base is green. #40 and #41 were closed
@@ -413,6 +417,15 @@ Where work stopped, so it can be picked up later:
      deletes branches whose PR is merged or closed). Consider enabling
      "Automatically delete head branches".
    - Optional: create a `deferred` label and add it to #48.
+   - CI image (#61, 2026-12-10): the `game` and `scorm-spike` jobs are pinned
+     to `ubuntu-26.04`. On that image `npx playwright install --with-deps`
+     failed (exit code 100) because apt saw only `packages.microsoft.com` and
+     could not find the font packages; Playwright 1.65.2 itself supports 26.04.
+     `scripts/ci_install_chromium.sh` installs Chromium without apt and fails
+     only if Chromium is missing a shared library. Fallback: `ubuntu-24.04`.
+     Revisit once the runner image's apt sources include the Ubuntu archive.
+   - Delete merged branches `inc4a-engine`, `ci-ubuntu-26`,
+     `data/fetch-48596073282` and `data/fetch-48602480880`.
 3. **Parked:** #48 (VoiceOver issue, `docs/deferred-items.md` item 3). PR #50
    (candidate fix, not tested with VoiceOver) was closed unmerged on 2026-12-08;
    its branch `fix-48-details-announce` is kept for the deferred fix.
