@@ -92,8 +92,9 @@ than `soils.polygons.commit_max_bytes` (10,000,000; decision D3). See
   map-unit shares (largest first, 0.1%), computed from its stored 5 m rings and
   `soil_polygons.json` with the same method as the step 4a.1 measurement. `mu`
   indexes the pack-level `soils.map_units` list (`mukey`, `musym`). No soil
-  geometry goes into the pack (D2). The fields are additive, so the map pack's
-  `format_version` stays 1. `build --map` needs `soil_polygons.json`.
+  geometry goes into the pack (D2). The map pack is `format_version` 2 (D6,
+  step 4a.3): the game loader requires the shares and rejects version 1.
+  `build --map` needs `soil_polygons.json`.
 - **Data pack** (`soils.py`, `format_version` 2): `soil_units` holds every map
   unit in the survey area (D5; replaces `field-1`/`field-2`), sorted by mukey,
   with ID `<areasymbol>-<musym>` (e.g. `fl121-13`) and `farmable`. Farmable rule A
