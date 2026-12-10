@@ -3,8 +3,8 @@
 Status: **requirements approved 2026-12-08** (project owner). Architecture for
 sub-increment 4a **approved 2026-12-09** with decisions D1-D5 as recommended.
 Step 4a.1 (soil polygon fetch and measurement) merged and measured; D2 and D3
-confirmed by the measurements. Step 4a.2 data runs merged (#56, #57); 4a.2
-ready to merge (#55). Branch
+confirmed by the measurements. Step 4a.2 merged (#55). Step 4a.3 (engine) in
+review. Branch
 `inc4-farm-season`, umbrella PR #51.
 
 Increment 4 combines three options the owner approved together on 2026-12-08:
@@ -30,6 +30,7 @@ following the Increment 3 pattern.
 | 2026-12-09 | Step 4a.2 plan approved: shares in the map pack, every map unit in the data pack, schema and validate checks. |
 | 2026-12-09 | Farmable rule A: only the non-soil units 99 Water and 61 Udorthents-Pits get `farmable: false`. Flooded, depressional and poorly drained units (for example 7, 46, 69, 25) stay farmable; their limits are left to later agronomy (yield and drainage effects), not to field placement. |
 | 2026-12-09 | Rule A extended: 83 Urban land is also not farmable. It is 96% Urban land; the first data run gave it the soil profile of a 4% Blanton inclusion. |
+| 2026-12-10 | Step 4a.3 approved with D6 (a): the map pack goes to `format_version` 2 and the game loader requires the soil shares; and D7 (a): once a farm exists, selecting, deselecting or clearing parcels is rejected (`farm_established`). |
 
 ## Requirements
 
@@ -228,7 +229,7 @@ This proves source, CRS and size budget before any game code.
 | # | Step | Status |
 |---|---|---|
 | 0 | Docs: this note (requirements) | Done (this PR) |
-| 4a | Architecture (approved 2026-12-09), then: 4a.1 `soil_polygons` fetch + measurement (owner runs Fetch sources); 4a.2 shares in map pack + all map units in data pack, schema, validate; 4a.3 engine (`datapack.ts`, `farm.ts`, state v2, `establishFarm`, `setTenure`); 4a.4 UI (Farm this parcel, farm summary, a11y, offline); 4a.5 spot-check | 4a.1 merged (#52) and measured (run 48373297478); D2 and D3 confirmed; WSS export tool merged (#54), comparison pending; 4a.2 data merged (#56, #57; 6 parcels with no farmable soil), PR #55 ready to merge |
+| 4a | Architecture (approved 2026-12-09), then: 4a.1 `soil_polygons` fetch + measurement (owner runs Fetch sources); 4a.2 shares in map pack + all map units in data pack, schema, validate; 4a.3 engine (`datapack.ts`, `farm.ts`, state v2, `establishFarm`, `setTenure`); 4a.4 UI (Farm this parcel, farm summary, a11y, offline); 4a.5 spot-check | 4a.1 merged (#52) and measured (run 48373297478); D2 and D3 confirmed; WSS export tool merged (#54), comparison pending; 4a.2 merged (#55; 6 parcels with no farmable soil); 4a.3 engine in review (branch `inc4a-engine`) |
 | 4b | Architecture, then season engine and screens, spot-check | Not started |
 | 4c | Architecture, then SCORM integration and packaging, Canvas check | Not started |
 
@@ -339,17 +340,45 @@ To finish (project owner):
 3. Done (2026-12-10): Fetch sources `build_only` run 48561794852 merged (#57);
    only change: `fl121-83` set to non-farmable. Map pack unchanged (1,517,037
    bytes). Parcels with no farmable soil recorded above.
-4. Merge the step 4a.2 PR (#55) into `inc4-farm-season` once CI is green.
+4. Done (2026-12-10): step 4a.2 PR #55 merged into `inc4-farm-season`.
 
-## Resume here (saved 2026-12-10)
+## Step 4a.3: engine (approved 2026-12-10)
+
+Code: `game/src/engine/` `mappack.ts` (format 2, soil shares), `datapack.ts`
+(new), `farm.ts` (new), `state.ts` (version 2); pipeline `mappack.py`
+`FORMAT_VERSION` 2 and `schemas/mappack.schema.json` (D6). See
+`game/src/engine/README.md`, "Increment 4a".
+
+| Item | Behaviour |
+|---|---|
+| Fields (F4) | 2 largest farmable map units; `acres_1 = acres x pct_1 / (pct_1 + pct_2)` rounded to 0.01, field 2 takes the rest, so the fields sum to the parcel's acres. One farmable unit: two half-size fields. |
+| Not farmable | 6 parcels (P0822, P0854, P0867, P0948, P0967, P5761): `establishFarm` is rejected with `no_farmable_soil`. |
+| Selection lock (D7) | With a farm, `selectParcel`, `deselectParcel` and `clearSelection` are rejected with `farm_established`; `setMode` still works. |
+| Tenure (F6) | `setTenure` with `owned` or `rented` (from the data pack's `tenure_options`); land costs are charged in 4b. |
+| Saves (F12) | `STATE_VERSION` 2; `migrateState` upgrades version 1 states with `farm: null`. |
+| UI | No change in this step. The map screen's decisions do not need the data pack; loading it and the "Farm this parcel" button come in step 4a.4. |
+
+Expected spot-check values (real packs, tested in `real-packs.test.ts`): P0001
+fields on 43 and 14 (about 21.55 and 8.93 acres); P2988 fields on 7 and 2
+(about 9.99 and 1.05 acres; its 15.5% water is never a field); P2891 fields on
+35 and 46.
+
+To finish (project owner):
+
+1. Run **Fetch sources** from `inc4a-engine` with **build_only** (the map pack
+   becomes `format_version` 2; nothing else in it changes).
+2. Merge its `data/fetch-<run>` PR into `inc4a-engine` once CI is green, then
+   merge the step 4a.3 PR into `inc4-farm-season`.
+
+## Resume here (saved 2026-12-10, step 4a.3)
 
 Where work stopped, so it can be picked up later:
 
-1. **Next action:** merge PR #55 (step 4a.2; data PRs #56 and #57 are merged).
-   In parallel, compare spot-check rows 1-3 with Web Soil Survey (Export AOI
-   shapefiles workflow) and record the result. Then step 4a.3
-   (engine: `datapack.ts`, `farm.ts`, state v2, map-pack format 2; refuse to
-   farm the 6 parcels with no farmable soil).
+1. **Next action:** finish step 4a.3 (rebuild with `build_only` from
+   `inc4a-engine`, merge the data PR, then the step PR; see "To finish" in
+   step 4a.3). In parallel, compare spot-check rows 1-3 with Web Soil Survey
+   (Export AOI shapefiles workflow) and record the result. Then step 4a.4
+   (UI: load the data pack, "Farm this parcel", farm summary).
 2. **Housekeeping still open:**
    - Dependabot #36 (vitest 3.2.7 -> 5.1.2): a rebase was requested on
      2026-12-08; merge when CI on the new base is green. #40 and #41 were closed

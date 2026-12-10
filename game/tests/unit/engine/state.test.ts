@@ -34,12 +34,13 @@ describe('newGame', () => {
   it('starts in basic mode with nothing selected and a 1-parcel limit', () => {
     const s = newGame(pack);
     expect(s).toEqual({
-      version: 1,
+      version: 2,
       mode: 'basic',
       mapPack: { region: 'suwannee', version: '0.1.0' },
       maxParcels: 1,
       selectedParcelIds: [],
       restrictions: {},
+      farm: null,
     });
   });
 

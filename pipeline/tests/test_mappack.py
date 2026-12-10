@@ -289,7 +289,7 @@ def test_parcels_carry_soil_shares(tree: Path) -> None:
     assert items["P0001"]["coverage_pct"] == 100.0
     assert items["P0001"]["soils"] == [{"mu": 0, "pct": 50.0}, {"mu": 1, "pct": 50.0}]  # tie: lower mukey first
     assert items["P0002"]["soils"] == [{"mu": 1, "pct": 66.7}, {"mu": 2, "pct": 33.3}]
-    assert pack["format_version"] == 1  # additive change; the game loader still reads the pack
+    assert pack["format_version"] == 2  # D6: the game loader requires the soil shares
     assert validate_map_pack(pack) == []
 
 

@@ -13,7 +13,7 @@ import {
 } from '../../../src/ui/map/viewport';
 
 function parcel(id: string, acres: number, dorUc: string): Parcel {
-  return { id, acres, dorUc, zoning: 'unknown', bbox: [0, 0, 1, 1], rings: [] };
+  return { id, acres, dorUc, zoning: 'unknown', bbox: [0, 0, 1, 1], rings: [], coveragePct: 100, soils: [] };
 }
 
 describe('land-use labels', () => {
