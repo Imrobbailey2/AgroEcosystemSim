@@ -5,7 +5,8 @@ sub-increment 4a **approved 2026-12-09** with decisions D1-D5 as recommended.
 Step 4a.1 (soil polygon fetch and measurement) merged and measured; D2 and D3
 confirmed by the measurements. Step 4a.2 merged (#55). Step 4a.3 (engine)
 merged (#58, map pack rebuilt as format 2 in #59). Step 4a.4 (UI, with D8)
-merged (#60). Step 4a.5 (spot-check) next. Branch
+merged (#60). Step 4a.5 (spot-check) checklist ready:
+[increment-4a-spot-check.md](increment-4a-spot-check.md). Branch
 `inc4-farm-season`, umbrella PR #51.
 
 Increment 4 combines three options the owner approved together on 2026-12-08:
@@ -232,7 +233,7 @@ This proves source, CRS and size budget before any game code.
 | # | Step | Status |
 |---|---|---|
 | 0 | Docs: this note (requirements) | Done (this PR) |
-| 4a | Architecture (approved 2026-12-09), then: 4a.1 `soil_polygons` fetch + measurement (owner runs Fetch sources); 4a.2 shares in map pack + all map units in data pack, schema, validate; 4a.3 engine (`datapack.ts`, `farm.ts`, state v2, `establishFarm`, `setTenure`); 4a.4 UI (Farm this parcel, farm summary, a11y, offline); 4a.5 spot-check | 4a.1 merged (#52) and measured (run 48373297478); D2 and D3 confirmed; WSS export tool merged (#54), comparison pending; 4a.2 merged (#55; 6 parcels with no farmable soil); 4a.3 engine merged (#58, #59); 4a.4 UI with D8 merged (#60; D8 merges 953 of 5,974 parcels; CI fix #61); 4a.5 spot-check next |
+| 4a | Architecture (approved 2026-12-09), then: 4a.1 `soil_polygons` fetch + measurement (owner runs Fetch sources); 4a.2 shares in map pack + all map units in data pack, schema, validate; 4a.3 engine (`datapack.ts`, `farm.ts`, state v2, `establishFarm`, `setTenure`); 4a.4 UI (Farm this parcel, farm summary, a11y, offline); 4a.5 spot-check | 4a.1 merged (#52) and measured (run 48373297478); D2 and D3 confirmed; WSS export tool merged (#54), comparison pending; 4a.2 merged (#55; 6 parcels with no farmable soil); 4a.3 engine merged (#58, #59); 4a.4 UI with D8 merged (#60; D8 merges 953 of 5,974 parcels; CI fix #61); 4a.5 spot-check checklist and scripted checks added (`docs/increment-4a-spot-check.md`, `spotcheck-4a.spec.ts`); manual rows pending (project owner) |
 | 4b | Architecture, then season engine and screens, spot-check | Not started |
 | 4c | Architecture, then SCORM integration and packaging, Canvas check | Not started |
 
@@ -402,14 +403,18 @@ Not saved yet: the farm is lost on reload until 4c (SCORM save and resume).
 
 Where work stopped, so it can be picked up later:
 
-1. **Next action:** step 4a.5, the spot-check of the farm screens. In
-   parallel, compare spot-check rows 1-3 with Web Soil Survey (Export AOI
-   shapefiles workflow) and record the result. Row 2 (P2988) now expects both
-   fields on soil 7 (D8).
+1. **Next action:** step 4a.5, the spot-check of the farm screens. Fill in
+   [increment-4a-spot-check.md](increment-4a-spot-check.md) using a local
+   preview of `inc4-farm-season` (`npm run preview`; the live site is built
+   from `main`). Rows 1-3 are the Web Soil Survey comparison (Export AOI
+   shapefiles workflow); row 4 expects P2988 to have both fields on soil 7
+   (D8). Failed rows become issues or PRs before 4b starts.
 2. **Housekeeping still open:**
    - Dependabot #36 (vitest 3.2.7 -> 5.1.2): a rebase was requested on
      2026-12-08; merge when CI on the new base is green. #40 and #41 were closed
-     as superseded by #36.
+     as superseded by #36. `main` still has the old Chromium install step
+     (fixed by #61 only on `inc4-farm-season`), so wait until Increment 4
+     reaches `main`, then comment `@dependabot rebase`.
    - Close #35 (TypeScript 7 in `game`) and #38 (eslint 10): both fail CI. Hold
      #37 (preact 11) and #39 (TypeScript 7 in the SCORM spike) for a separate
      toolchain-upgrade task.
@@ -424,7 +429,7 @@ Where work stopped, so it can be picked up later:
      `scripts/ci_install_chromium.sh` installs Chromium without apt and fails
      only if Chromium is missing a shared library. Fallback: `ubuntu-24.04`.
      Revisit once the runner image's apt sources include the Ubuntu archive.
-   - Delete merged branches `inc4a-engine`, `ci-ubuntu-26`,
+   - Delete merged branches `inc4a-engine`, `ci-ubuntu-26`, `inc4a-d8-note`,
      `data/fetch-48596073282` and `data/fetch-48602480880`.
 3. **Parked:** #48 (VoiceOver issue, `docs/deferred-items.md` item 3). PR #50
    (candidate fix, not tested with VoiceOver) was closed unmerged on 2026-12-08;
