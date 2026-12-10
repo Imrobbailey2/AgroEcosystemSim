@@ -64,7 +64,7 @@ test('a parcel can be farmed and its tenure chosen with the keyboard alone (F4, 
   );
 
   // Spot-check row 1: fields on map units 43 and 14 (design note, step 4a.3).
-  const soils = page.getByRole('table', { name: 'Fields on your farm' }).locator('tbody tr td:first-child');
+  const soils = page.getByRole('table', { name: 'Fields on your farm' }).locator('tbody tr td:nth-of-type(1)');
   await expect(soils).toHaveCount(2);
   await expect(soils.nth(0)).toHaveText(/^43 /);
   await expect(soils.nth(1)).toHaveText(/^14 /);
