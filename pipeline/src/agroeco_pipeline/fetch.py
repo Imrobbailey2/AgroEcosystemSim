@@ -84,21 +84,21 @@ class Lock:
 
 def fetch_soils(region: dict[str, Any], out: Path, lock: Lock,
                 post: Callable[[str, bytes, dict[str, str]], bytes] = _post) -> None:
+    """Every map unit in the survey area, with components and horizons (decision D5, step 4a.2)."""
     cfg = region["soils"]
-    names = [f["muname"] for f in cfg["fields"]]
-    raw, mapunits = sda.run_query(post, sda.mapunit_query(cfg["areasymbol"], names))
+    raw, mapunits = sda.run_query(post, sda.area_mapunits_query(cfg["areasymbol"]))
     lock.add(cfg["source"], sda.SDA_URL, raw, "mapunits")
-    found = {m["muname"] for m in mapunits}
-    missing = [n for n in names if n not in found]
-    if missing:
-        raise PipelineError(f"map units not found in {cfg['areasymbol']}: {missing}")
+    if not mapunits:
+        raise PipelineError(f"Soil Data Access returned no map units for {cfg['areasymbol']}")
     raw_c, comps = sda.run_query(post, sda.component_query([str(m["mukey"]) for m in mapunits]))
     lock.add(cfg["source"], sda.SDA_URL, raw_c, "components")
+    if not comps:
+        raise PipelineError(f"Soil Data Access returned no components for {cfg['areasymbol']}")
     raw_h, hz = sda.run_query(post, sda.horizon_query([str(c["cokey"]) for c in comps]))
     lock.add(cfg["source"], sda.SDA_URL, raw_h, "horizons")
     # Validate before writing so a bad fetch never lands.
-    soils.build_soil_units(cfg["fields"], mapunits, comps, hz, cfg["max_depth_cm"],
-                           cfg["source"], cfg["areasymbol"])
+    soils.build_soil_units(mapunits, comps, hz, cfg["max_depth_cm"], cfg["source"], cfg["areasymbol"],
+                           cfg.get("non_farmable"))
     write_json(out / "sda_mapunits.json", mapunits)
     write_json(out / "sda_components.json", comps)
     write_json(out / "sda_horizons.json", hz)

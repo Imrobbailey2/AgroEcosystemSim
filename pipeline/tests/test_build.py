@@ -55,7 +55,14 @@ def test_content(tmp_path: Path) -> None:
     assert rented["benchmark_price_usd_bu"]["value"] == 4.2  # net farm-gate, same as the market
     assert [y["role"] for y in pack["weather_years"]] == ["dry", "median", "wet"]
     assert len(pack["weather_years"][0]["daily"]["et0_mm"]) == 365
-    assert {u["dominant_component"]["name"] for u in pack["soil_units"]} == {"Blanton", "Bonneau"}
+    assert pack["format_version"] == 2
+    units = {u["musym"]: u for u in pack["soil_units"]}
+    assert [u["mukey"] for u in pack["soil_units"]] == ["1001", "1002", "1061", "1083", "1099"]  # every unit, by mukey
+    assert {m: u["farmable"] for m, u in units.items()} == {"13": True, "11": True, "61": False, "83": False,
+                                                            "99": False}
+    assert units["13"]["id"] == "fl121-13" and units["13"]["dominant_component"]["name"] == "Blanton"
+    assert units["99"]["layers"] == [] and units["99"]["taw_mm_top_100cm"] is None  # water: no profile
+    assert units["61"]["layers"] and "non-farmable" in units["61"]["prov"]["method"]
     assert {f["id"] for f in pack["review_flags"]} >= {"corn-n-rule", "custom-rates-florida-adjustment"}
     market = pack["market_channels"][0]
     assert market["price_basis"] == "net_farm_gate"
@@ -71,6 +78,23 @@ def test_content(tmp_path: Path) -> None:
     station = pack["weather_station"]
     assert station["prov"]["sources"] == ["fawn-station-locations"]
     assert "location_source" not in station and "location_loc" not in station
+
+
+def test_soil_unit_checks(tmp_path: Path) -> None:
+    from agroeco_pipeline.validate import soil_unit_problems
+
+    pack = _build(tmp_path)
+    assert soil_unit_problems(pack) == []
+    farmable = next(u for u in pack["soil_units"] if u["farmable"])
+    farmable["layers"] = []
+    pack["soil_units"].append(dict(pack["soil_units"][0]))
+    problems = soil_unit_problems(pack) + validate_pack(pack)
+    assert any("duplicate id 'fl121-13'" in p for p in problems)
+    assert any("farmable but has no layers" in p for p in problems)
+    assert any("schema: soil_units" in p for p in problems)  # schema: farmable units need layers
+    for u in pack["soil_units"]:
+        u["farmable"] = False
+    assert "soil_units: no farmable map unit" in soil_unit_problems(pack)
 
 
 def test_crop_insurance_is_a_separate_cited_cost(tmp_path: Path) -> None:

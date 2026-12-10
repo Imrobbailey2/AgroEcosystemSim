@@ -56,10 +56,17 @@ HZ = [
 ]
 
 
+WATER = {"mukey": "9", "musym": "99", "muname": "Water", "saverest": "v"}
+WATER_COMP = {"mukey": "9", "cokey": "90", "compname": "Water", "comppct_r": "100"}
+NON_FARMABLE = [{"musym": "99", "muname": "Water"}]
+
+
 def test_dominant_component_and_layers() -> None:
-    units = build_soil_units([{"id": "f1", "muname": "Unit A"}], MAPUNITS, COMPS, HZ, 150, "ssurgo-fl121", "FL121")
+    units = build_soil_units(MAPUNITS, COMPS, HZ, 150, "ssurgo-fl121", "FL121")
     u = units[0]
+    assert u["id"] == "fl121-13" and u["musym"] == "13" and u["farmable"] is True
     assert u["dominant_component"]["name"] == "Blanton"
+    assert "profile_component" not in u
     assert [ly["bottom_cm"] for ly in u["layers"]] == [50, 150]
     assert u["layers"][0]["theta_fc"] == 0.10
     # (0.10-0.04)*500 mm + (0.20-0.10)*500 mm = 30 + 50
@@ -67,12 +74,52 @@ def test_dominant_component_and_layers() -> None:
     assert "mukey=1" in u["prov"]["loc"]
 
 
-def test_missing_map_unit_and_retention_fail() -> None:
-    with pytest.raises(PipelineError):
-        build_soil_units([{"id": "f1", "muname": "Nope"}], MAPUNITS, COMPS, HZ, 150, "s", "FL121")
+def test_every_map_unit_becomes_a_soil_unit_sorted_by_mukey() -> None:
+    units = build_soil_units([WATER, *MAPUNITS], [*COMPS, WATER_COMP], HZ, 150, "s", "FL121", NON_FARMABLE)
+    assert [u["mukey"] for u in units] == ["1", "9"]
+    water = units[1]
+    assert water["farmable"] is False and water["layers"] == [] and water["taw_mm_top_100cm"] is None
+    assert water["dominant_component"]["name"] == "Water"
+    assert "non-farmable" in water["prov"]["method"]
+
+
+def test_non_farmable_rule_must_match_symbol_and_name() -> None:
+    with pytest.raises(PipelineError, match="expected 1 map unit with symbol '61'"):
+        build_soil_units(MAPUNITS, COMPS, HZ, 150, "s", "FL121", [{"musym": "61", "muname": "Pits"}])
+    renamed = dict(WATER, muname="Water, intermittent")
+    with pytest.raises(PipelineError, match="not 'Water'"):
+        build_soil_units([renamed], [WATER_COMP], HZ, 150, "s", "FL121", NON_FARMABLE)
+
+
+def test_farmable_unit_without_horizons_fails_and_names_every_unit() -> None:
+    bare = {"mukey": "5", "musym": "86", "muname": "Aquents, frequently flooded", "saverest": "v"}
+    comp = {"mukey": "5", "cokey": "50", "compname": "Aquents", "comppct_r": "90"}
+    with pytest.raises(PipelineError, match="86 Aquents, frequently flooded") as exc:
+        build_soil_units([*MAPUNITS, bare, WATER], [*COMPS, comp, WATER_COMP], HZ, 150, "s", "FL121")
+    assert "99 Water" in str(exc.value)  # without the non-farmable rule, water is farmable and fails too
+
+
+def test_layers_fall_back_to_largest_component_with_water_data() -> None:
+    bad = [dict(h, wthirdbar_r=None) for h in HZ]  # dominant Blanton loses its retention data
+    minor = [dict(HZ[0], cokey="10", chkey="m")]
+    units = build_soil_units(MAPUNITS, COMPS, bad + minor, 150, "s", "FL121")
+    u = units[0]
+    assert u["dominant_component"]["name"] == "Blanton"
+    assert u["profile_component"]["name"] == "Minor"
+    assert "layers from cokey=10" in u["prov"]["loc"]
+
+
+def test_retention_missing_everywhere_fails() -> None:
     bad = [dict(HZ[0], wthirdbar_r=None)]
-    with pytest.raises(PipelineError):
-        build_soil_units([{"id": "f1", "muname": "Unit A"}], MAPUNITS, COMPS, bad, 150, "s", "FL121")
+    with pytest.raises(PipelineError, match="no usable horizons"):
+        build_soil_units(MAPUNITS, COMPS, bad, 150, "s", "FL121")
+
+
+def test_duplicate_symbols_fail() -> None:
+    twin = dict(MAPUNITS[0], mukey="2", muname="Unit B")
+    with pytest.raises(PipelineError, match="share the symbol"):
+        build_soil_units([*MAPUNITS, twin], [*COMPS, dict(COMPS[1], mukey="2", cokey="20")],
+                         HZ + [dict(h, cokey="20") for h in HZ], 150, "s", "FL121")
 
 
 def test_taw_partial_layer() -> None:

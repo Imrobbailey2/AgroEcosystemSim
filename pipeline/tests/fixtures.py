@@ -118,6 +118,34 @@ ERS_COSTS = {
 }
 
 
+def _mu(mukey: str, musym: str, muname: str) -> dict[str, str]:
+    return {"areasymbol": "FL121", "saverest": "Aug 1 2025", "mukey": mukey, "musym": musym, "muname": muname}
+
+
+def _comp(mukey: str, cokey: str, name: str, pct: int, drainage: str = "Well drained") -> dict[str, object]:
+    return {"mukey": mukey, "cokey": cokey, "compname": name, "comppct_r": pct, "majcompflag": "Yes",
+            "hydgrp": "A", "drainagecl": drainage, "taxclname": "x"}
+
+
+# The whole synthetic survey area: two soils plus the three non-farmable units named in
+# the real region config (soils.non_farmable, rule A). Water and Urban land have no horizons.
+SDA_MAPUNITS = [
+    _mu("1001", "13", "Blanton-Alpin-Bonneau complex, 0 to 5 percent slopes"),
+    _mu("1002", "11", "Bonneau-Blanton-Padlock complex, 0 to 5 percent slopes"),
+    _mu("1061", "61", "Udorthents-Pits complex, 1 to 8 percent slopes"),
+    _mu("1083", "83", "Urban land"),
+    _mu("1099", "99", "Water"),
+]
+SDA_COMPONENTS = [
+    _comp("1001", "11", "Blanton", 45, "Moderately well drained"),
+    _comp("1001", "12", "Alpin", 30, "Excessively drained"),
+    _comp("1002", "21", "Bonneau", 50),
+    _comp("1061", "61", "Udorthents", 60),
+    _comp("1083", "83", "Urban land", 96, ""),
+    _comp("1099", "99", "Water", 100, ""),
+]
+
+
 def write_budget_csvs(
     ex: Path,
     lines: list[tuple[str, str, str, int, list[list[object]]]] | None = None,
@@ -145,22 +173,10 @@ def make_sources_tree(root: Path) -> Path:
     shutil.copy(PIPELINE_DIR / "sources" / "sources.json", base / "sources.json")
     ex = base / "extracted" / "suwannee"
     ex.mkdir(parents=True)
-    region = json.loads((base / "regions" / "suwannee.json").read_text())
-    names = [f["muname"] for f in region["soils"]["fields"]]
-    write_json(ex / "sda_mapunits.json", [
-        {"areasymbol": "FL121", "saverest": "Aug 1 2025", "mukey": "1001", "musym": "13", "muname": names[0]},
-        {"areasymbol": "FL121", "saverest": "Aug 1 2025", "mukey": "1002", "musym": "20", "muname": names[1]},
-    ])
-    write_json(ex / "sda_components.json", [
-        {"mukey": "1001", "cokey": "11", "compname": "Blanton", "comppct_r": 45, "majcompflag": "Yes",
-         "hydgrp": "A", "drainagecl": "Moderately well drained", "taxclname": "x"},
-        {"mukey": "1001", "cokey": "12", "compname": "Alpin", "comppct_r": 30, "majcompflag": "Yes",
-         "hydgrp": "A", "drainagecl": "Excessively drained", "taxclname": "x"},
-        {"mukey": "1002", "cokey": "21", "compname": "Bonneau", "comppct_r": 50, "majcompflag": "Yes",
-         "hydgrp": "B", "drainagecl": "Well drained", "taxclname": "x"},
-    ])
+    write_json(ex / "sda_mapunits.json", SDA_MAPUNITS)
+    write_json(ex / "sda_components.json", SDA_COMPONENTS)
     hz = []
-    for cokey, fc, wp in (("11", 8.0, 3.0), ("12", 6.0, 2.5), ("21", 14.0, 6.0)):
+    for cokey, fc, wp in (("11", 8.0, 3.0), ("12", 6.0, 2.5), ("21", 14.0, 6.0), ("61", 10.0, 4.0)):
         for i, (top, bottom) in enumerate(((0, 30), (30, 100), (100, 203))):
             hz.append({"cokey": cokey, "chkey": f"{cokey}{i}", "hzname": f"H{i}", "hzdept_r": top,
                        "hzdepb_r": bottom, "sandtotal_r": 90, "silttotal_r": 5, "claytotal_r": 5,

@@ -3,7 +3,8 @@
 Status: **requirements approved 2026-12-08** (project owner). Architecture for
 sub-increment 4a **approved 2026-12-09** with decisions D1-D5 as recommended.
 Step 4a.1 (soil polygon fetch and measurement) merged and measured; D2 and D3
-confirmed by the measurements. Branch
+confirmed by the measurements. Step 4a.2 data runs merged (#56, #57); 4a.2
+ready to merge (#55). Branch
 `inc4-farm-season`, umbrella PR #51.
 
 Increment 4 combines three options the owner approved together on 2026-12-08:
@@ -26,7 +27,9 @@ following the Increment 3 pattern.
 | 2026-12-08 | Requirements below approved with open assumptions A1-A5 as written. |
 | 2026-12-09 | 4a architecture approved as proposed, with D1-D5 as recommended: D1 SDA + pyproj; D2 shares in the map pack (separate file only if over 2 MB); D3 commit the soil polygon extract if 10 MB or less, decided from the step 4a.1 measurement; D4 non-farmable units kept in shares, excluded from fields; D5 replace `soil_units` and bump the data-pack format, after step 4a.2 confirms the game does not read `field-1`/`field-2`. |
 | 2026-12-09 | Step 4a.1 registers the soil polygons under the existing source `ssurgo-fl121` (same SSURGO database and Soil Data Access endpoint), so `sources.json`, and with it the committed data pack, does not change. `pyproj` is pinned to 3.7.2, the last release for Python 3.11. |
+| 2026-12-09 | Step 4a.2 plan approved: shares in the map pack, every map unit in the data pack, schema and validate checks. |
 | 2026-12-09 | Farmable rule A: only the non-soil units 99 Water and 61 Udorthents-Pits get `farmable: false`. Flooded, depressional and poorly drained units (for example 7, 46, 69, 25) stay farmable; their limits are left to later agronomy (yield and drainage effects), not to field placement. |
+| 2026-12-09 | Rule A extended: 83 Urban land is also not farmable. It is 96% Urban land; the first data run gave it the soil profile of a 4% Blanton inclusion. |
 
 ## Requirements
 
@@ -156,8 +159,8 @@ flowchart LR
   20 bytes = about 0.35 MB, taking the map pack from 1,056,666 bytes to about 1.4 MB.
 - **Data pack** `soil_units`: every map unit present on a selectable parcel (expected
   a few dozen), existing fields plus `farmable: bool`. Rule A (2026-12-09): false only
-  for 99 Water and 61 Udorthents-Pits, the two non-soil units on selectable parcels;
-  every other unit is farmable.
+  for the non-soil units 99 Water, 61 Udorthents-Pits and 83 Urban land; every other
+  unit is farmable.
 - **State v2**: `farm: { parcelId, tenure: 'owned' | 'rented' | null, fields: [{ id: 'F1' | 'F2', mukey, acres }] } | null`.
   v1 saves migrate with `farm: null`.
 - **Field rule**: 2 largest farmable units; `acres_i = parcel.acres x pct_i / (pct_1 + pct_2)`,
@@ -225,7 +228,7 @@ This proves source, CRS and size budget before any game code.
 | # | Step | Status |
 |---|---|---|
 | 0 | Docs: this note (requirements) | Done (this PR) |
-| 4a | Architecture (approved 2026-12-09), then: 4a.1 `soil_polygons` fetch + measurement (owner runs Fetch sources); 4a.2 shares in map pack + all map units in data pack, schema, validate; 4a.3 engine (`datapack.ts`, `farm.ts`, state v2, `establishFarm`, `setTenure`); 4a.4 UI (Farm this parcel, farm summary, a11y, offline); 4a.5 spot-check | 4a.1 merged (#52) and measured (run 48373297478); D2 and D3 confirmed; WSS comparison pending |
+| 4a | Architecture (approved 2026-12-09), then: 4a.1 `soil_polygons` fetch + measurement (owner runs Fetch sources); 4a.2 shares in map pack + all map units in data pack, schema, validate; 4a.3 engine (`datapack.ts`, `farm.ts`, state v2, `establishFarm`, `setTenure`); 4a.4 UI (Farm this parcel, farm summary, a11y, offline); 4a.5 spot-check | 4a.1 merged (#52) and measured (run 48373297478); D2 and D3 confirmed; WSS export tool merged (#54), comparison pending; 4a.2 data merged (#56, #57; 6 parcels with no farmable soil), PR #55 ready to merge |
 | 4b | Architecture, then season engine and screens, spot-check | Not started |
 | 4c | Architecture, then SCORM integration and packaging, Canvas check | Not started |
 
@@ -291,14 +294,62 @@ Notes for step 4a.2:
 - P2988 shows why D4 matters: 15.5% of it is Water, which must stay in the
   shares but never become a field.
 
-## Resume here (saved 2026-12-09)
+## Step 4a.2: soil shares in the packs (plan approved 2026-12-09)
+
+Code: `soilshare.py` (new), `mappack.py`, `soils.py`, `fetch.py`, `build.py`,
+`validate.py`, both schemas, `regions/suwannee.json` (see `pipeline/README.md`,
+"Soil shares and soil units").
+
+| Pack | Change |
+|---|---|
+| Map pack | Per parcel `coverage_pct` and `soils [{mu, pct}]`; pack-level `soils` block (`map_units [{mukey, musym}]`, survey version, 95% coverage threshold); `inputs.soil_polygons_sha256`; `ssurgo-fl121` cited. **`format_version` stays 1**: the fields are additive and the current game loader ignores them, so the bump moves to step 4a.3, together with the loader that needs the soils. |
+| Data pack | `format_version` 2. `soil_units` = every map unit in FL121 (D5; replaces `field-1`/`field-2`, which nothing in the game reads), ID `fl121-<musym>`, `farmable` (rule A: not 99, 61, 83). |
+| Fetch | The `soils` step downloads all map units, components and horizons of FL121, so it must run again. |
+
+Checks added: shares sum to 100% +/- 1%, sorted, valid `mu`; coverage at least
+95%; every listed map unit used; data-pack soil units unique, at least one
+farmable, every farmable unit with layers and plant-available water; map units
+in the map pack exist in the data pack (checked by `build --map` when the data
+pack is present). `build --map` and the Fetch sources summary report selectable
+parcels with no farmable soil (only non-farmable units); the engine (step 4a.3) will
+refuse to farm those, so parcel IDs stay stable.
+
+Other changes: the Increment 3 privacy spot-check (`scripts/spot_check_inc3.py`)
+allows the two soil fields; datapack schema `theta_fc`/`theta_wp` maximum raised
+to 1 for organic (muck) horizons. If a farmable map unit's dominant component has
+no water-retention data, layers come from the largest component that has it
+(`profile_component`); if none has, the fetch fails and lists the units.
+
+### Data run (Fetch sources run 48408705419, 2026-12-09, `only` = `soils`)
+
+| Measure | Value |
+|---|---|
+| Data pack `soil_units` | 52 (every FL121 map unit); after adding 83 to rule A: 49 farmable, 3 not (61, 83, 99) |
+| Farmable units without usable horizons | None (the fetch would have failed) |
+| Plant-available water, top 100 cm, farmable units | 21.6 mm (30 Alpin) to 343.8 mm (46 Pamlico, depressional) |
+| Profile from a minor component (`profile_component`) | 19 and 20 Chiefland (no water-retention data for Chiefland): Otela 10% and Blanton 10%; both stay farmable |
+| Organic horizon | 54 Plummer muck, `theta_fc` 0.9 (schema maximum raised to 1) |
+| Map pack | 1,517,037 bytes of 2,000,000 (estimate 1,515,312) |
+| Parcels with no farmable soil | 6 of 5,974 (P0822, P0854, P0867, P0948, P0967, P5761); unchanged after adding 83 Urban land (rebuild run 48561794852, 2026-12-10). The engine will refuse to farm them (step 4a.3). |
+
+To finish (project owner):
+
+1. Done: PR #53 merged; Fetch sources (`only` = `soils`) run 48408705419.
+2. Done (2026-12-10): `data/fetch-48408705419` merged into the step 4a.2 branch (#56).
+3. Done (2026-12-10): Fetch sources `build_only` run 48561794852 merged (#57);
+   only change: `fl121-83` set to non-farmable. Map pack unchanged (1,517,037
+   bytes). Parcels with no farmable soil recorded above.
+4. Merge the step 4a.2 PR (#55) into `inc4-farm-season` once CI is green.
+
+## Resume here (saved 2026-12-10)
 
 Where work stopped, so it can be picked up later:
 
-1. **Next action:** compare spot-check rows 1-3 with Web Soil Survey (use the
-   Export AOI shapefiles workflow) and record the result above, merge the
-   `data/fetch-48373297478` PR, then approve the step 4a.2 plan (shares in the
-   map pack, all 51 map units in the data pack, farmable rule A).
+1. **Next action:** merge PR #55 (step 4a.2; data PRs #56 and #57 are merged).
+   In parallel, compare spot-check rows 1-3 with Web Soil Survey (Export AOI
+   shapefiles workflow) and record the result. Then step 4a.3
+   (engine: `datapack.ts`, `farm.ts`, state v2, map-pack format 2; refuse to
+   farm the 6 parcels with no farmable soil).
 2. **Housekeeping still open:**
    - Dependabot #36 (vitest 3.2.7 -> 5.1.2): a rebase was requested on
      2026-12-08; merge when CI on the new base is green. #40 and #41 were closed

@@ -17,7 +17,7 @@ sources/manual/*.csv (hand-entered, cited) ────────────�
 | `sources/sources.json` | Source registry: citation, URL, access date and license for every source |
 | `sources/manual/` | Hand-entered tables (SL129, interim N rule, custom rates). Every row names its source and location. |
 | `sources/review/needs-expert-review.json` | Items awaiting expert decisions (e.g. the corn N rule). Exported into the pack as `review_flags`. |
-| `sources/regions/<region>.json` | Region settings: map units, weather station, budgets, label-to-field mapping, county map (`map`) |
+| `sources/regions/<region>.json` | Region settings: soil survey area and non-farmable map units, weather station, budgets, label-to-field mapping, county map (`map`) |
 | `sources/extracted/<region>/` | Written by `fetch`: SSURGO responses, budget lines with cell references, daily weather, county map extracts, soil map polygons, lock file |
 
 Copyrighted raw files (budget workbooks) are never committed; only extracted
@@ -82,9 +82,32 @@ sources workflow) downloads every SSURGO map-unit polygon of the survey area
 
 The workflow prints the measurements in the run summary and always uploads the
 extract as an artifact. It commits `soil_polygons.json` only if it is no larger
-than `soils.polygons.commit_max_bytes` (10,000,000; decision D3). Nothing in the
-data pack or map pack reads the soil polygons yet; that is step 4a.2. See
+than `soils.polygons.commit_max_bytes` (10,000,000; decision D3). See
 `docs/increment-4-farm-season-canvas.md`.
+
+## Soil shares and soil units (Increment 4a, step 2)
+
+- **Map pack** (`soilshare.py`, called by `build --map`): every selectable parcel
+  gets `coverage_pct` and `soils: [{"mu": 0, "pct": 61.4}, ...]`, its soil
+  map-unit shares (largest first, 0.1%), computed from its stored 5 m rings and
+  `soil_polygons.json` with the same method as the step 4a.1 measurement. `mu`
+  indexes the pack-level `soils.map_units` list (`mukey`, `musym`). No soil
+  geometry goes into the pack (D2). The fields are additive, so the map pack's
+  `format_version` stays 1. `build --map` needs `soil_polygons.json`.
+- **Data pack** (`soils.py`, `format_version` 2): `soil_units` holds every map
+  unit in the survey area (D5; replaces `field-1`/`field-2`), sorted by mukey,
+  with ID `<areasymbol>-<musym>` (e.g. `fl121-13`) and `farmable`. Farmable rule A
+  (2026-12-09): only the units in `soils.non_farmable` (99 Water, 61
+  Udorthents-Pits, 83 Urban land) are not farmable; each entry names the symbol and the exact
+  map-unit name, so a renamed unit fails the build. Layers come from the dominant
+  component, or from the largest component with water-retention data
+  (`profile_component`). Non-farmable units may have no layers; a farmable unit
+  without any usable horizons fails the fetch and the build.
+- The `soils` fetch step now downloads every map unit, component and horizon of
+  the survey area, so run it again (`only` = `soils`) after this change.
+- When the data pack exists, `build --map` checks that every map unit in the map
+  pack is a soil unit of the data pack, and prints how many selectable parcels
+  have no farmable soil.
 
 ## Commands
 
@@ -121,3 +144,10 @@ For map packs, `validate` also checks (`validate_map_pack`):
   `P0001...` without gaps, rings are closed with non-zero area, and each `bbox`
   matches its rings.
 - The serialized pack is no larger than `size_budget_bytes` (2,000,000).
+- Soil shares: every parcel has shares that index `soils.map_units`, sorted
+  largest first and summing to 100% +/- 1%, with coverage at least
+  `soils.min_coverage_pct` (95%); every listed map unit is used.
+
+For data packs, `validate` also checks that soil-unit IDs and mukeys are unique,
+at least one unit is farmable, and every farmable unit has layers and
+plant-available water.

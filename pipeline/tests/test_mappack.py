@@ -53,6 +53,42 @@ CITY = {"name": "LIVE OAK", "rings": [square(5000, 5000, 1000)]}
 COUNTY = square(-100, -100, 7000)
 
 
+def rect(x0: int, y0: int, x1: int, y1: int) -> list[list[int]]:
+    """Clockwise rectangle ring, whole metres."""
+    return [[x0, y0], [x0, y1], [x1, y1], [x1, y0], [x0, y0]]
+
+
+# Soil map in three vertical strips: 13 west of x = 150, 11 from 150 to 1200, Water east of 1200.
+# The west parcels are half 13, half 11; the east parcels two thirds 11, one third Water.
+SOIL_UNITS = [
+    {"mukey": "1001", "musym": "13", "muname": "Blanton-Alpin-Bonneau complex, 0 to 5 percent slopes"},
+    {"mukey": "1002", "musym": "11", "muname": "Bonneau-Blanton-Padlock complex, 0 to 5 percent slopes"},
+    {"mukey": "1099", "musym": "99", "muname": "Water"},
+]
+SOIL_POLYGONS = [
+    {"mukey": "1001", "rings": [rect(-100, -100, 150, 6900)]},
+    {"mukey": "1002", "rings": [rect(150, -100, 1200, 6900)]},
+    {"mukey": "1099", "rings": [rect(1200, -100, 6900, 6900)]},
+]
+
+
+def write_soil(ex: Path, polygons: list[dict[str, Any]] | None = None) -> None:
+    write_json_compact(ex / "soil_polygons.json", {
+        "source": "ssurgo-fl121", "url": "https://sdmdataaccess.sc.egov.usda.gov/tabular/post.rest",
+        "areasymbol": "FL121", "saverest": ["9/2/2026 3:58:00 PM"], "crs": "EPSG:3086", "method": "test",
+        "pages": 1, "count": 3, "map_units": SOIL_UNITS, "polygons": SOIL_POLYGONS if polygons is None else polygons,
+    })
+
+
+@pytest.fixture(autouse=True)
+def packs(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
+    """Empty packs folder, so builds never cross-check against the committed data pack."""
+    path = tmp_path / "packs"
+    path.mkdir()
+    monkeypatch.setenv("AGROECO_PACKS_DIR", str(path))
+    return path
+
+
 def make_tree(root: Path, parcels: list[dict[str, Any]] | None = None) -> Path:
     """Sources tree with the real region config, registry and review register plus synthetic map extracts."""
     base = root / "sources"
@@ -74,6 +110,7 @@ def make_tree(root: Path, parcels: list[dict[str, Any]] | None = None) -> Path:
         "source": "census-tigerweb-counties-2026", "layer": REGION["map"]["county_outline"]["url"],
         "where": "GEOID = '12121'", "crs": "EPSG:3086", "geoid": "12121", "rings": [COUNTY],
     })
+    write_soil(ex)
     return base
 
 
@@ -153,7 +190,8 @@ def test_pack_has_no_identifying_fields_or_parcel_ids(tree: Path, tmp_path: Path
         assert forbidden not in text
     pack = json.loads(text)
     assert all(re.fullmatch(r"P\d{4}", i["id"]) for i in pack["parcels"]["items"])
-    assert set(pack["parcels"]["items"][0]) == {"id", "acres", "dor_uc", "zoning", "bbox", "rings"}
+    assert set(pack["parcels"]["items"][0]) == {"id", "acres", "dor_uc", "zoning", "bbox", "rings",
+                                                "coverage_pct", "soils"}
 
 
 def test_privacy_scan_catches_forbidden_fields_and_parcel_id_strings(tree: Path) -> None:
@@ -237,6 +275,111 @@ def test_encode_drops_slivers_that_collapse() -> None:
     sliver = [[0, 0], [0, 2], [400, 2], [400, 0], [0, 0]]  # 2 m wide: flat after 5 m simplification
     rings, dropped = mappack.encode([sliver, square(0, 100, 300)], 5)
     assert dropped == 1 and len(rings) == 1
+
+
+def test_parcels_carry_soil_shares(tree: Path) -> None:
+    pack = mappack.build_map_pack("suwannee")
+    soils = pack["soils"]
+    assert [m["musym"] for m in soils["map_units"]] == ["13", "11", "99"]  # sorted by mukey
+    assert soils["min_coverage_pct"] == 95 and soils["areasymbol"] == "FL121"
+    assert soils["prov"]["sources"] == ["ssurgo-fl121"]
+    assert "ssurgo-fl121" in {s["id"] for s in pack["sources"]}
+    assert len(pack["inputs"]["soil_polygons_sha256"]) == 64
+    items = {i["id"]: i for i in pack["parcels"]["items"]}
+    assert items["P0001"]["coverage_pct"] == 100.0
+    assert items["P0001"]["soils"] == [{"mu": 0, "pct": 50.0}, {"mu": 1, "pct": 50.0}]  # tie: lower mukey first
+    assert items["P0002"]["soils"] == [{"mu": 1, "pct": 66.7}, {"mu": 2, "pct": 33.3}]
+    assert pack["format_version"] == 1  # additive change; the game loader still reads the pack
+    assert validate_map_pack(pack) == []
+
+
+def test_soil_shares_match_the_step_1_measurement(tree: Path) -> None:
+    from agroeco_pipeline import soilpoly
+
+    pack = mappack.build_map_pack("suwannee")
+    soil = read_json(tree / "extracted" / "suwannee" / "soil_polygons.json")
+    report = soilpoly.measure(soil, pack, REGION["soils"]["polygons"], 1, 1, ["P0001", "P0002", "P0004"])
+    units = [m["mukey"] for m in pack["soils"]["map_units"]]
+    items = {i["id"]: i for i in pack["parcels"]["items"]}
+    for row in report["spot_check"]:
+        assert [(s["mukey"], s["pct"]) for s in row["shares"]] == [
+            (units[s["mu"]], s["pct"]) for s in items[row["id"]]["soils"]]
+
+
+def test_bad_soil_shares_are_rejected(tree: Path) -> None:
+    from agroeco_pipeline.validate import map_soil_problems
+
+    pack = mappack.build_map_pack("suwannee")
+    assert map_soil_problems(pack) == []
+    bad = copy.deepcopy(pack)
+    items = bad["parcels"]["items"]
+    items[0]["soils"][0]["pct"] = 40.0                       # sums to 90 and is now unsorted
+    items[1]["soils"][1]["mu"] = 7                           # no such map unit
+    items[2]["coverage_pct"] = 80.0                          # under the 95% threshold
+    items[3]["soils"] = []
+    problems = map_soil_problems(bad)
+    assert any("P0001" in p and "sum to 90.0%" in p for p in problems)
+    assert any("P0001" in p and "not sorted" in p for p in problems)
+    assert any("P0002" in p and "map unit 7" in p for p in problems)
+    assert any("P0003" in p and "coverage 80.0%" in p for p in problems)
+    assert any("P0004" in p and "no soil shares" in p for p in problems)
+    unused = copy.deepcopy(pack)
+    unused["soils"]["map_units"].append({"mukey": "1234", "musym": "7"})
+    assert any("no parcel uses" in p for p in map_soil_problems(unused))
+    assert validate_map_pack(bad)
+
+
+def test_parcel_outside_the_soil_map_fails_the_build(tree: Path, tmp_path: Path) -> None:
+    write_soil(tree / "extracted" / "suwannee", SOIL_POLYGONS[:1])  # only the strip west of x = 150
+    with pytest.raises(PipelineError, match="soil coverage"):
+        mappack.run_map_build("suwannee", tmp_path / "map.json")
+
+
+def test_missing_soil_extract_names_the_fetch_step(tree: Path) -> None:
+    (tree / "extracted" / "suwannee" / "soil_polygons.json").unlink()
+    with pytest.raises(PipelineError, match="only = soil polygons"):
+        mappack.build_map_pack("suwannee")
+
+
+def test_soil_extract_from_another_source_fails(tree: Path) -> None:
+    path = tree / "extracted" / "suwannee" / "soil_polygons.json"
+    data = json.loads(path.read_text())
+    data["source"] = "fgio-fl-statewide-parcels"
+    path.write_text(json.dumps(data))
+    with pytest.raises(PipelineError, match="soils.polygons.source"):
+        mappack.build_map_pack("suwannee")
+
+
+def _data_pack(units: list[dict[str, Any]]) -> dict[str, Any]:
+    return {"region": {"id": "suwannee"}, "soil_units": [
+        {"mukey": u["mukey"], "musym": u["musym"], "farmable": u["musym"] != "99"} for u in units]}
+
+
+def test_map_build_cross_checks_the_data_pack(tree: Path, packs: Path, tmp_path: Path) -> None:
+    (packs / "suwannee-v0.1.0.json").write_text(json.dumps(_data_pack(SOIL_UNITS[:2])))  # Water missing
+    with pytest.raises(PipelineError, match=r"not in the data pack's soil_units.*99 \(mukey 1099\)"):
+        mappack.run_map_build("suwannee", tmp_path / "map.json")
+    (packs / "suwannee-v0.1.0.json").write_text(json.dumps(_data_pack(SOIL_UNITS)))
+    assert mappack.run_map_build("suwannee", tmp_path / "map.json").exists()
+
+
+def test_farmable_summary_finds_parcels_with_only_water(tree: Path) -> None:
+    from agroeco_pipeline.validate import farmable_summary
+
+    write_soil(tree / "extracted" / "suwannee",
+               [SOIL_POLYGONS[0], {"mukey": "1002", "rings": [rect(150, -100, 900, 6900)]},
+                {"mukey": "1099", "rings": [rect(900, -100, 6900, 6900)]}])
+    pack = mappack.build_map_pack("suwannee")
+    summary = farmable_summary(_data_pack(SOIL_UNITS), pack)
+    assert summary == {"parcels_without_farmable_soil": 2, "ids": ["P0002", "P0004"]}
+
+
+def test_cli_build_map_reports_parcels_without_farmable_soil(
+    tree: Path, packs: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    (packs / "suwannee-v0.1.0.json").write_text(json.dumps(_data_pack(SOIL_UNITS)))
+    assert main(["build", "--region", "suwannee", "--map", "--out", str(tmp_path / "map.json")]) == 0
+    assert "Selectable parcels with no farmable soil (only water or pits): 0" in capsys.readouterr().out
 
 
 def test_cli_build_map_check_and_validate(tree: Path, tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
