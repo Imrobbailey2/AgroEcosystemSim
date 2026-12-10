@@ -25,3 +25,17 @@ with `maxParcels = 1` (project-owner decision 2026-12-01), and then
 `selectParcel` replaces the current parcel. With a higher limit, parcels are
 added until the limit and further selections are rejected with
 `selection_limit`, so multi-parcel farms need no state change later.
+
+## Increment 4a (parcel to farm), step 3
+
+| Module | API |
+|---|---|
+| `mappack.ts` | Format version 2 (decision D6): `soils` (survey area, map units) and, per parcel, `coveragePct` and `soils: {mukey, musym, pct}[]` (largest first). Version 1 packs are rejected. |
+| `datapack.ts` | `loadDataPack(json)` checks a parsed `agroeco-datapack` v2 file (`data/packs/<region>-v<version>.json`) and returns the soil units (name, `farmable`, drainage class, plant-available water) and tenure options. `soilUnitsByMukey(data)`; `checkPackPair(map, data)` checks the region and that every map unit on a parcel is in the data pack. Throws `DataPackError`. |
+| `farm.ts` | `planFields(parcel, data)`: 2 fields on the 2 largest farmable map units, acres by share (field 2 takes the rounding remainder, so they sum to the parcel's acres); one farmable unit gives two half-size fields; none gives `null`. `farmableShares`, `isFarmable`. |
+| `state.ts` | `STATE_VERSION` 2 adds `farm`. Decisions `establishFarm` (selected parcel with farmable soil) and `setTenure` (`owned` or `rented`); both need the data pack as the 4th argument of `applyDecision` / `replay`. Once a farm exists, `selectParcel`, `deselectParcel` and `clearSelection` are rejected with `farm_established` (decision D7). `migrateState(saved)` upgrades version 1 states with `farm: null`. |
+
+Non-farmable map units (rule A: 99 Water, 61 Udorthents-Pits, 83 Urban land)
+stay in a parcel's shares but never become a field. In the Suwannee packs, six
+parcels have only non-farmable soil (P0822, P0854, P0867, P0948, P0967, P5761);
+`establishFarm` refuses them with `no_farmable_soil`.
