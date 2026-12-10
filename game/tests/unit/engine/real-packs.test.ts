@@ -8,7 +8,14 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { checkPackPair, loadDataPack, soilUnitsByMukey } from '../../../src/engine/datapack';
-import { isFarmable, planFields } from '../../../src/engine/farm';
+import {
+  MIN_FIELD_ACRES,
+  MIN_FIELD_SHARE,
+  farmableShares,
+  isFarmable,
+  planFields,
+  soilsWithoutField,
+} from '../../../src/engine/farm';
 import { loadMapPack } from '../../../src/engine/mappack';
 import { replay } from '../../../src/engine/state';
 
@@ -24,7 +31,7 @@ function parcel(id: string) {
   return p;
 }
 
-function musyms(fields: readonly { mukey: string }[] | null): string[] {
+function musyms(fields: readonly { readonly mukey: string }[] | null): string[] {
   const units = soilUnitsByMukey(data);
   return (fields ?? []).map((f) => units.get(f.mukey)?.musym ?? '?');
 }
@@ -57,11 +64,35 @@ describe('suwannee packs, farms', () => {
     expect(fields?.[1].acres).toBeCloseTo(8.93, 1);
   });
 
-  it('spot-check row 2, P2988: the water share never becomes a field (D4)', () => {
-    const fields = planFields(parcel('P2988'), data);
-    expect(musyms(fields)).toEqual(['7', '2']);
-    expect(fields?.[0].acres).toBeCloseTo(9.99, 1);
-    expect(fields?.[1].acres).toBeCloseTo(1.05, 1);
+  it('spot-check row 2, P2988: no field on the water, and soil 2 is too small for one (D4, D8)', () => {
+    const p = parcel('P2988');
+    const fields = planFields(p, data);
+    expect(musyms(fields)).toEqual(['7', '7']);
+    expect(fields?.[0].acres).toBeCloseTo(p.acres / 2, 2);
+    expect(musyms(soilsWithoutField(p, data))).toContain('99');
+    expect(musyms(soilsWithoutField(p, data))).toContain('2');
+  });
+
+  it('parcels whose second soil is too small get two half fields on the main soil (D8)', () => {
+    let merged = 0;
+    for (const p of map.parcels) {
+      const shares = farmableShares(p, data);
+      const fields = planFields(p, data);
+      if (shares.length < 2 || !fields) continue;
+      const [first, second] = shares;
+      if (!first || !second) continue;
+      const acres1 = Math.round(((p.acres * first.pct) / (first.pct + second.pct)) * 100) / 100;
+      const acres2 = Math.round((p.acres - acres1) * 100) / 100;
+      const small = acres2 < MIN_FIELD_ACRES || acres2 < MIN_FIELD_SHARE * p.acres;
+      if (fields[1].mukey === first.mukey) {
+        merged += 1;
+        expect(small, `${p.id} lost its second field`).toBe(true);
+      } else {
+        expect(small, `${p.id} kept a field that is too small`).toBe(false);
+      }
+    }
+    console.info(`D8: ${merged} of ${map.parcels.length} parcels have their second soil merged into the first`);
+    expect(merged).toBeGreaterThan(0);
   });
 
   it('spot-check row 3, P2891: fields on 35 and 46', () => {

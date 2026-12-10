@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { loadDataPack } from '../../../src/engine/datapack';
-import { farmableShares, isFarmable, planFields } from '../../../src/engine/farm';
+import {
+  MIN_FIELD_ACRES,
+  MIN_FIELD_SHARE,
+  farmableShares,
+  isFarmable,
+  planFields,
+  soilsWithoutField,
+} from '../../../src/engine/farm';
 import { loadMapPack, type Parcel } from '../../../src/engine/mappack';
 import { makeDataPackJson, makePackJson, square, type SoilSpec } from './fixtures';
 
@@ -28,7 +35,21 @@ describe('planFields', () => {
   });
 
   it('never makes a field on water, and the fields still cover the whole parcel (D4)', () => {
-    // Like P2988: 70.6% on a soil, 15.5% water, then two smaller soils.
+    const parcel = parcelWith(40, [
+      { mu: 1, pct: 50 },
+      { mu: 2, pct: 30 },
+      { mu: 0, pct: 20 },
+    ]);
+    const fields = planFields(parcel, data);
+    expect(fields?.map((f) => f.mukey)).toEqual(['200', '100']);
+    expect(fields?.[0].acres).toBe(28.57);
+    expect(fields?.[1].acres).toBe(11.43);
+    expect(total(fields ?? [])).toBeCloseTo(40, 10);
+  });
+
+  it('gives a second soil under 2 acres no field of its own (D8), like P2988', () => {
+    // P2988: 70.6% on a soil, 15.5% water, then two smaller soils; the second
+    // field would be 1.05 acres, so both fields go on the largest soil.
     const parcel = parcelWith(11.04, [
       { mu: 1, pct: 70.6 },
       { mu: 2, pct: 15.5 },
@@ -36,10 +57,45 @@ describe('planFields', () => {
       { mu: 3, pct: 6.5 },
     ]);
     const fields = planFields(parcel, data);
-    expect(fields?.map((f) => f.mukey)).toEqual(['200', '100']);
-    expect(fields?.[0].acres).toBe(9.99);
-    expect(fields?.[1].acres).toBe(1.05);
-    expect(total(fields ?? [])).toBeCloseTo(11.04, 10);
+    expect(fields).toEqual([
+      { id: 'F1', mukey: '200', acres: 5.52 },
+      { id: 'F2', mukey: '200', acres: 5.52 },
+    ]);
+    expect(soilsWithoutField(parcel, data).map((s) => s.musym)).toEqual(['W', 'A', 'C']);
+  });
+
+  it('gives a second soil under 10% of the parcel no field of its own (D8)', () => {
+    const kept = planFields(parcelWith(100, [{ mu: 1, pct: 89 }, { mu: 0, pct: 11 }]), data);
+    expect(kept?.map((f) => [f.mukey, f.acres])).toEqual([
+      ['200', 89],
+      ['100', 11],
+    ]);
+    const merged = planFields(parcelWith(100, [{ mu: 1, pct: 91 }, { mu: 0, pct: 9 }]), data);
+    expect(merged?.map((f) => [f.mukey, f.acres])).toEqual([
+      ['200', 50],
+      ['200', 50],
+    ]);
+  });
+
+  it('keeps a second field of exactly 2 acres and 10% (D8 limits are inclusive)', () => {
+    expect(MIN_FIELD_ACRES).toBe(2);
+    expect(MIN_FIELD_SHARE).toBe(0.1);
+    const fields = planFields(parcelWith(20, [{ mu: 1, pct: 90 }, { mu: 0, pct: 10 }]), data);
+    expect(fields?.map((f) => [f.mukey, f.acres])).toEqual([
+      ['200', 18],
+      ['100', 2],
+    ]);
+    const small = planFields(parcelWith(15, [{ mu: 1, pct: 88 }, { mu: 0, pct: 12 }]), data);
+    expect(small?.map((f) => f.mukey)).toEqual(['200', '200']);
+  });
+
+  it('lists the soils without a field, largest first', () => {
+    const parcel = parcelWith(100, [{ mu: 1, pct: 60 }, { mu: 0, pct: 30 }, { mu: 3, pct: 6 }, { mu: 2, pct: 4 }]);
+    expect(soilsWithoutField(parcel, data).map((s) => [s.musym, s.pct])).toEqual([
+      ['C', 6],
+      ['W', 4],
+    ]);
+    expect(soilsWithoutField(parcelWith(12, [{ mu: 2, pct: 100 }]), data)).toEqual([]);
   });
 
   it('puts both fields on the only farmable unit, half each (A1)', () => {
