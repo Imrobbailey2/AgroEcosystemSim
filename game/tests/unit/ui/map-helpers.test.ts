@@ -135,8 +135,8 @@ describe('viewport', () => {
   it('zooms about the centre within limits', () => {
     const home = { x: 0, y: 0, w: 4000, h: 2000 };
     expect(zoomView(home, 0.5)).toEqual({ x: 1000, y: 500, w: 2000, h: 1000 });
-    expect(zoomView(zoomView(home, 0.5), 4, home)).toEqual(home);
     expect(zoomView(home, 0.01).w).toBe(MIN_VIEW_WIDTH);
+    expect(zoomView(zoomView(home, 0.5), 4, home)).toEqual(home);
   });
 
   it('pans by a fraction of the view', () => {

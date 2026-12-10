@@ -13,8 +13,9 @@ Project-owner decisions:
   parcels, with the county outline and the city limits as background.
 - 2026-12-09 (Increment 4a step 2, D2): each parcel also carries its SSURGO soil
   map-unit shares (``coverage_pct``, ``soils``), indexing the pack-level
-  ``soils.map_units`` list (see soilshare.py). The fields are additive, so
-  ``format_version`` stays 1 and the current game loader still reads the pack.
+  ``soils.map_units`` list (see soilshare.py).
+- 2026-12-10 (Increment 4a step 3, D6): ``format_version`` 2, because the game
+  loader now requires the soil shares; it rejects version 1 packs.
 
 Geometry is in the region's map CRS (EPSG:3086, metres). Each ring is simplified
 (Douglas-Peucker), rounded to whole metres and delta-encoded as
@@ -38,7 +39,7 @@ from agroeco_pipeline.mapdata import CITY_LIMITS_FILE, COUNTY_OUTLINE_FILE, PARC
 from agroeco_pipeline.soilpoly import SOIL_POLYGONS_FILE, polygons_cfg
 
 FORMAT = "agroeco-mappack"
-FORMAT_VERSION = 1
+FORMAT_VERSION = 2
 INCLUDE_MODES = ("selectable_only",)
 ELIGIBILITY_BASIS = "interim_land_use"
 REVIEW_FLAG = "parcel-eligibility-interim"
