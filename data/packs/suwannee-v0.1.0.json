@@ -1434,9 +1434,9 @@
     }
   ],
   "format": "agroeco-datapack",
-  "format_version": 1,
+  "format_version": 2,
   "inputs": {
-    "fetch_lock_sha256": "8946bfbb5cdd78f51ebc8754a3076b1187979cb82228f91fb345b523acd7ac56",
+    "fetch_lock_sha256": "79ac82546a5742f52310bd44b70cc02935e534ba6d8d6c35f8d25f307002b342",
     "fetched_at": {
       "budgets": "2026-11-13T20:46:42Z",
       "city_limits": "2026-11-16T17:35:10Z",
@@ -1445,7 +1445,7 @@
       "parcel_shapes": "2026-11-16T17:35:10Z",
       "parcels": "2026-11-09T16:17:20Z",
       "soil_polygons": "2026-12-09T18:24:07Z",
-      "soils": "2026-10-20T19:58:05Z",
+      "soils": "2026-12-09T21:24:32Z",
       "weather": "2026-10-20T19:58:05Z"
     }
   },
@@ -1915,6 +1915,623 @@
   "soil_units": [
     {
       "dominant_component": {
+        "cokey": "28122145",
+        "drainage_class": "Somewhat poorly drained",
+        "hydrologic_group": "B/D",
+        "name": "Ocilla",
+        "pct": 40.0,
+        "taxonomic_class": "Loamy, siliceous, semiactive, thermic Aquic Arenic Paleudults"
+      },
+      "farmable": true,
+      "id": "fl121-2",
+      "layers": [
+        {
+          "awc_cm_cm": 0.06,
+          "bottom_cm": 8.0,
+          "bulk_density_g_cm3": 1.55,
+          "cec_meq_100g": null,
+          "chkey": "84422256",
+          "clay_pct": 4.2,
+          "ksat_um_s": 60.0,
+          "name": "A",
+          "om_pct": 1.5,
+          "ph_h2o": 5.0,
+          "sand_pct": 94.5,
+          "silt_pct": 1.3,
+          "theta_fc": 0.134,
+          "theta_wp": 0.068,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.06,
+          "bottom_cm": 74.0,
+          "bulk_density_g_cm3": 1.55,
+          "cec_meq_100g": null,
+          "chkey": "84422257",
+          "clay_pct": 4.2,
+          "ksat_um_s": 60.0,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 94.5,
+          "silt_pct": 1.3,
+          "theta_fc": 0.117,
+          "theta_wp": 0.049,
+          "top_cm": 8.0
+        },
+        {
+          "awc_cm_cm": 0.11,
+          "bottom_cm": 86.0,
+          "bulk_density_g_cm3": 1.63,
+          "cec_meq_100g": null,
+          "chkey": "84422258",
+          "clay_pct": 16.9,
+          "ksat_um_s": 6.0,
+          "name": "Bt",
+          "om_pct": 0.2,
+          "ph_h2o": 5.0,
+          "sand_pct": 76.6,
+          "silt_pct": 6.5,
+          "theta_fc": 0.154,
+          "theta_wp": 0.081,
+          "top_cm": 74.0
+        },
+        {
+          "awc_cm_cm": 0.11,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.63,
+          "cec_meq_100g": null,
+          "chkey": "84422259",
+          "clay_pct": 40.0,
+          "ksat_um_s": 6.0,
+          "name": "Btg",
+          "om_pct": 0.1,
+          "ph_h2o": 5.0,
+          "sand_pct": 50.0,
+          "silt_pct": 10.0,
+          "theta_fc": 0.354,
+          "theta_wp": 0.202,
+          "top_cm": 86.0
+        }
+      ],
+      "mukey": "1023321",
+      "muname": "Ocilla-Albany-Blanton complex, 0 to 5 percent slopes",
+      "musym": "2",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023321; cokey=28122145",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 80.2
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122149",
+        "drainage_class": "Moderately well drained",
+        "hydrologic_group": "A",
+        "name": "Blanton",
+        "pct": 85.0,
+        "taxonomic_class": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+      },
+      "farmable": true,
+      "id": "fl121-4",
+      "layers": [
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 13.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422270",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "A",
+          "om_pct": 0.75,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 104.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422271",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 13.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 122.0,
+          "bulk_density_g_cm3": 1.58,
+          "cec_meq_100g": null,
+          "chkey": "84422272",
+          "clay_pct": 13.8,
+          "ksat_um_s": 28.23,
+          "name": "Bt",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 81.0,
+          "silt_pct": 5.2,
+          "theta_fc": 0.154,
+          "theta_wp": 0.081,
+          "top_cm": 104.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.65,
+          "cec_meq_100g": null,
+          "chkey": "84422273",
+          "clay_pct": 31.0,
+          "ksat_um_s": 7.76,
+          "name": "Btg",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 67.7,
+          "silt_pct": 1.3,
+          "theta_fc": 0.225,
+          "theta_wp": 0.122,
+          "top_cm": 122.0
+        }
+      ],
+      "mukey": "1023322",
+      "muname": "Blanton fine sand, 5 to 8 percent slopes",
+      "musym": "4",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023322; cokey=28122149",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 37.0
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122339",
+        "drainage_class": "Moderately well drained",
+        "hydrologic_group": "A",
+        "name": "Blanton",
+        "pct": 59.0,
+        "taxonomic_class": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+      },
+      "farmable": true,
+      "id": "fl121-5",
+      "layers": [
+        {
+          "awc_cm_cm": 0.1,
+          "bottom_cm": 13.0,
+          "bulk_density_g_cm3": 1.6,
+          "cec_meq_100g": null,
+          "chkey": "84422944",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "Ap",
+          "om_pct": 0.75,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.079,
+          "theta_wp": 0.021,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.1,
+          "bottom_cm": 104.0,
+          "bulk_density_g_cm3": 1.6,
+          "cec_meq_100g": null,
+          "chkey": "84422945",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.065,
+          "theta_wp": 0.013,
+          "top_cm": 13.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 122.0,
+          "bulk_density_g_cm3": 1.66,
+          "cec_meq_100g": null,
+          "chkey": "84422943",
+          "clay_pct": 13.8,
+          "ksat_um_s": 28.23,
+          "name": "Bt",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 81.0,
+          "silt_pct": 5.2,
+          "theta_fc": 0.191,
+          "theta_wp": 0.098,
+          "top_cm": 104.0
+        },
+        {
+          "awc_cm_cm": 0.15,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.61,
+          "cec_meq_100g": null,
+          "chkey": "84422946",
+          "clay_pct": 31.0,
+          "ksat_um_s": 7.76,
+          "name": "Btg",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 67.7,
+          "silt_pct": 1.3,
+          "theta_fc": 0.269,
+          "theta_wp": 0.208,
+          "top_cm": 122.0
+        }
+      ],
+      "mukey": "1023323",
+      "muname": "Blanton-Bonneau complex, 0 to 5 percent slopes",
+      "musym": "5",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023323; cokey=28122339",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 52.8
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122155",
+        "drainage_class": "Excessively drained",
+        "hydrologic_group": "A",
+        "name": "Bigbee",
+        "pct": 40.0,
+        "taxonomic_class": "Thermic, coated Typic Quartzipsamments"
+      },
+      "farmable": true,
+      "id": "fl121-7",
+      "layers": [
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 23.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422291",
+          "clay_pct": 4.2,
+          "ksat_um_s": 92.0,
+          "name": "A",
+          "om_pct": 1.25,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 1.3,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.07,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422292",
+          "clay_pct": 6.5,
+          "ksat_um_s": 92.0,
+          "name": "C",
+          "om_pct": 0.3,
+          "ph_h2o": 5.3,
+          "sand_pct": 92.3,
+          "silt_pct": 1.2,
+          "theta_fc": 0.04,
+          "theta_wp": 0.011,
+          "top_cm": 23.0
+        }
+      ],
+      "mukey": "1023324",
+      "muname": "Bigbee-Garcon-Meggett complex, occasionally flooded",
+      "musym": "7",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023324; cokey=28122155",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 30.8
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122158",
+        "drainage_class": "Moderately well drained",
+        "hydrologic_group": "A",
+        "name": "Blanton",
+        "pct": 45.0,
+        "taxonomic_class": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+      },
+      "farmable": true,
+      "id": "fl121-10",
+      "layers": [
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 13.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422299",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "A",
+          "om_pct": 0.75,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 104.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422300",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 13.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 122.0,
+          "bulk_density_g_cm3": 1.58,
+          "cec_meq_100g": null,
+          "chkey": "84422301",
+          "clay_pct": 13.8,
+          "ksat_um_s": 28.23,
+          "name": "Bt",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 81.0,
+          "silt_pct": 5.2,
+          "theta_fc": 0.154,
+          "theta_wp": 0.081,
+          "top_cm": 104.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.65,
+          "cec_meq_100g": null,
+          "chkey": "84422302",
+          "clay_pct": 31.0,
+          "ksat_um_s": 7.76,
+          "name": "Btg",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 67.7,
+          "silt_pct": 1.3,
+          "theta_fc": 0.225,
+          "theta_wp": 0.122,
+          "top_cm": 122.0
+        }
+      ],
+      "mukey": "1023325",
+      "muname": "Blanton-Alpin complex, 0 to 5 percent slopes, occasionally flooded",
+      "musym": "10",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023325; cokey=28122158",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 37.0
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122329",
+        "drainage_class": "Well drained",
+        "hydrologic_group": "B",
+        "name": "Bonneau",
+        "pct": 40.0,
+        "taxonomic_class": "Loamy, siliceous, subactive, thermic Arenic Paleudults"
+      },
+      "farmable": true,
+      "id": "fl121-11",
+      "layers": [
+        {
+          "awc_cm_cm": 0.06,
+          "bottom_cm": 18.0,
+          "bulk_density_g_cm3": 1.56,
+          "cec_meq_100g": null,
+          "chkey": "84422917",
+          "clay_pct": 4.9,
+          "ksat_um_s": 91.74,
+          "name": "A",
+          "om_pct": 1.25,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 0.6,
+          "theta_fc": 0.122,
+          "theta_wp": 0.054,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.06,
+          "bottom_cm": 69.0,
+          "bulk_density_g_cm3": 1.59,
+          "cec_meq_100g": null,
+          "chkey": "84422914",
+          "clay_pct": 4.9,
+          "ksat_um_s": 91.74,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 0.6,
+          "theta_fc": 0.107,
+          "theta_wp": 0.04,
+          "top_cm": 18.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 91.0,
+          "bulk_density_g_cm3": 1.61,
+          "cec_meq_100g": null,
+          "chkey": "84422916",
+          "clay_pct": 18.0,
+          "ksat_um_s": 9.17,
+          "name": "Bt",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 62.6,
+          "silt_pct": 19.4,
+          "theta_fc": 0.224,
+          "theta_wp": 0.134,
+          "top_cm": 69.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.65,
+          "cec_meq_100g": null,
+          "chkey": "84422915",
+          "clay_pct": 27.5,
+          "ksat_um_s": 9.17,
+          "name": "Btg",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 55.1,
+          "silt_pct": 17.4,
+          "theta_fc": 0.265,
+          "theta_wp": 0.194,
+          "top_cm": 91.0
+        }
+      ],
+      "mukey": "1023326",
+      "muname": "Bonneau-Blanton-Padlock complex, 0 to 5 percent slopes",
+      "musym": "11",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023326; cokey=28122329",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 72.6
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122162",
+        "drainage_class": "Moderately well drained",
+        "hydrologic_group": "A",
+        "name": "Blanton",
+        "pct": 38.0,
+        "taxonomic_class": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+      },
+      "farmable": true,
+      "id": "fl121-12",
+      "layers": [
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 13.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422312",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "A",
+          "om_pct": 0.75,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 104.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422313",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 13.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 122.0,
+          "bulk_density_g_cm3": 1.58,
+          "cec_meq_100g": null,
+          "chkey": "84422314",
+          "clay_pct": 13.8,
+          "ksat_um_s": 28.23,
+          "name": "Bt",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 81.0,
+          "silt_pct": 5.2,
+          "theta_fc": 0.154,
+          "theta_wp": 0.081,
+          "top_cm": 104.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.65,
+          "cec_meq_100g": null,
+          "chkey": "84422315",
+          "clay_pct": 31.0,
+          "ksat_um_s": 7.76,
+          "name": "Btg",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 67.7,
+          "silt_pct": 1.3,
+          "theta_fc": 0.225,
+          "theta_wp": 0.122,
+          "top_cm": 122.0
+        }
+      ],
+      "mukey": "1023327",
+      "muname": "Blanton-Chiefland-Ichetucknee complex, 5 to 8 percent slopes",
+      "musym": "12",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023327; cokey=28122162",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 37.0
+    },
+    {
+      "dominant_component": {
         "cokey": "28122334",
         "drainage_class": "Moderately well drained",
         "hydrologic_group": "A",
@@ -1922,7 +2539,8 @@
         "pct": 42.0,
         "taxonomic_class": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
       },
-      "id": "field-1",
+      "farmable": true,
+      "id": "fl121-13",
       "layers": [
         {
           "awc_cm_cm": 0.05,
@@ -2007,21 +2625,3122 @@
     },
     {
       "dominant_component": {
-        "cokey": "28122329",
+        "cokey": "28122168",
+        "drainage_class": "Moderately well drained",
+        "hydrologic_group": "A",
+        "name": "Blanton",
+        "pct": 51.0,
+        "taxonomic_class": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+      },
+      "farmable": true,
+      "id": "fl121-14",
+      "layers": [
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 13.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422335",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "A",
+          "om_pct": 0.75,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 104.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422336",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 13.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 122.0,
+          "bulk_density_g_cm3": 1.58,
+          "cec_meq_100g": null,
+          "chkey": "84422337",
+          "clay_pct": 13.8,
+          "ksat_um_s": 28.23,
+          "name": "Bt",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 81.0,
+          "silt_pct": 5.2,
+          "theta_fc": 0.154,
+          "theta_wp": 0.081,
+          "top_cm": 104.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.65,
+          "cec_meq_100g": null,
+          "chkey": "84422338",
+          "clay_pct": 31.0,
+          "ksat_um_s": 7.76,
+          "name": "Btg",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 67.7,
+          "silt_pct": 1.3,
+          "theta_fc": 0.225,
+          "theta_wp": 0.122,
+          "top_cm": 122.0
+        }
+      ],
+      "mukey": "1023329",
+      "muname": "Blanton-Bonneau complex, 5 to 8 percent slopes",
+      "musym": "14",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023329; cokey=28122168",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 37.0
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122171",
+        "drainage_class": "Moderately well drained",
+        "hydrologic_group": "A",
+        "name": "Blanton",
+        "pct": 35.0,
+        "taxonomic_class": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+      },
+      "farmable": true,
+      "id": "fl121-15",
+      "layers": [
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 13.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422347",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "A",
+          "om_pct": 0.75,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 104.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422348",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 13.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 122.0,
+          "bulk_density_g_cm3": 1.58,
+          "cec_meq_100g": null,
+          "chkey": "84422349",
+          "clay_pct": 13.8,
+          "ksat_um_s": 28.23,
+          "name": "Bt",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 81.0,
+          "silt_pct": 5.2,
+          "theta_fc": 0.154,
+          "theta_wp": 0.081,
+          "top_cm": 104.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.65,
+          "cec_meq_100g": null,
+          "chkey": "84422350",
+          "clay_pct": 31.0,
+          "ksat_um_s": 7.76,
+          "name": "Btg",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 67.7,
+          "silt_pct": 1.3,
+          "theta_fc": 0.225,
+          "theta_wp": 0.122,
+          "top_cm": 122.0
+        }
+      ],
+      "mukey": "1023330",
+      "muname": "Blanton-Lynchburg-Bonneau Complex, 0 to 5 percent slopes",
+      "musym": "15",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023330; cokey=28122171",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 37.0
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122179",
+        "drainage_class": "Somewhat poorly drained",
+        "hydrologic_group": "D",
+        "name": "Falmouth",
+        "pct": 36.0,
+        "taxonomic_class": "Fine, smectitic, thermic Aquertic Chromic Hapludalfs"
+      },
+      "farmable": true,
+      "id": "fl121-17",
+      "layers": [
+        {
+          "awc_cm_cm": 0.07,
+          "bottom_cm": 8.0,
+          "bulk_density_g_cm3": 1.4,
+          "cec_meq_100g": null,
+          "chkey": "84422377",
+          "clay_pct": 2.2,
+          "ksat_um_s": 92.0,
+          "name": "Ap",
+          "om_pct": 1.5,
+          "ph_h2o": 5.0,
+          "sand_pct": 94.5,
+          "silt_pct": 3.3,
+          "theta_fc": 0.066,
+          "theta_wp": 0.022,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.07,
+          "bottom_cm": 25.0,
+          "bulk_density_g_cm3": 1.4,
+          "cec_meq_100g": null,
+          "chkey": "84422378",
+          "clay_pct": 2.2,
+          "ksat_um_s": 92.0,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 94.5,
+          "silt_pct": 3.3,
+          "theta_fc": 0.06,
+          "theta_wp": 0.014,
+          "top_cm": 8.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 43.0,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422379",
+          "clay_pct": 29.3,
+          "ksat_um_s": 3.5,
+          "name": "Bt",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 65.8,
+          "silt_pct": 4.9,
+          "theta_fc": 0.225,
+          "theta_wp": 0.122,
+          "top_cm": 25.0
+        },
+        {
+          "awc_cm_cm": 0.15,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.43,
+          "cec_meq_100g": 19.0,
+          "chkey": "84422380",
+          "clay_pct": 48.2,
+          "ksat_um_s": 0.75,
+          "name": "B/Cg",
+          "om_pct": 0.25,
+          "ph_h2o": 6.2,
+          "sand_pct": 48.9,
+          "silt_pct": 2.9,
+          "theta_fc": 0.354,
+          "theta_wp": 0.202,
+          "top_cm": 43.0
+        }
+      ],
+      "mukey": "1023331",
+      "muname": "Falmouth-Bonneau-Blanton complex, 0 to 5 percent slopes",
+      "musym": "17",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023331; cokey=28122179",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 116.5
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122183",
+        "drainage_class": "Moderately well drained",
+        "hydrologic_group": "A",
+        "name": "Otela",
+        "pct": 42.0,
+        "taxonomic_class": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudalfs"
+      },
+      "farmable": true,
+      "id": "fl121-18",
+      "layers": [
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 15.0,
+          "bulk_density_g_cm3": 1.55,
+          "cec_meq_100g": 1.0,
+          "chkey": "84422394",
+          "clay_pct": 2.5,
+          "ksat_um_s": 92.0,
+          "name": "A",
+          "om_pct": 1.25,
+          "ph_h2o": 5.9,
+          "sand_pct": 94.5,
+          "silt_pct": 3.0,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.55,
+          "cec_meq_100g": 0.9,
+          "chkey": "84422395",
+          "clay_pct": 2.5,
+          "ksat_um_s": 92.0,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.9,
+          "sand_pct": 94.5,
+          "silt_pct": 3.0,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 15.0
+        }
+      ],
+      "mukey": "1023332",
+      "muname": "Otela-Chiefland-Ichetucknee complex, 0 to 5 percent slopes",
+      "musym": "18",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023332; cokey=28122183",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 37.0
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122187",
         "drainage_class": "Well drained",
         "hydrologic_group": "B",
-        "name": "Bonneau",
-        "pct": 40.0,
-        "taxonomic_class": "Loamy, siliceous, subactive, thermic Arenic Paleudults"
+        "name": "Chiefland",
+        "pct": 85.0,
+        "taxonomic_class": "Loamy, siliceous, active, thermic Arenic Hapludalfs"
       },
-      "id": "field-2",
+      "farmable": true,
+      "id": "fl121-19",
+      "layers": [
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 15.0,
+          "bulk_density_g_cm3": 1.55,
+          "cec_meq_100g": 1.0,
+          "chkey": "84422402",
+          "clay_pct": 2.5,
+          "ksat_um_s": 92.0,
+          "name": "A",
+          "om_pct": 1.25,
+          "ph_h2o": 5.9,
+          "sand_pct": 94.5,
+          "silt_pct": 3.0,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.55,
+          "cec_meq_100g": 0.9,
+          "chkey": "84422403",
+          "clay_pct": 2.5,
+          "ksat_um_s": 92.0,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.9,
+          "sand_pct": 94.5,
+          "silt_pct": 3.0,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 15.0
+        }
+      ],
+      "mukey": "1023333",
+      "muname": "Chiefland fine sand, occasionally flooded",
+      "musym": "19",
+      "profile_component": {
+        "cokey": "28122185",
+        "drainage_class": "Moderately well drained",
+        "hydrologic_group": "A",
+        "name": "Otela",
+        "pct": 10.0,
+        "taxonomic_class": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudalfs"
+      },
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023333; cokey=28122187; layers from cokey=28122185",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 37.0
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122189",
+        "drainage_class": "Well drained",
+        "hydrologic_group": "B",
+        "name": "Chiefland",
+        "pct": 55.0,
+        "taxonomic_class": "Loamy, siliceous, active, thermic Arenic Hapludalfs"
+      },
+      "farmable": true,
+      "id": "fl121-20",
+      "layers": [
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 13.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422414",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "A",
+          "om_pct": 0.75,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 104.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422415",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 13.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 122.0,
+          "bulk_density_g_cm3": 1.58,
+          "cec_meq_100g": null,
+          "chkey": "84422416",
+          "clay_pct": 13.8,
+          "ksat_um_s": 28.23,
+          "name": "Bt",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 81.0,
+          "silt_pct": 5.2,
+          "theta_fc": 0.154,
+          "theta_wp": 0.081,
+          "top_cm": 104.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.65,
+          "cec_meq_100g": null,
+          "chkey": "84422417",
+          "clay_pct": 31.0,
+          "ksat_um_s": 7.76,
+          "name": "Btg",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 67.7,
+          "silt_pct": 1.3,
+          "theta_fc": 0.225,
+          "theta_wp": 0.122,
+          "top_cm": 122.0
+        }
+      ],
+      "mukey": "1023334",
+      "muname": "Chiefland-Pedro Variant complex, occasionally flooded",
+      "musym": "20",
+      "profile_component": {
+        "cokey": "28122188",
+        "drainage_class": "Moderately well drained",
+        "hydrologic_group": "A",
+        "name": "Blanton",
+        "pct": 10.0,
+        "taxonomic_class": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+      },
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023334; cokey=28122189; layers from cokey=28122188",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 37.0
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122192",
+        "drainage_class": "Somewhat excessively drained",
+        "hydrologic_group": "A",
+        "name": "Alaga",
+        "pct": 80.0,
+        "taxonomic_class": "Thermic, coated Typic Quartzipsamments"
+      },
+      "farmable": true,
+      "id": "fl121-21",
+      "layers": [
+        {
+          "awc_cm_cm": 0.07,
+          "bottom_cm": 23.0,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422430",
+          "clay_pct": 6.8,
+          "ksat_um_s": 92.0,
+          "name": "A",
+          "om_pct": 0.75,
+          "ph_h2o": 4.8,
+          "sand_pct": 85.1,
+          "silt_pct": 8.1,
+          "theta_fc": 0.1,
+          "theta_wp": 0.042,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.07,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422431",
+          "clay_pct": 7.0,
+          "ksat_um_s": 92.0,
+          "name": "C",
+          "om_pct": 0.25,
+          "ph_h2o": 4.8,
+          "sand_pct": 84.4,
+          "silt_pct": 8.6,
+          "theta_fc": 0.057,
+          "theta_wp": 0.028,
+          "top_cm": 23.0
+        }
+      ],
+      "mukey": "1023335",
+      "muname": "Alaga loamy fine sand, 0 to 5 percent slopes",
+      "musym": "21",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023335; cokey=28122192",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 35.7
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122195",
+        "drainage_class": "Moderately well drained",
+        "hydrologic_group": "A",
+        "name": "Blanton",
+        "pct": 39.0,
+        "taxonomic_class": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+      },
+      "farmable": true,
+      "id": "fl121-22",
+      "layers": [
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 13.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422439",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "A",
+          "om_pct": 0.75,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 104.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422440",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 13.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 122.0,
+          "bulk_density_g_cm3": 1.58,
+          "cec_meq_100g": null,
+          "chkey": "84422441",
+          "clay_pct": 13.8,
+          "ksat_um_s": 28.23,
+          "name": "Bt",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 81.0,
+          "silt_pct": 5.2,
+          "theta_fc": 0.154,
+          "theta_wp": 0.081,
+          "top_cm": 104.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.65,
+          "cec_meq_100g": null,
+          "chkey": "84422442",
+          "clay_pct": 31.0,
+          "ksat_um_s": 7.76,
+          "name": "Btg",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 67.7,
+          "silt_pct": 1.3,
+          "theta_fc": 0.225,
+          "theta_wp": 0.122,
+          "top_cm": 122.0
+        }
+      ],
+      "mukey": "1023336",
+      "muname": "Blanton-Padlock-Alpin complex, 0 to 5 percent slopes",
+      "musym": "22",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023336; cokey=28122195",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 37.0
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122199",
+        "drainage_class": "Very poorly drained",
+        "hydrologic_group": "B/D",
+        "name": "Pantego",
+        "pct": 90.0,
+        "taxonomic_class": "Fine-loamy, siliceous, semiactive, thermic Umbric Paleaquults"
+      },
+      "farmable": true,
+      "id": "fl121-25",
+      "layers": [
+        {
+          "awc_cm_cm": 0.16,
+          "bottom_cm": 25.0,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422451",
+          "clay_pct": 10.0,
+          "ksat_um_s": 28.23,
+          "name": "A",
+          "om_pct": 7.0,
+          "ph_h2o": 4.6,
+          "sand_pct": 68.5,
+          "silt_pct": 21.5,
+          "theta_fc": 0.154,
+          "theta_wp": 0.081,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.16,
+          "bottom_cm": 36.0,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422453",
+          "clay_pct": 10.0,
+          "ksat_um_s": 28.23,
+          "name": "Eg",
+          "om_pct": 0.25,
+          "ph_h2o": 4.6,
+          "sand_pct": 68.5,
+          "silt_pct": 21.5,
+          "theta_fc": 0.15,
+          "theta_wp": 0.08,
+          "top_cm": 25.0
+        },
+        {
+          "awc_cm_cm": 0.18,
+          "bottom_cm": 114.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422452",
+          "clay_pct": 28.0,
+          "ksat_um_s": 9.17,
+          "name": "Btg1",
+          "om_pct": 0.25,
+          "ph_h2o": 4.6,
+          "sand_pct": 50.0,
+          "silt_pct": 22.0,
+          "theta_fc": 0.225,
+          "theta_wp": 0.122,
+          "top_cm": 36.0
+        },
+        {
+          "awc_cm_cm": 0.18,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422454",
+          "clay_pct": 39.0,
+          "ksat_um_s": 9.17,
+          "name": "Btg2",
+          "om_pct": 0.25,
+          "ph_h2o": 4.6,
+          "sand_pct": 50.0,
+          "silt_pct": 11.0,
+          "theta_fc": 0.354,
+          "theta_wp": 0.202,
+          "top_cm": 114.0
+        }
+      ],
+      "mukey": "1023339",
+      "muname": "Pantego fine sandy loam",
+      "musym": "25",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023339; cokey=28122199",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 91.9
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122204",
+        "drainage_class": "Somewhat poorly drained",
+        "hydrologic_group": "A",
+        "name": "Hurricane",
+        "pct": 39.0,
+        "taxonomic_class": "Sandy, siliceous, thermic Oxyaquic Alorthods"
+      },
+      "farmable": true,
+      "id": "fl121-26",
+      "layers": [
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 15.0,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422472",
+          "clay_pct": 2.5,
+          "ksat_um_s": 92.0,
+          "name": "A",
+          "om_pct": 1.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 94.5,
+          "silt_pct": 3.0,
+          "theta_fc": 0.066,
+          "theta_wp": 0.022,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422471",
+          "clay_pct": 2.0,
+          "ksat_um_s": 92.0,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 94.5,
+          "silt_pct": 3.5,
+          "theta_fc": 0.06,
+          "theta_wp": 0.014,
+          "top_cm": 15.0
+        }
+      ],
+      "mukey": "1023340",
+      "muname": "Hurricane, Albany, and Chipley soils, 0 to 3 percent slopes",
+      "musym": "26",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023340; cokey=28122204",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 45.7
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122317",
+        "drainage_class": "Excessively drained",
+        "hydrologic_group": "A",
+        "name": "Alpin",
+        "pct": 80.0,
+        "taxonomic_class": "Thermic, coated Lamellic Quartzipsamments"
+      },
+      "farmable": true,
+      "id": "fl121-29",
+      "layers": [
+        {
+          "awc_cm_cm": 0.04,
+          "bottom_cm": 15.0,
+          "bulk_density_g_cm3": 1.54,
+          "cec_meq_100g": null,
+          "chkey": "84422871",
+          "clay_pct": 1.4,
+          "ksat_um_s": 28.225,
+          "name": "A",
+          "om_pct": 1.62,
+          "ph_h2o": 5.2,
+          "sand_pct": 94.5,
+          "silt_pct": 4.1,
+          "theta_fc": 0.097,
+          "theta_wp": 0.032,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.04,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.58,
+          "cec_meq_100g": null,
+          "chkey": "84422872",
+          "clay_pct": 1.4,
+          "ksat_um_s": 91.74,
+          "name": "E",
+          "om_pct": 0.45,
+          "ph_h2o": 5.4,
+          "sand_pct": 95.0,
+          "silt_pct": 3.6,
+          "theta_fc": 0.078,
+          "theta_wp": 0.019,
+          "top_cm": 15.0
+        }
+      ],
+      "mukey": "1023343",
+      "muname": "Alpin fine sand, 0 to 5 percent slopes",
+      "musym": "29",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023343; cokey=28122317",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 59.9
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122206",
+        "drainage_class": "Excessively drained",
+        "hydrologic_group": "A",
+        "name": "Alpin",
+        "pct": 85.0,
+        "taxonomic_class": "Thermic, coated Lamellic Quartzipsamments"
+      },
+      "farmable": true,
+      "id": "fl121-30",
+      "layers": [
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 15.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": 1.3,
+          "chkey": "84422475",
+          "clay_pct": 1.4,
+          "ksat_um_s": 92.0,
+          "name": "A",
+          "om_pct": 1.0,
+          "ph_h2o": 5.5,
+          "sand_pct": 94.5,
+          "silt_pct": 4.1,
+          "theta_fc": 0.036,
+          "theta_wp": 0.011,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.06,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.48,
+          "cec_meq_100g": 1.3,
+          "chkey": "84422476",
+          "clay_pct": 1.4,
+          "ksat_um_s": 92.0,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.5,
+          "sand_pct": 94.5,
+          "silt_pct": 4.1,
+          "theta_fc": 0.032,
+          "theta_wp": 0.011,
+          "top_cm": 15.0
+        }
+      ],
+      "mukey": "1023344",
+      "muname": "Alpin fine sand, 5 to 12 percent slopes",
+      "musym": "30",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023344; cokey=28122206",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 21.6
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122210",
+        "drainage_class": "Poorly drained",
+        "hydrologic_group": "A/D",
+        "name": "Leon",
+        "pct": 80.0,
+        "taxonomic_class": "Sandy, siliceous, thermic Aeric Alaquods"
+      },
+      "farmable": true,
+      "id": "fl121-32",
+      "layers": [
+        {
+          "awc_cm_cm": 0.03,
+          "bottom_cm": 10.0,
+          "bulk_density_g_cm3": 1.38,
+          "cec_meq_100g": null,
+          "chkey": "84422489",
+          "clay_pct": 3.0,
+          "ksat_um_s": 91.74,
+          "name": "A",
+          "om_pct": 2.25,
+          "ph_h2o": 5.1,
+          "sand_pct": 94.5,
+          "silt_pct": 2.5,
+          "theta_fc": 0.118,
+          "theta_wp": 0.05,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.03,
+          "bottom_cm": 25.0,
+          "bulk_density_g_cm3": 1.38,
+          "cec_meq_100g": null,
+          "chkey": "84422490",
+          "clay_pct": 3.0,
+          "ksat_um_s": 91.74,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.1,
+          "sand_pct": 94.5,
+          "silt_pct": 2.5,
+          "theta_fc": 0.118,
+          "theta_wp": 0.05,
+          "top_cm": 10.0
+        },
+        {
+          "awc_cm_cm": 0.06,
+          "bottom_cm": 43.0,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422491",
+          "clay_pct": 4.2,
+          "ksat_um_s": 91.74,
+          "name": "Bh",
+          "om_pct": 2.0,
+          "ph_h2o": 5.1,
+          "sand_pct": 94.5,
+          "silt_pct": 1.3,
+          "theta_fc": 0.109,
+          "theta_wp": 0.041,
+          "top_cm": 25.0
+        },
+        {
+          "awc_cm_cm": 0.03,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422492",
+          "clay_pct": 4.9,
+          "ksat_um_s": 23.29,
+          "name": "E'",
+          "om_pct": 0.25,
+          "ph_h2o": 5.1,
+          "sand_pct": 94.5,
+          "silt_pct": 0.6,
+          "theta_fc": 0.099,
+          "theta_wp": 0.033,
+          "top_cm": 43.0
+        }
+      ],
+      "mukey": "1023346",
+      "muname": "Leon fine sand",
+      "musym": "32",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023346; cokey=28122210",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 66.9
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122217",
+        "drainage_class": "Somewhat poorly drained",
+        "hydrologic_group": "D",
+        "name": "Falmouth",
+        "pct": 40.0,
+        "taxonomic_class": "Fine, smectitic, thermic Aquertic Chromic Hapludalfs"
+      },
+      "farmable": true,
+      "id": "fl121-34",
+      "layers": [
+        {
+          "awc_cm_cm": 0.07,
+          "bottom_cm": 8.0,
+          "bulk_density_g_cm3": 1.4,
+          "cec_meq_100g": null,
+          "chkey": "84422519",
+          "clay_pct": 2.2,
+          "ksat_um_s": 92.0,
+          "name": "Ap",
+          "om_pct": 1.5,
+          "ph_h2o": 5.0,
+          "sand_pct": 94.5,
+          "silt_pct": 3.3,
+          "theta_fc": 0.066,
+          "theta_wp": 0.022,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.07,
+          "bottom_cm": 25.0,
+          "bulk_density_g_cm3": 1.4,
+          "cec_meq_100g": null,
+          "chkey": "84422520",
+          "clay_pct": 2.2,
+          "ksat_um_s": 92.0,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 94.5,
+          "silt_pct": 3.3,
+          "theta_fc": 0.06,
+          "theta_wp": 0.014,
+          "top_cm": 8.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 43.0,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422521",
+          "clay_pct": 29.3,
+          "ksat_um_s": 3.5,
+          "name": "Bt",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 65.8,
+          "silt_pct": 4.9,
+          "theta_fc": 0.225,
+          "theta_wp": 0.122,
+          "top_cm": 25.0
+        },
+        {
+          "awc_cm_cm": 0.15,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.43,
+          "cec_meq_100g": 19.0,
+          "chkey": "84422522",
+          "clay_pct": 48.2,
+          "ksat_um_s": 0.75,
+          "name": "B/Cg",
+          "om_pct": 0.25,
+          "ph_h2o": 6.2,
+          "sand_pct": 48.9,
+          "silt_pct": 2.9,
+          "theta_fc": 0.354,
+          "theta_wp": 0.202,
+          "top_cm": 43.0
+        }
+      ],
+      "mukey": "1023348",
+      "muname": "Falmouth-Bonneau-Blanton complex, 5 to 8 percent slopes",
+      "musym": "34",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023348; cokey=28122217",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 116.5
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122219",
+        "drainage_class": "Poorly drained",
+        "hydrologic_group": "B/D",
+        "name": "Mascotte",
+        "pct": 51.0,
+        "taxonomic_class": "Sandy over loamy, siliceous, active, thermic Ultic Alaquods"
+      },
+      "farmable": true,
+      "id": "fl121-35",
+      "layers": [
+        {
+          "awc_cm_cm": 0.06,
+          "bottom_cm": 15.0,
+          "bulk_density_g_cm3": 1.35,
+          "cec_meq_100g": null,
+          "chkey": "84422529",
+          "clay_pct": 2.5,
+          "ksat_um_s": 91.74,
+          "name": "A",
+          "om_pct": 0.5,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 3.0,
+          "theta_fc": 0.083,
+          "theta_wp": 0.022,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.06,
+          "bottom_cm": 38.0,
+          "bulk_density_g_cm3": 1.35,
+          "cec_meq_100g": null,
+          "chkey": "84422530",
+          "clay_pct": 2.5,
+          "ksat_um_s": 91.74,
+          "name": "E",
+          "om_pct": 0.5,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 3.0,
+          "theta_fc": 0.083,
+          "theta_wp": 0.022,
+          "top_cm": 15.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 64.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422531",
+          "clay_pct": 1.3,
+          "ksat_um_s": 9.0,
+          "name": "Bh",
+          "om_pct": 3.0,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.12,
+          "theta_wp": 0.052,
+          "top_cm": 38.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 94.0,
+          "bulk_density_g_cm3": 1.43,
+          "cec_meq_100g": null,
+          "chkey": "84422532",
+          "clay_pct": 2.5,
+          "ksat_um_s": 9.17,
+          "name": "E/B'",
+          "om_pct": 0.5,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 3.0,
+          "theta_fc": 0.085,
+          "theta_wp": 0.024,
+          "top_cm": 64.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.43,
+          "cec_meq_100g": null,
+          "chkey": "84422533",
+          "clay_pct": 17.0,
+          "ksat_um_s": 9.17,
+          "name": "Btg1",
+          "om_pct": 0.5,
+          "ph_h2o": 4.6,
+          "sand_pct": 73.4,
+          "silt_pct": 9.6,
+          "theta_fc": 0.154,
+          "theta_wp": 0.081,
+          "top_cm": 94.0
+        }
+      ],
+      "mukey": "1023349",
+      "muname": "Mascotte-Sapelo complex",
+      "musym": "35",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023349; cokey=28122219",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 63.5
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122224",
+        "drainage_class": "Excessively drained",
+        "hydrologic_group": "A",
+        "name": "Alpin",
+        "pct": 91.0,
+        "taxonomic_class": "Thermic, coated Lamellic Quartzipsamments"
+      },
+      "farmable": true,
+      "id": "fl121-38",
+      "layers": [
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 15.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": 1.3,
+          "chkey": "84422549",
+          "clay_pct": 1.4,
+          "ksat_um_s": 92.0,
+          "name": "A",
+          "om_pct": 1.0,
+          "ph_h2o": 5.5,
+          "sand_pct": 94.5,
+          "silt_pct": 4.1,
+          "theta_fc": 0.036,
+          "theta_wp": 0.011,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.06,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.48,
+          "cec_meq_100g": 1.3,
+          "chkey": "84422550",
+          "clay_pct": 1.4,
+          "ksat_um_s": 92.0,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.5,
+          "sand_pct": 94.5,
+          "silt_pct": 4.1,
+          "theta_fc": 0.032,
+          "theta_wp": 0.011,
+          "top_cm": 15.0
+        }
+      ],
+      "mukey": "1023352",
+      "muname": "Alpin fine sand, 0 to 5 percent slopes, occasionally flooded",
+      "musym": "38",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023352; cokey=28122224",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 21.6
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122227",
+        "drainage_class": "Poorly drained",
+        "hydrologic_group": "B/D",
+        "name": "Sapelo",
+        "pct": 45.0,
+        "taxonomic_class": "Sandy, siliceous, thermic Ultic Alaquods"
+      },
+      "farmable": true,
+      "id": "fl121-39",
+      "layers": [
+        {
+          "awc_cm_cm": 0.1,
+          "bottom_cm": 25.0,
+          "bulk_density_g_cm3": 1.35,
+          "cec_meq_100g": null,
+          "chkey": "84422560",
+          "clay_pct": 0.6,
+          "ksat_um_s": 91.74,
+          "name": "A",
+          "om_pct": 2.0,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 4.9,
+          "theta_fc": 0.095,
+          "theta_wp": 0.031,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.1,
+          "bottom_cm": 56.0,
+          "bulk_density_g_cm3": 1.35,
+          "cec_meq_100g": null,
+          "chkey": "84422561",
+          "clay_pct": 0.6,
+          "ksat_um_s": 91.74,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 4.9,
+          "theta_fc": 0.095,
+          "theta_wp": 0.031,
+          "top_cm": 25.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 71.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422562",
+          "clay_pct": 1.3,
+          "ksat_um_s": 9.0,
+          "name": "Bh",
+          "om_pct": 3.0,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.12,
+          "theta_wp": 0.052,
+          "top_cm": 56.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 137.0,
+          "bulk_density_g_cm3": 1.43,
+          "cec_meq_100g": null,
+          "chkey": "84422563",
+          "clay_pct": 0.7,
+          "ksat_um_s": 9.17,
+          "name": "E'",
+          "om_pct": 0.25,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 4.8,
+          "theta_fc": 0.051,
+          "theta_wp": 0.007,
+          "top_cm": 71.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.43,
+          "cec_meq_100g": null,
+          "chkey": "84422564",
+          "clay_pct": 12.6,
+          "ksat_um_s": 9.17,
+          "name": "Btg",
+          "om_pct": 0.25,
+          "ph_h2o": 4.6,
+          "sand_pct": 80.2,
+          "silt_pct": 7.2,
+          "theta_fc": 0.154,
+          "theta_wp": 0.081,
+          "top_cm": 137.0
+        }
+      ],
+      "mukey": "1023353",
+      "muname": "Sapelo-Mascotte-Albany complex, frequently flooded",
+      "musym": "39",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023353; cokey=28122227",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 58.8
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122232",
+        "drainage_class": "Very poorly drained",
+        "hydrologic_group": "B/D",
+        "name": "Fluvaquents",
+        "pct": 40.0,
+        "taxonomic_class": "Fluvaquents"
+      },
+      "farmable": true,
+      "id": "fl121-41",
+      "layers": [
+        {
+          "awc_cm_cm": 0.18,
+          "bottom_cm": 15.0,
+          "bulk_density_g_cm3": 1.23,
+          "cec_meq_100g": 3.8,
+          "chkey": "84422579",
+          "clay_pct": 3.5,
+          "ksat_um_s": 92.0,
+          "name": "A",
+          "om_pct": 12.0,
+          "ph_h2o": 6.7,
+          "sand_pct": 91.0,
+          "silt_pct": 5.5,
+          "theta_fc": 0.066,
+          "theta_wp": 0.022,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.1,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": 13.9,
+          "chkey": "84422580",
+          "clay_pct": 17.2,
+          "ksat_um_s": 9.0,
+          "name": "Cg",
+          "om_pct": 4.0,
+          "ph_h2o": 7.2,
+          "sand_pct": 68.4,
+          "silt_pct": 14.4,
+          "theta_fc": 0.154,
+          "theta_wp": 0.081,
+          "top_cm": 15.0
+        }
+      ],
+      "mukey": "1023355",
+      "muname": "Fluvaquents-Meggett-Bigbee complex, frequently flooded",
+      "musym": "41",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023355; cokey=28122232",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 68.6
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122236",
+        "drainage_class": "Moderately well drained",
+        "hydrologic_group": "A",
+        "name": "Blanton",
+        "pct": 35.0,
+        "taxonomic_class": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+      },
+      "farmable": true,
+      "id": "fl121-43",
+      "layers": [
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 13.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422591",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "A",
+          "om_pct": 0.75,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 104.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422592",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 13.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 122.0,
+          "bulk_density_g_cm3": 1.58,
+          "cec_meq_100g": null,
+          "chkey": "84422593",
+          "clay_pct": 13.8,
+          "ksat_um_s": 28.23,
+          "name": "Bt",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 81.0,
+          "silt_pct": 5.2,
+          "theta_fc": 0.154,
+          "theta_wp": 0.081,
+          "top_cm": 104.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.65,
+          "cec_meq_100g": null,
+          "chkey": "84422594",
+          "clay_pct": 31.0,
+          "ksat_um_s": 7.76,
+          "name": "Btg",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 67.7,
+          "silt_pct": 1.3,
+          "theta_fc": 0.225,
+          "theta_wp": 0.122,
+          "top_cm": 122.0
+        }
+      ],
+      "mukey": "1023357",
+      "muname": "Blanton-Foxworth-Alpin complex, 0 to 5 percent slopes",
+      "musym": "43",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023357; cokey=28122236",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 37.0
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122242",
+        "drainage_class": "Somewhat poorly drained",
+        "hydrologic_group": "A",
+        "name": "Chipley",
+        "pct": 55.0,
+        "taxonomic_class": "Thermic, coated Aquic Quartzipsamments"
+      },
+      "farmable": true,
+      "id": "fl121-45",
+      "layers": [
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 15.0,
+          "bulk_density_g_cm3": 1.4,
+          "cec_meq_100g": null,
+          "chkey": "84422612",
+          "clay_pct": 2.5,
+          "ksat_um_s": 91.74,
+          "name": "A",
+          "om_pct": 3.5,
+          "ph_h2o": 4.8,
+          "sand_pct": 94.5,
+          "silt_pct": 3.0,
+          "theta_fc": 0.066,
+          "theta_wp": 0.022,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.06,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.53,
+          "cec_meq_100g": 1.9,
+          "chkey": "84422613",
+          "clay_pct": 2.2,
+          "ksat_um_s": 91.74,
+          "name": "C",
+          "om_pct": 0.25,
+          "ph_h2o": 5.5,
+          "sand_pct": 94.5,
+          "silt_pct": 3.3,
+          "theta_fc": 0.091,
+          "theta_wp": 0.035,
+          "top_cm": 15.0
+        }
+      ],
+      "mukey": "1023359",
+      "muname": "Chipley-Foxworth-Albany complex, 0 to 5 percent slopes",
+      "musym": "45",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023359; cokey=28122242",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 54.2
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122246",
+        "drainage_class": "Very poorly drained",
+        "hydrologic_group": "A/D",
+        "name": "Pamlico",
+        "pct": 40.0,
+        "taxonomic_class": "Sandy or sandy-skeletal, siliceous, dysic, thermic Terric Haplosaprists"
+      },
+      "farmable": true,
+      "id": "fl121-46",
+      "layers": [
+        {
+          "awc_cm_cm": 0.25,
+          "bottom_cm": 56.0,
+          "bulk_density_g_cm3": 0.53,
+          "cec_meq_100g": null,
+          "chkey": "84422630",
+          "clay_pct": null,
+          "ksat_um_s": 23.0,
+          "name": "Oa",
+          "om_pct": 50.0,
+          "ph_h2o": null,
+          "sand_pct": null,
+          "silt_pct": null,
+          "theta_fc": 0.9,
+          "theta_wp": 0.33,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.68,
+          "cec_meq_100g": null,
+          "chkey": "84422629",
+          "clay_pct": 3.0,
+          "ksat_um_s": 92.0,
+          "name": "Cg",
+          "om_pct": 1.5,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 2.5,
+          "theta_fc": 0.091,
+          "theta_wp": 0.035,
+          "top_cm": 56.0
+        }
+      ],
+      "mukey": "1023360",
+      "muname": "Pamlico-Olustee-Pottsburg complex, depressional",
+      "musym": "46",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023360; cokey=28122246",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 343.8
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122248",
+        "drainage_class": "Poorly drained",
+        "hydrologic_group": "A/D",
+        "name": "Clara",
+        "pct": 55.0,
+        "taxonomic_class": "Siliceous, thermic Spodic Psammaquents"
+      },
+      "farmable": true,
+      "id": "fl121-47",
+      "layers": [
+        {
+          "awc_cm_cm": 0.25,
+          "bottom_cm": 15.0,
+          "bulk_density_g_cm3": 0.53,
+          "cec_meq_100g": null,
+          "chkey": "84422638",
+          "clay_pct": null,
+          "ksat_um_s": 23.0,
+          "name": "Oa",
+          "om_pct": 50.0,
+          "ph_h2o": null,
+          "sand_pct": null,
+          "silt_pct": null,
+          "theta_fc": 0.9,
+          "theta_wp": 0.45,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 46.0,
+          "bulk_density_g_cm3": 1.48,
+          "cec_meq_100g": 1.7,
+          "chkey": "84422637",
+          "clay_pct": 2.0,
+          "ksat_um_s": 92.0,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 6.8,
+          "sand_pct": 94.5,
+          "silt_pct": 3.5,
+          "theta_fc": 0.074,
+          "theta_wp": 0.017,
+          "top_cm": 15.0
+        },
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.48,
+          "cec_meq_100g": 1.7,
+          "chkey": "84422636",
+          "clay_pct": 2.0,
+          "ksat_um_s": 92.0,
+          "name": "B/C",
+          "om_pct": 0.25,
+          "ph_h2o": 6.8,
+          "sand_pct": 94.5,
+          "silt_pct": 3.5,
+          "theta_fc": 0.074,
+          "theta_wp": 0.017,
+          "top_cm": 46.0
+        }
+      ],
+      "mukey": "1023361",
+      "muname": "Clara and Meadowbrook soils, frequently flooded",
+      "musym": "47",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023361; cokey=28122248",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 116.0
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122252",
+        "drainage_class": "Poorly drained",
+        "hydrologic_group": "B/D",
+        "name": "Sapelo",
+        "pct": 60.0,
+        "taxonomic_class": "Sandy, siliceous, thermic Ultic Alaquods"
+      },
+      "farmable": true,
+      "id": "fl121-49",
+      "layers": [
+        {
+          "awc_cm_cm": 0.1,
+          "bottom_cm": 25.0,
+          "bulk_density_g_cm3": 1.35,
+          "cec_meq_100g": null,
+          "chkey": "84422651",
+          "clay_pct": 0.6,
+          "ksat_um_s": 91.74,
+          "name": "A",
+          "om_pct": 2.0,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 4.9,
+          "theta_fc": 0.095,
+          "theta_wp": 0.031,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.1,
+          "bottom_cm": 56.0,
+          "bulk_density_g_cm3": 1.35,
+          "cec_meq_100g": null,
+          "chkey": "84422652",
+          "clay_pct": 0.6,
+          "ksat_um_s": 91.74,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 4.9,
+          "theta_fc": 0.095,
+          "theta_wp": 0.031,
+          "top_cm": 25.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 71.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422653",
+          "clay_pct": 1.3,
+          "ksat_um_s": 9.0,
+          "name": "Bh",
+          "om_pct": 3.0,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.12,
+          "theta_wp": 0.052,
+          "top_cm": 56.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 137.0,
+          "bulk_density_g_cm3": 1.43,
+          "cec_meq_100g": null,
+          "chkey": "84422654",
+          "clay_pct": 0.7,
+          "ksat_um_s": 9.17,
+          "name": "E'",
+          "om_pct": 0.25,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 4.8,
+          "theta_fc": 0.051,
+          "theta_wp": 0.007,
+          "top_cm": 71.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.43,
+          "cec_meq_100g": null,
+          "chkey": "84422655",
+          "clay_pct": 12.6,
+          "ksat_um_s": 9.17,
+          "name": "Btg",
+          "om_pct": 0.25,
+          "ph_h2o": 4.6,
+          "sand_pct": 80.2,
+          "silt_pct": 7.2,
+          "theta_fc": 0.154,
+          "theta_wp": 0.081,
+          "top_cm": 137.0
+        }
+      ],
+      "mukey": "1023363",
+      "muname": "Sapelo-Mascotte-Plummer complex",
+      "musym": "49",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023363; cokey=28122252",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 58.8
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122255",
+        "drainage_class": "Poorly drained",
+        "hydrologic_group": "A/D",
+        "name": "Plummer",
+        "pct": 85.0,
+        "taxonomic_class": "Loamy, siliceous, subactive, thermic Grossarenic Paleaquults"
+      },
+      "farmable": true,
+      "id": "fl121-51",
       "layers": [
         {
           "awc_cm_cm": 0.06,
           "bottom_cm": 18.0,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422665",
+          "clay_pct": 4.0,
+          "ksat_um_s": 92.0,
+          "name": "A",
+          "om_pct": 8.0,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 1.5,
+          "theta_fc": 0.102,
+          "theta_wp": 0.041,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.06,
+          "bottom_cm": 140.0,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422666",
+          "clay_pct": 3.5,
+          "ksat_um_s": 92.0,
+          "name": "E",
+          "om_pct": 0.5,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 2.0,
+          "theta_fc": 0.047,
+          "theta_wp": 0.013,
+          "top_cm": 18.0
+        },
+        {
+          "awc_cm_cm": 0.11,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.6,
+          "cec_meq_100g": null,
+          "chkey": "84422667",
+          "clay_pct": 22.5,
+          "ksat_um_s": 8.0,
+          "name": "Btg",
+          "om_pct": 0.25,
+          "ph_h2o": 4.6,
+          "sand_pct": 69.5,
+          "silt_pct": 8.0,
+          "theta_fc": 0.127,
+          "theta_wp": 0.07,
+          "top_cm": 140.0
+        }
+      ],
+      "mukey": "1023365",
+      "muname": "Plummer fine sand",
+      "musym": "51",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023365; cokey=28122255",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 38.9
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122259",
+        "drainage_class": "Very poorly drained",
+        "hydrologic_group": "A/D",
+        "name": "Plummer",
+        "pct": 90.0,
+        "taxonomic_class": "Loamy, siliceous, subactive, thermic Grossarenic Paleaquults"
+      },
+      "farmable": true,
+      "id": "fl121-52",
+      "layers": [
+        {
+          "awc_cm_cm": 0.06,
+          "bottom_cm": 18.0,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422681",
+          "clay_pct": 4.0,
+          "ksat_um_s": 92.0,
+          "name": "A",
+          "om_pct": 8.0,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 1.5,
+          "theta_fc": 0.102,
+          "theta_wp": 0.041,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.06,
+          "bottom_cm": 140.0,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422682",
+          "clay_pct": 3.5,
+          "ksat_um_s": 92.0,
+          "name": "E",
+          "om_pct": 0.5,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 2.0,
+          "theta_fc": 0.047,
+          "theta_wp": 0.013,
+          "top_cm": 18.0
+        },
+        {
+          "awc_cm_cm": 0.11,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.6,
+          "cec_meq_100g": null,
+          "chkey": "84422683",
+          "clay_pct": 22.5,
+          "ksat_um_s": 8.0,
+          "name": "Btg",
+          "om_pct": 0.25,
+          "ph_h2o": 4.6,
+          "sand_pct": 69.5,
+          "silt_pct": 8.0,
+          "theta_fc": 0.127,
+          "theta_wp": 0.07,
+          "top_cm": 140.0
+        }
+      ],
+      "mukey": "1023366",
+      "muname": "Plummer fine sand, depressional",
+      "musym": "52",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023366; cokey=28122259",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 38.9
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122262",
+        "drainage_class": "Very poorly drained",
+        "hydrologic_group": "A/D",
+        "name": "Plummer",
+        "pct": 90.0,
+        "taxonomic_class": "Loamy, siliceous, subactive, thermic Grossarenic Paleaquults"
+      },
+      "farmable": true,
+      "id": "fl121-54",
+      "layers": [
+        {
+          "awc_cm_cm": 0.25,
+          "bottom_cm": 18.0,
+          "bulk_density_g_cm3": 0.53,
+          "cec_meq_100g": null,
+          "chkey": "84422695",
+          "clay_pct": null,
+          "ksat_um_s": 23.0,
+          "name": "Oa",
+          "om_pct": 50.0,
+          "ph_h2o": null,
+          "sand_pct": null,
+          "silt_pct": null,
+          "theta_fc": 0.9,
+          "theta_wp": 0.45,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.06,
+          "bottom_cm": 140.0,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422693",
+          "clay_pct": 3.5,
+          "ksat_um_s": 92.0,
+          "name": "E",
+          "om_pct": 0.5,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 2.0,
+          "theta_fc": 0.047,
+          "theta_wp": 0.013,
+          "top_cm": 18.0
+        },
+        {
+          "awc_cm_cm": 0.11,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.6,
+          "cec_meq_100g": null,
+          "chkey": "84422694",
+          "clay_pct": 22.5,
+          "ksat_um_s": 8.0,
+          "name": "Btg",
+          "om_pct": 0.25,
+          "ph_h2o": 4.6,
+          "sand_pct": 69.5,
+          "silt_pct": 8.0,
+          "theta_fc": 0.127,
+          "theta_wp": 0.07,
+          "top_cm": 140.0
+        }
+      ],
+      "mukey": "1023368",
+      "muname": "Plummer muck, depressional",
+      "musym": "54",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023368; cokey=28122262",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 108.9
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122264",
+        "drainage_class": "Somewhat excessively drained",
+        "hydrologic_group": "A",
+        "name": "Troup",
+        "pct": 90.0,
+        "taxonomic_class": "Loamy, kaolinitic, thermic Grossarenic Kandiudults"
+      },
+      "farmable": true,
+      "id": "fl121-59",
+      "layers": [
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 20.0,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422702",
+          "clay_pct": 4.2,
+          "ksat_um_s": 92.0,
+          "name": "A",
+          "om_pct": 0.75,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 1.3,
+          "theta_fc": 0.114,
+          "theta_wp": 0.048,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 132.0,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422700",
+          "clay_pct": 4.2,
+          "ksat_um_s": 92.0,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 1.3,
+          "theta_fc": 0.114,
+          "theta_wp": 0.048,
+          "top_cm": 20.0
+        },
+        {
+          "awc_cm_cm": 0.12,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422701",
+          "clay_pct": 25.0,
+          "ksat_um_s": 9.0,
+          "name": "Bt",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 57.0,
+          "silt_pct": 18.0,
+          "theta_fc": 0.225,
+          "theta_wp": 0.122,
+          "top_cm": 132.0
+        }
+      ],
+      "mukey": "1023373",
+      "muname": "Troup fine sand, 0 to 5 percent slopes",
+      "musym": "59",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023373; cokey=28122264",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 66.0
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122267",
+        "drainage_class": "Somewhat excessively drained",
+        "hydrologic_group": "A",
+        "name": "Troup",
+        "pct": 85.0,
+        "taxonomic_class": "Loamy, kaolinitic, thermic Grossarenic Kandiudults"
+      },
+      "farmable": true,
+      "id": "fl121-60",
+      "layers": [
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 20.0,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422758",
+          "clay_pct": 4.2,
+          "ksat_um_s": 92.0,
+          "name": "A",
+          "om_pct": 0.75,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 1.3,
+          "theta_fc": 0.114,
+          "theta_wp": 0.048,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 132.0,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422756",
+          "clay_pct": 4.2,
+          "ksat_um_s": 92.0,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 1.3,
+          "theta_fc": 0.114,
+          "theta_wp": 0.048,
+          "top_cm": 20.0
+        },
+        {
+          "awc_cm_cm": 0.12,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422757",
+          "clay_pct": 25.0,
+          "ksat_um_s": 9.0,
+          "name": "Bt",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 57.0,
+          "silt_pct": 18.0,
+          "theta_fc": 0.225,
+          "theta_wp": 0.122,
+          "top_cm": 132.0
+        }
+      ],
+      "mukey": "1023374",
+      "muname": "Troup fine sand, 5 to 8 percent slopes",
+      "musym": "60",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023374; cokey=28122267",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 66.0
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122269",
+        "drainage_class": "Well drained",
+        "hydrologic_group": "A",
+        "name": "Udorthents",
+        "pct": 80.0,
+        "taxonomic_class": "Udorthents"
+      },
+      "farmable": false,
+      "id": "fl121-61",
+      "layers": [
+        {
+          "awc_cm_cm": 0.04,
+          "bottom_cm": 122.0,
+          "bulk_density_g_cm3": 1.4,
+          "cec_meq_100g": 2.4,
+          "chkey": "84422750",
+          "clay_pct": 3.0,
+          "ksat_um_s": 91.74,
+          "name": "C1",
+          "om_pct": 0.25,
+          "ph_h2o": 7.9,
+          "sand_pct": 95.5,
+          "silt_pct": 1.5,
+          "theta_fc": 0.04,
+          "theta_wp": 0.011,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": 3.9,
+          "chkey": "84422751",
+          "clay_pct": 3.9,
+          "ksat_um_s": 91.74,
+          "name": "C2",
+          "om_pct": 0.1,
+          "ph_h2o": 6.2,
+          "sand_pct": 94.5,
+          "silt_pct": 1.6,
+          "theta_fc": 0.04,
+          "theta_wp": 0.011,
+          "top_cm": 122.0
+        }
+      ],
+      "mukey": "1023375",
+      "muname": "Udorthents-Pits complex, 1 to 8 percent slopes",
+      "musym": "61",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023375; cokey=28122269",
+        "method": "non-farmable: soils.non_farmable in the region config (farmable rule A)",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 29.0
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122272",
+        "drainage_class": "Somewhat poorly drained",
+        "hydrologic_group": "B/D",
+        "name": "Garcon",
+        "pct": 55.0,
+        "taxonomic_class": "Loamy, siliceous, active, thermic Aquic Arenic Hapludults"
+      },
+      "farmable": true,
+      "id": "fl121-65",
+      "layers": [
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 18.0,
+          "bulk_density_g_cm3": 1.38,
+          "cec_meq_100g": null,
+          "chkey": "84422761",
+          "clay_pct": 4.5,
+          "ksat_um_s": 92.0,
+          "name": "A",
+          "om_pct": 2.0,
+          "ph_h2o": 5.0,
+          "sand_pct": 94.5,
+          "silt_pct": 1.0,
+          "theta_fc": 0.128,
+          "theta_wp": 0.061,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 66.0,
+          "bulk_density_g_cm3": 1.53,
+          "cec_meq_100g": null,
+          "chkey": "84422762",
+          "clay_pct": 5.5,
+          "ksat_um_s": 92.0,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 84.9,
+          "silt_pct": 9.6,
+          "theta_fc": 0.06,
+          "theta_wp": 0.014,
+          "top_cm": 18.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 130.0,
+          "bulk_density_g_cm3": 1.63,
+          "cec_meq_100g": null,
+          "chkey": "84422763",
+          "clay_pct": 18.0,
+          "ksat_um_s": 9.0,
+          "name": "Bt",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 72.0,
+          "silt_pct": 10.0,
+          "theta_fc": 0.154,
+          "theta_wp": 0.081,
+          "top_cm": 66.0
+        },
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.53,
+          "cec_meq_100g": null,
+          "chkey": "84422759",
+          "clay_pct": 5.5,
+          "ksat_um_s": 92.0,
+          "name": "BCg",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 84.9,
+          "silt_pct": 9.6,
+          "theta_fc": 0.091,
+          "theta_wp": 0.035,
+          "top_cm": 130.0
+        }
+      ],
+      "mukey": "1023379",
+      "muname": "Garcon-Eunola complex, 2 to 5 percent slopes, occasionally flooded",
+      "musym": "65",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023379; cokey=28122272",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 59.0
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122275",
+        "drainage_class": "Poorly drained",
+        "hydrologic_group": "B/D",
+        "name": "Mascotte",
+        "pct": 55.0,
+        "taxonomic_class": "Sandy over loamy, siliceous, active, thermic Ultic Alaquods"
+      },
+      "farmable": true,
+      "id": "fl121-68",
+      "layers": [
+        {
+          "awc_cm_cm": 0.06,
+          "bottom_cm": 15.0,
+          "bulk_density_g_cm3": 1.35,
+          "cec_meq_100g": null,
+          "chkey": "84422768",
+          "clay_pct": 2.5,
+          "ksat_um_s": 91.74,
+          "name": "A",
+          "om_pct": 0.5,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 3.0,
+          "theta_fc": 0.083,
+          "theta_wp": 0.022,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.06,
+          "bottom_cm": 38.0,
+          "bulk_density_g_cm3": 1.35,
+          "cec_meq_100g": null,
+          "chkey": "84422769",
+          "clay_pct": 2.5,
+          "ksat_um_s": 91.74,
+          "name": "E",
+          "om_pct": 0.5,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 3.0,
+          "theta_fc": 0.083,
+          "theta_wp": 0.022,
+          "top_cm": 15.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 64.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422770",
+          "clay_pct": 1.3,
+          "ksat_um_s": 9.0,
+          "name": "Bh",
+          "om_pct": 3.0,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.12,
+          "theta_wp": 0.052,
+          "top_cm": 38.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 94.0,
+          "bulk_density_g_cm3": 1.43,
+          "cec_meq_100g": null,
+          "chkey": "84422771",
+          "clay_pct": 2.5,
+          "ksat_um_s": 9.17,
+          "name": "E/B'",
+          "om_pct": 0.5,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 3.0,
+          "theta_fc": 0.085,
+          "theta_wp": 0.024,
+          "top_cm": 64.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.43,
+          "cec_meq_100g": null,
+          "chkey": "84422772",
+          "clay_pct": 17.0,
+          "ksat_um_s": 9.17,
+          "name": "Btg1",
+          "om_pct": 0.5,
+          "ph_h2o": 4.6,
+          "sand_pct": 73.4,
+          "silt_pct": 9.6,
+          "theta_fc": 0.154,
+          "theta_wp": 0.081,
+          "top_cm": 94.0
+        }
+      ],
+      "mukey": "1023382",
+      "muname": "Mascotte and Plummer soils, occasionally flooded",
+      "musym": "68",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023382; cokey=28122275",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 63.5
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122280",
+        "drainage_class": "Poorly drained",
+        "hydrologic_group": "A/D",
+        "name": "Osier",
+        "pct": 45.0,
+        "taxonomic_class": "Siliceous, thermic Typic Psammaquents"
+      },
+      "farmable": true,
+      "id": "fl121-69",
+      "layers": [
+        {
+          "awc_cm_cm": 0.07,
+          "bottom_cm": 8.0,
+          "bulk_density_g_cm3": 1.48,
+          "cec_meq_100g": null,
+          "chkey": "84422741",
+          "clay_pct": 5.5,
+          "ksat_um_s": 92.0,
+          "name": "A",
+          "om_pct": 3.5,
+          "ph_h2o": 4.8,
+          "sand_pct": 89.5,
+          "silt_pct": 5.0,
+          "theta_fc": 0.149,
+          "theta_wp": 0.086,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.04,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422740",
+          "clay_pct": 3.5,
+          "ksat_um_s": 141.0,
+          "name": "A/Cg",
+          "om_pct": 0.25,
+          "ph_h2o": 4.8,
+          "sand_pct": 94.5,
+          "silt_pct": 2.0,
+          "theta_fc": 0.066,
+          "theta_wp": 0.022,
+          "top_cm": 8.0
+        }
+      ],
+      "mukey": "1023383",
+      "muname": "Osier-Bibb-Albany complex, frequently flooded",
+      "musym": "69",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023383; cokey=28122280",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 45.5
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122284",
+        "drainage_class": "Moderately well drained",
+        "hydrologic_group": "A",
+        "name": "Otela",
+        "pct": 42.0,
+        "taxonomic_class": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudalfs"
+      },
+      "farmable": true,
+      "id": "fl121-71",
+      "layers": [
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 15.0,
+          "bulk_density_g_cm3": 1.55,
+          "cec_meq_100g": 1.0,
+          "chkey": "84422755",
+          "clay_pct": 2.5,
+          "ksat_um_s": 92.0,
+          "name": "A",
+          "om_pct": 1.25,
+          "ph_h2o": 5.9,
+          "sand_pct": 94.5,
+          "silt_pct": 3.0,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.55,
+          "cec_meq_100g": 0.9,
+          "chkey": "84422752",
+          "clay_pct": 2.5,
+          "ksat_um_s": 92.0,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.9,
+          "sand_pct": 94.5,
+          "silt_pct": 3.0,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 15.0
+        }
+      ],
+      "mukey": "1023385",
+      "muname": "Otela-Alpin-Chiefland complex, 0 to 5 percent slopes",
+      "musym": "71",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023385; cokey=28122284",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 37.0
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122288",
+        "drainage_class": "Moderately well drained",
+        "hydrologic_group": "A",
+        "name": "Ousley",
+        "pct": 30.0,
+        "taxonomic_class": "Thermic, uncoated Aquic Quartzipsamments"
+      },
+      "farmable": true,
+      "id": "fl121-72",
+      "layers": [
+        {
+          "awc_cm_cm": 0.07,
+          "bottom_cm": 10.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422710",
+          "clay_pct": 1.5,
+          "ksat_um_s": 141.0,
+          "name": "A",
+          "om_pct": 0.3,
+          "ph_h2o": 5.1,
+          "sand_pct": 94.5,
+          "silt_pct": 4.0,
+          "theta_fc": 0.069,
+          "theta_wp": 0.014,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.06,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422711",
+          "clay_pct": 1.3,
+          "ksat_um_s": 141.0,
+          "name": "C",
+          "om_pct": 0.3,
+          "ph_h2o": 5.1,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.065,
+          "theta_wp": 0.013,
+          "top_cm": 10.0
+        }
+      ],
+      "mukey": "1023386",
+      "muname": "Ousley-Blanton-Fluvaquents complex, 0 to 5 percent slopes, occasionally flooded",
+      "musym": "72",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023386; cokey=28122288",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 52.3
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122291",
+        "drainage_class": "Poorly drained",
+        "hydrologic_group": "C/D",
+        "name": "Boulogne",
+        "pct": 35.0,
+        "taxonomic_class": "Sandy, siliceous, thermic Typic Alaquods"
+      },
+      "farmable": true,
+      "id": "fl121-73",
+      "layers": [
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 15.0,
+          "bulk_density_g_cm3": 1.43,
+          "cec_meq_100g": null,
+          "chkey": "84422739",
+          "clay_pct": 4.0,
+          "ksat_um_s": 92.0,
+          "name": "A",
+          "om_pct": 3.0,
+          "ph_h2o": 4.8,
+          "sand_pct": 94.5,
+          "silt_pct": 1.5,
+          "theta_fc": 0.136,
+          "theta_wp": 0.068,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 41.0,
+          "bulk_density_g_cm3": 1.58,
+          "cec_meq_100g": null,
+          "chkey": "84422738",
+          "clay_pct": 4.5,
+          "ksat_um_s": 28.0,
+          "name": "Bh",
+          "om_pct": 2.5,
+          "ph_h2o": 4.8,
+          "sand_pct": 94.5,
+          "silt_pct": 1.0,
+          "theta_fc": 0.138,
+          "theta_wp": 0.071,
+          "top_cm": 15.0
+        },
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 79.0,
+          "bulk_density_g_cm3": 1.6,
+          "cec_meq_100g": null,
+          "chkey": "84422737",
+          "clay_pct": 2.5,
+          "ksat_um_s": 92.0,
+          "name": "E",
+          "om_pct": 0.5,
+          "ph_h2o": 4.8,
+          "sand_pct": 94.5,
+          "silt_pct": 3.0,
+          "theta_fc": 0.089,
+          "theta_wp": 0.026,
+          "top_cm": 41.0
+        },
+        {
+          "awc_cm_cm": 0.18,
+          "bottom_cm": 99.0,
+          "bulk_density_g_cm3": 1.6,
+          "cec_meq_100g": null,
+          "chkey": "84422736",
+          "clay_pct": 4.2,
+          "ksat_um_s": 7.7,
+          "name": "B'h1",
+          "om_pct": 2.5,
+          "ph_h2o": 4.8,
+          "sand_pct": 94.5,
+          "silt_pct": 1.3,
+          "theta_fc": 0.15,
+          "theta_wp": 0.087,
+          "top_cm": 79.0
+        },
+        {
+          "awc_cm_cm": 0.15,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.55,
+          "cec_meq_100g": null,
+          "chkey": "84422735",
+          "clay_pct": 4.2,
+          "ksat_um_s": 1.0,
+          "name": "B'h2",
+          "om_pct": 3.5,
+          "ph_h2o": 4.8,
+          "sand_pct": 94.5,
+          "silt_pct": 1.3,
+          "theta_fc": 0.159,
+          "theta_wp": 0.099,
+          "top_cm": 99.0
+        }
+      ],
+      "mukey": "1023387",
+      "muname": "Boulogne-Chipley-Hurricane complex, 0 to 5 percent slopes",
+      "musym": "73",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023387; cokey=28122291",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 64.8
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122296",
+        "drainage_class": "Very poorly drained",
+        "hydrologic_group": "A/D",
+        "name": "Surrency",
+        "pct": 35.0,
+        "taxonomic_class": "Loamy, siliceous, semiactive, thermic Arenic Umbric Paleaquults"
+      },
+      "farmable": true,
+      "id": "fl121-74",
+      "layers": [
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 20.0,
+          "bulk_density_g_cm3": 1.6,
+          "cec_meq_100g": null,
+          "chkey": "84422727",
+          "clay_pct": 4.0,
+          "ksat_um_s": 92.0,
+          "name": "A1",
+          "om_pct": 5.5,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 1.5,
+          "theta_fc": 0.167,
+          "theta_wp": 0.114,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 41.0,
+          "bulk_density_g_cm3": 1.6,
+          "cec_meq_100g": null,
+          "chkey": "84422730",
+          "clay_pct": 4.0,
+          "ksat_um_s": 92.0,
+          "name": "A2",
+          "om_pct": 1.0,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 1.5,
+          "theta_fc": 0.167,
+          "theta_wp": 0.114,
+          "top_cm": 20.0
+        },
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 97.0,
+          "bulk_density_g_cm3": 1.6,
+          "cec_meq_100g": null,
+          "chkey": "84422728",
+          "clay_pct": 4.0,
+          "ksat_um_s": 92.0,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 4.6,
+          "sand_pct": 94.5,
+          "silt_pct": 1.5,
+          "theta_fc": 0.167,
+          "theta_wp": 0.114,
+          "top_cm": 41.0
+        },
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.73,
+          "cec_meq_100g": null,
+          "chkey": "84422729",
+          "clay_pct": 28.0,
+          "ksat_um_s": 23.0,
+          "name": "Btg",
+          "om_pct": 0.25,
+          "ph_h2o": 4.6,
+          "sand_pct": 67.0,
+          "silt_pct": 5.0,
+          "theta_fc": 0.225,
+          "theta_wp": 0.122,
+          "top_cm": 97.0
+        }
+      ],
+      "mukey": "1023388",
+      "muname": "Surrency, Plummer, and Cantey soils, frequently flooded",
+      "musym": "74",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023388; cokey=28122296",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 54.5
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122302",
+        "drainage_class": "Somewhat poorly drained",
+        "hydrologic_group": "B/D",
+        "name": "Wampee",
+        "pct": 51.0,
+        "taxonomic_class": "Loamy, siliceous, active, thermic Aquic Arenic Hapludalfs"
+      },
+      "farmable": true,
+      "id": "fl121-76",
+      "layers": [
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 15.0,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": 5.2,
+          "chkey": "84422716",
+          "clay_pct": 4.8,
+          "ksat_um_s": 78.0,
+          "name": "A",
+          "om_pct": 2.5,
+          "ph_h2o": 5.9,
+          "sand_pct": 94.5,
+          "silt_pct": 0.7,
+          "theta_fc": 0.066,
+          "theta_wp": 0.022,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 81.0,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": 5.0,
+          "chkey": "84422714",
+          "clay_pct": 4.8,
+          "ksat_um_s": 78.0,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.9,
+          "sand_pct": 94.5,
+          "silt_pct": 0.7,
+          "theta_fc": 0.06,
+          "theta_wp": 0.014,
+          "top_cm": 15.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.4,
+          "cec_meq_100g": 13.1,
+          "chkey": "84422715",
+          "clay_pct": 25.0,
+          "ksat_um_s": 9.0,
+          "name": "Btg",
+          "om_pct": 0.25,
+          "ph_h2o": 5.5,
+          "sand_pct": 68.0,
+          "silt_pct": 7.0,
+          "theta_fc": 0.225,
+          "theta_wp": 0.122,
+          "top_cm": 81.0
+        }
+      ],
+      "mukey": "1023390",
+      "muname": "Wampee-Blanton complex, 5 to 12 percent slopes",
+      "musym": "76",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023390; cokey=28122302",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 56.5
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122305",
+        "drainage_class": "Somewhat poorly drained",
+        "hydrologic_group": "B/D",
+        "name": "Wampee",
+        "pct": 65.0,
+        "taxonomic_class": "Loamy, siliceous, active, thermic Aquic Arenic Hapludalfs"
+      },
+      "farmable": true,
+      "id": "fl121-77",
+      "layers": [
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 15.0,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": 5.2,
+          "chkey": "84422717",
+          "clay_pct": 4.8,
+          "ksat_um_s": 78.0,
+          "name": "A",
+          "om_pct": 2.5,
+          "ph_h2o": 5.9,
+          "sand_pct": 94.5,
+          "silt_pct": 0.7,
+          "theta_fc": 0.066,
+          "theta_wp": 0.022,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.08,
+          "bottom_cm": 81.0,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": 5.0,
+          "chkey": "84422718",
+          "clay_pct": 4.8,
+          "ksat_um_s": 78.0,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.9,
+          "sand_pct": 94.5,
+          "silt_pct": 0.7,
+          "theta_fc": 0.06,
+          "theta_wp": 0.014,
+          "top_cm": 15.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.4,
+          "cec_meq_100g": 13.1,
+          "chkey": "84422719",
+          "clay_pct": 25.0,
+          "ksat_um_s": 9.0,
+          "name": "Btg",
+          "om_pct": 0.25,
+          "ph_h2o": 5.5,
+          "sand_pct": 68.0,
+          "silt_pct": 7.0,
+          "theta_fc": 0.225,
+          "theta_wp": 0.122,
+          "top_cm": 81.0
+        }
+      ],
+      "mukey": "1023391",
+      "muname": "Wampee-Blanton complex, 12 to 35 percent slopes",
+      "musym": "77",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023391; cokey=28122305",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 56.5
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122328",
+        "drainage_class": "Moderately well drained",
+        "hydrologic_group": "A",
+        "name": "Blanton",
+        "pct": 85.0,
+        "taxonomic_class": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+      },
+      "farmable": true,
+      "id": "fl121-79",
+      "layers": [
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 18.0,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422894",
+          "clay_pct": 1.7,
+          "ksat_um_s": 91.74,
+          "name": "A",
+          "om_pct": 2.4,
+          "ph_h2o": 5.2,
+          "sand_pct": 95.8,
+          "silt_pct": 2.5,
+          "theta_fc": 0.112,
+          "theta_wp": 0.046,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 132.0,
+          "bulk_density_g_cm3": 1.58,
+          "cec_meq_100g": null,
+          "chkey": "84422893",
+          "clay_pct": 1.0,
+          "ksat_um_s": 91.74,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.3,
+          "sand_pct": 95.1,
+          "silt_pct": 3.9,
+          "theta_fc": 0.06,
+          "theta_wp": 0.011,
+          "top_cm": 18.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.62,
+          "cec_meq_100g": null,
+          "chkey": "84422895",
+          "clay_pct": 18.6,
+          "ksat_um_s": 28.23,
+          "name": "Bt",
+          "om_pct": 0.25,
+          "ph_h2o": 4.8,
+          "sand_pct": 75.6,
+          "silt_pct": 5.8,
+          "theta_fc": 0.222,
+          "theta_wp": 0.136,
+          "top_cm": 132.0
+        }
+      ],
+      "mukey": "1023393",
+      "muname": "Blanton fine sand, 0 to 5 percent slopes",
+      "musym": "79",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023393; cokey=28122328",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 52.1
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122323",
+        "drainage_class": "Well drained",
+        "hydrologic_group": "B",
+        "name": "Bonneau",
+        "pct": 88.0,
+        "taxonomic_class": "Loamy, siliceous, subactive, thermic Arenic Paleudults"
+      },
+      "farmable": true,
+      "id": "fl121-80",
+      "layers": [
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 15.0,
           "bulk_density_g_cm3": 1.56,
           "cec_meq_100g": null,
-          "chkey": "84422917",
+          "chkey": "84422883",
           "clay_pct": 4.9,
           "ksat_um_s": 91.74,
           "name": "A",
@@ -2034,11 +5753,11 @@
           "top_cm": 0.0
         },
         {
-          "awc_cm_cm": 0.06,
-          "bottom_cm": 69.0,
+          "awc_cm_cm": 0.04,
+          "bottom_cm": 89.0,
           "bulk_density_g_cm3": 1.59,
           "cec_meq_100g": null,
-          "chkey": "84422914",
+          "chkey": "84422884",
           "clay_pct": 4.9,
           "ksat_um_s": 91.74,
           "name": "E",
@@ -2048,54 +5767,315 @@
           "silt_pct": 0.6,
           "theta_fc": 0.107,
           "theta_wp": 0.04,
-          "top_cm": 18.0
+          "top_cm": 15.0
         },
         {
-          "awc_cm_cm": 0.13,
-          "bottom_cm": 91.0,
+          "awc_cm_cm": 0.11,
+          "bottom_cm": 150,
           "bulk_density_g_cm3": 1.61,
           "cec_meq_100g": null,
-          "chkey": "84422916",
+          "chkey": "84422885",
           "clay_pct": 18.0,
           "ksat_um_s": 9.17,
           "name": "Bt",
           "om_pct": 0.25,
           "ph_h2o": 5.0,
-          "sand_pct": 62.6,
-          "silt_pct": 19.4,
+          "sand_pct": 63.0,
+          "silt_pct": 19.0,
           "theta_fc": 0.224,
           "theta_wp": 0.134,
-          "top_cm": 69.0
+          "top_cm": 89.0
+        }
+      ],
+      "mukey": "1023394",
+      "muname": "Bonneau fine sand, 0 to 5 percent slopes",
+      "musym": "80",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023394; cokey=28122323",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 69.7
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122309",
+        "drainage_class": "Moderately well drained",
+        "hydrologic_group": "A",
+        "name": "Blanton",
+        "pct": 40.0,
+        "taxonomic_class": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+      },
+      "farmable": true,
+      "id": "fl121-81",
+      "layers": [
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 13.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422787",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "A",
+          "om_pct": 0.75,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 104.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422786",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 13.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 122.0,
+          "bulk_density_g_cm3": 1.58,
+          "cec_meq_100g": null,
+          "chkey": "84422785",
+          "clay_pct": 13.8,
+          "ksat_um_s": 28.23,
+          "name": "Bt",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 81.0,
+          "silt_pct": 5.2,
+          "theta_fc": 0.154,
+          "theta_wp": 0.081,
+          "top_cm": 104.0
         },
         {
           "awc_cm_cm": 0.13,
           "bottom_cm": 150,
           "bulk_density_g_cm3": 1.65,
           "cec_meq_100g": null,
-          "chkey": "84422915",
-          "clay_pct": 27.5,
-          "ksat_um_s": 9.17,
+          "chkey": "84422784",
+          "clay_pct": 31.0,
+          "ksat_um_s": 7.76,
           "name": "Btg",
           "om_pct": 0.25,
           "ph_h2o": 5.0,
-          "sand_pct": 55.1,
-          "silt_pct": 17.4,
-          "theta_fc": 0.265,
-          "theta_wp": 0.194,
-          "top_cm": 91.0
+          "sand_pct": 67.7,
+          "silt_pct": 1.3,
+          "theta_fc": 0.225,
+          "theta_wp": 0.122,
+          "top_cm": 122.0
         }
       ],
-      "mukey": "1023326",
-      "muname": "Bonneau-Blanton-Padlock complex, 0 to 5 percent slopes",
-      "musym": "11",
+      "mukey": "1023395",
+      "muname": "Blanton-Bonneau-Ichetucknee complex, 2 to 5 percent slopes",
+      "musym": "81",
       "prov": {
-        "loc": "areasymbol=FL121; mukey=1023326; cokey=28122329",
+        "loc": "areasymbol=FL121; mukey=1023395; cokey=28122309",
         "sources": [
           "ssurgo-fl121"
         ]
       },
       "survey_version": "9/2/2026 3:58:00 PM",
-      "taw_mm_top_100cm": 72.6
+      "taw_mm_top_100cm": 37.0
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122311",
+        "drainage_class": null,
+        "hydrologic_group": null,
+        "name": "Urban land",
+        "pct": 96.0,
+        "taxonomic_class": null
+      },
+      "farmable": true,
+      "id": "fl121-83",
+      "layers": [
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 13.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422827",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "A",
+          "om_pct": 0.75,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 104.0,
+          "bulk_density_g_cm3": 1.45,
+          "cec_meq_100g": null,
+          "chkey": "84422828",
+          "clay_pct": 1.3,
+          "ksat_um_s": 91.74,
+          "name": "E",
+          "om_pct": 0.25,
+          "ph_h2o": 5.3,
+          "sand_pct": 94.5,
+          "silt_pct": 4.2,
+          "theta_fc": 0.052,
+          "theta_wp": 0.015,
+          "top_cm": 13.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 122.0,
+          "bulk_density_g_cm3": 1.58,
+          "cec_meq_100g": null,
+          "chkey": "84422829",
+          "clay_pct": 13.8,
+          "ksat_um_s": 28.23,
+          "name": "Bt",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 81.0,
+          "silt_pct": 5.2,
+          "theta_fc": 0.154,
+          "theta_wp": 0.081,
+          "top_cm": 104.0
+        },
+        {
+          "awc_cm_cm": 0.13,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.65,
+          "cec_meq_100g": null,
+          "chkey": "84422830",
+          "clay_pct": 31.0,
+          "ksat_um_s": 7.76,
+          "name": "Btg",
+          "om_pct": 0.25,
+          "ph_h2o": 5.0,
+          "sand_pct": 67.7,
+          "silt_pct": 1.3,
+          "theta_fc": 0.225,
+          "theta_wp": 0.122,
+          "top_cm": 122.0
+        }
+      ],
+      "mukey": "1023397",
+      "muname": "Urban land",
+      "musym": "83",
+      "profile_component": {
+        "cokey": "28122312",
+        "drainage_class": "Moderately well drained",
+        "hydrologic_group": "A",
+        "name": "Blanton",
+        "pct": 4.0,
+        "taxonomic_class": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+      },
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023397; cokey=28122311; layers from cokey=28122312",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 37.0
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122313",
+        "drainage_class": null,
+        "hydrologic_group": null,
+        "name": "Water",
+        "pct": 100.0,
+        "taxonomic_class": null
+      },
+      "farmable": false,
+      "id": "fl121-99",
+      "layers": [],
+      "mukey": "1023399",
+      "muname": "Water",
+      "musym": "99",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1023399; cokey=28122313",
+        "method": "non-farmable: soils.non_farmable in the region config (farmable rule A)",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": null
+    },
+    {
+      "dominant_component": {
+        "cokey": "28122316",
+        "drainage_class": "Very poorly drained",
+        "hydrologic_group": "A/D",
+        "name": "Aquents",
+        "pct": 95.0,
+        "taxonomic_class": "Aquents"
+      },
+      "farmable": true,
+      "id": "fl121-86",
+      "layers": [
+        {
+          "awc_cm_cm": 0.05,
+          "bottom_cm": 43.0,
+          "bulk_density_g_cm3": 1.4,
+          "cec_meq_100g": null,
+          "chkey": "84422731",
+          "clay_pct": 4.8,
+          "ksat_um_s": 92.0,
+          "name": "A/B",
+          "om_pct": 6.0,
+          "ph_h2o": 4.6,
+          "sand_pct": 92.0,
+          "silt_pct": 3.2,
+          "theta_fc": 0.066,
+          "theta_wp": 0.022,
+          "top_cm": 0.0
+        },
+        {
+          "awc_cm_cm": 0.06,
+          "bottom_cm": 150,
+          "bulk_density_g_cm3": 1.5,
+          "cec_meq_100g": null,
+          "chkey": "84422732",
+          "clay_pct": 6.0,
+          "ksat_um_s": 92.0,
+          "name": "C",
+          "om_pct": 1.75,
+          "ph_h2o": 4.6,
+          "sand_pct": 89.5,
+          "silt_pct": 4.5,
+          "theta_fc": 0.091,
+          "theta_wp": 0.035,
+          "top_cm": 43.0
+        }
+      ],
+      "mukey": "1416089",
+      "muname": "Aquents, frequently flooded",
+      "musym": "86",
+      "prov": {
+        "loc": "areasymbol=FL121; mukey=1416089; cokey=28122316",
+        "sources": [
+          "ssurgo-fl121"
+        ]
+      },
+      "survey_version": "9/2/2026 3:58:00 PM",
+      "taw_mm_top_100cm": 50.8
     }
   ],
   "sources": [

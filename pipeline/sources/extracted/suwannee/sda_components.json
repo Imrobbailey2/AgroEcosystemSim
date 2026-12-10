@@ -1,5 +1,225 @@
 [
   {
+    "cokey": "28122145",
+    "compname": "Ocilla",
+    "comppct_r": "40",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "Yes",
+    "mukey": "1023321",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Aquic Arenic Paleudults"
+  },
+  {
+    "cokey": "28122146",
+    "compname": "Albany",
+    "comppct_r": "30",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "Yes",
+    "mukey": "1023321",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122144",
+    "compname": "Blanton",
+    "comppct_r": "18",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023321",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122142",
+    "compname": "Bonneau",
+    "comppct_r": "5",
+    "drainagecl": "Well drained",
+    "hydgrp": "B",
+    "majcompflag": "No ",
+    "mukey": "1023321",
+    "taxclname": "Loamy, siliceous, subactive, thermic Arenic Paleudults"
+  },
+  {
+    "cokey": "28122147",
+    "compname": "Chipley",
+    "comppct_r": "4",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023321",
+    "taxclname": "Thermic, coated Aquic Quartzipsamments"
+  },
+  {
+    "cokey": "28122143",
+    "compname": "Foxworth",
+    "comppct_r": "3",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023321",
+    "taxclname": "Thermic, coated Typic Quartzipsamments"
+  },
+  {
+    "cokey": "28122149",
+    "compname": "Blanton",
+    "comppct_r": "85",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023322",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122148",
+    "compname": "Bonneau",
+    "comppct_r": "10",
+    "drainagecl": "Well drained",
+    "hydgrp": "B",
+    "majcompflag": "No ",
+    "mukey": "1023322",
+    "taxclname": "Loamy, siliceous, subactive, thermic Arenic Paleudults"
+  },
+  {
+    "cokey": "28122150",
+    "compname": "Chipley",
+    "comppct_r": "5",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023322",
+    "taxclname": "Thermic, coated Aquic Quartzipsamments"
+  },
+  {
+    "cokey": "28122339",
+    "compname": "Blanton",
+    "comppct_r": "59",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023323",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122341",
+    "compname": "Bonneau",
+    "comppct_r": "36",
+    "drainagecl": "Well drained",
+    "hydgrp": "B",
+    "majcompflag": "Yes",
+    "mukey": "1023323",
+    "taxclname": "Loamy, siliceous, subactive, thermic Arenic Paleudults"
+  },
+  {
+    "cokey": "28122340",
+    "compname": "Alpin",
+    "comppct_r": "5",
+    "drainagecl": "Excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023323",
+    "taxclname": "Thermic, coated Lamellic Quartzipsamments"
+  },
+  {
+    "cokey": "28122155",
+    "compname": "Bigbee",
+    "comppct_r": "40",
+    "drainagecl": "Excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023324",
+    "taxclname": "Thermic, coated Typic Quartzipsamments"
+  },
+  {
+    "cokey": "28122153",
+    "compname": "Garcon",
+    "comppct_r": "30",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "Yes",
+    "mukey": "1023324",
+    "taxclname": "Loamy, siliceous, active, thermic Aquic Arenic Hapludults"
+  },
+  {
+    "cokey": "28122151",
+    "compname": "Meggett",
+    "comppct_r": "20",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "C/D",
+    "majcompflag": "Yes",
+    "mukey": "1023324",
+    "taxclname": "Fine, mixed, active, thermic Typic Albaqualfs"
+  },
+  {
+    "cokey": "28122152",
+    "compname": "Blanton",
+    "comppct_r": "5",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023324",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122154",
+    "compname": "Chipley",
+    "comppct_r": "5",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023324",
+    "taxclname": "Thermic, coated Aquic Quartzipsamments"
+  },
+  {
+    "cokey": "28122158",
+    "compname": "Blanton",
+    "comppct_r": "45",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023325",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122157",
+    "compname": "Alpin",
+    "comppct_r": "38",
+    "drainagecl": "Excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023325",
+    "taxclname": "Thermic, coated Lamellic Quartzipsamments"
+  },
+  {
+    "cokey": "28122160",
+    "compname": "Chipley",
+    "comppct_r": "7",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023325",
+    "taxclname": "Thermic, coated Aquic Quartzipsamments"
+  },
+  {
+    "cokey": "28122156",
+    "compname": "Foxworth",
+    "comppct_r": "5",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023325",
+    "taxclname": "Thermic, coated Typic Quartzipsamments"
+  },
+  {
+    "cokey": "28122159",
+    "compname": "Albany",
+    "comppct_r": "5",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023325",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
     "cokey": "28122329",
     "compname": "Bonneau",
     "comppct_r": "40",
@@ -50,6 +270,56 @@
     "taxclname": "Thermic, coated Lamellic Quartzipsamments"
   },
   {
+    "cokey": "28122162",
+    "compname": "Blanton",
+    "comppct_r": "38",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023327",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122164",
+    "compname": "Chiefland",
+    "comppct_r": "28",
+    "drainagecl": "Well drained",
+    "hydgrp": "B",
+    "majcompflag": "Yes",
+    "mukey": "1023327",
+    "taxclname": "Loamy, siliceous, active, thermic Arenic Hapludalfs"
+  },
+  {
+    "cokey": "28122165",
+    "compname": "Ichetucknee",
+    "comppct_r": "22",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "D",
+    "majcompflag": "Yes",
+    "mukey": "1023327",
+    "taxclname": "Fine, mixed, active, thermic Albaquultic Hapludalfs"
+  },
+  {
+    "cokey": "28122161",
+    "compname": "Alpin",
+    "comppct_r": "7",
+    "drainagecl": "Excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023327",
+    "taxclname": "Thermic, coated Lamellic Quartzipsamments"
+  },
+  {
+    "cokey": "28122163",
+    "compname": "Albany",
+    "comppct_r": "5",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023327",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
     "cokey": "28122334",
     "compname": "Blanton",
     "comppct_r": "42",
@@ -98,5 +368,1635 @@
     "majcompflag": "No ",
     "mukey": "1023328",
     "taxclname": "Thermic, coated Aquic Quartzipsamments"
+  },
+  {
+    "cokey": "28122168",
+    "compname": "Blanton",
+    "comppct_r": "51",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023329",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122166",
+    "compname": "Bonneau",
+    "comppct_r": "37",
+    "drainagecl": "Well drained",
+    "hydgrp": "B",
+    "majcompflag": "Yes",
+    "mukey": "1023329",
+    "taxclname": "Loamy, siliceous, subactive, thermic Arenic Paleudults"
+  },
+  {
+    "cokey": "28122167",
+    "compname": "Alpin",
+    "comppct_r": "7",
+    "drainagecl": "Excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023329",
+    "taxclname": "Thermic, coated Lamellic Quartzipsamments"
+  },
+  {
+    "cokey": "28122169",
+    "compname": "Albany",
+    "comppct_r": "5",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023329",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122171",
+    "compname": "Blanton",
+    "comppct_r": "35",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023330",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122173",
+    "compname": "Lynchburg",
+    "comppct_r": "30",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "Yes",
+    "mukey": "1023330",
+    "taxclname": "Fine-loamy, siliceous, semiactive, thermic Aeric Paleaquults"
+  },
+  {
+    "cokey": "28122170",
+    "compname": "Bonneau",
+    "comppct_r": "28",
+    "drainagecl": "Well drained",
+    "hydgrp": "B",
+    "majcompflag": "Yes",
+    "mukey": "1023330",
+    "taxclname": "Loamy, siliceous, subactive, thermic Arenic Paleudults"
+  },
+  {
+    "cokey": "28122174",
+    "compname": "Falmouth",
+    "comppct_r": "4",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "D",
+    "majcompflag": "No ",
+    "mukey": "1023330",
+    "taxclname": "Fine, smectitic, thermic Aquertic Chromic Hapludalfs"
+  },
+  {
+    "cokey": "28122172",
+    "compname": "Albany",
+    "comppct_r": "3",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023330",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122179",
+    "compname": "Falmouth",
+    "comppct_r": "36",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "D",
+    "majcompflag": "Yes",
+    "mukey": "1023331",
+    "taxclname": "Fine, smectitic, thermic Aquertic Chromic Hapludalfs"
+  },
+  {
+    "cokey": "28122175",
+    "compname": "Bonneau",
+    "comppct_r": "30",
+    "drainagecl": "Well drained",
+    "hydgrp": "B",
+    "majcompflag": "Yes",
+    "mukey": "1023331",
+    "taxclname": "Loamy, siliceous, subactive, thermic Arenic Paleudults"
+  },
+  {
+    "cokey": "28122177",
+    "compname": "Blanton",
+    "comppct_r": "22",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023331",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122176",
+    "compname": "Alpin",
+    "comppct_r": "7",
+    "drainagecl": "Excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023331",
+    "taxclname": "Thermic, coated Lamellic Quartzipsamments"
+  },
+  {
+    "cokey": "28122178",
+    "compname": "Albany",
+    "comppct_r": "5",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023331",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122183",
+    "compname": "Otela",
+    "comppct_r": "42",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023332",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudalfs"
+  },
+  {
+    "cokey": "28122181",
+    "compname": "Chiefland",
+    "comppct_r": "30",
+    "drainagecl": "Well drained",
+    "hydgrp": "B",
+    "majcompflag": "Yes",
+    "mukey": "1023332",
+    "taxclname": "Loamy, siliceous, active, thermic Arenic Hapludalfs"
+  },
+  {
+    "cokey": "28122184",
+    "compname": "Ichetucknee",
+    "comppct_r": "18",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "D",
+    "majcompflag": "Yes",
+    "mukey": "1023332",
+    "taxclname": "Fine, mixed, active, thermic Albaquultic Hapludalfs"
+  },
+  {
+    "cokey": "28122180",
+    "compname": "Blanton",
+    "comppct_r": "5",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023332",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122182",
+    "compname": "Pedro variant",
+    "comppct_r": "5",
+    "drainagecl": "Well drained",
+    "hydgrp": "D",
+    "majcompflag": "No ",
+    "mukey": "1023332",
+    "taxclname": "Loamy, siliceous, superactive, hyperthermic, shallow Typic Hapludalfs"
+  },
+  {
+    "cokey": "28122187",
+    "compname": "Chiefland",
+    "comppct_r": "85",
+    "drainagecl": "Well drained",
+    "hydgrp": "B",
+    "majcompflag": "Yes",
+    "mukey": "1023333",
+    "taxclname": "Loamy, siliceous, active, thermic Arenic Hapludalfs"
+  },
+  {
+    "cokey": "28122185",
+    "compname": "Otela",
+    "comppct_r": "10",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023333",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudalfs"
+  },
+  {
+    "cokey": "28122186",
+    "compname": "Ichetucknee",
+    "comppct_r": "5",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "D",
+    "majcompflag": "No ",
+    "mukey": "1023333",
+    "taxclname": "Fine, mixed, active, thermic Albaquultic Hapludalfs"
+  },
+  {
+    "cokey": "28122189",
+    "compname": "Chiefland",
+    "comppct_r": "55",
+    "drainagecl": "Well drained",
+    "hydgrp": "B",
+    "majcompflag": "Yes",
+    "mukey": "1023334",
+    "taxclname": "Loamy, siliceous, active, thermic Arenic Hapludalfs"
+  },
+  {
+    "cokey": "28122190",
+    "compname": "Pedro variant",
+    "comppct_r": "35",
+    "drainagecl": "Well drained",
+    "hydgrp": "D",
+    "majcompflag": "Yes",
+    "mukey": "1023334",
+    "taxclname": "Loamy, siliceous, superactive, hyperthermic, shallow Typic Hapludalfs"
+  },
+  {
+    "cokey": "28122188",
+    "compname": "Blanton",
+    "comppct_r": "10",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023334",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122192",
+    "compname": "Alaga",
+    "comppct_r": "80",
+    "drainagecl": "Somewhat excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023335",
+    "taxclname": "Thermic, coated Typic Quartzipsamments"
+  },
+  {
+    "cokey": "28122191",
+    "compname": "Alpin",
+    "comppct_r": "10",
+    "drainagecl": "Excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023335",
+    "taxclname": "Thermic, coated Lamellic Quartzipsamments"
+  },
+  {
+    "cokey": "28122193",
+    "compname": "Blanton",
+    "comppct_r": "10",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023335",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122195",
+    "compname": "Blanton",
+    "comppct_r": "39",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023336",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122197",
+    "compname": "Padlock",
+    "comppct_r": "32",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "D",
+    "majcompflag": "Yes",
+    "mukey": "1023336",
+    "taxclname": "Fine, mixed, active, thermic Aquic Paleudults"
+  },
+  {
+    "cokey": "28122194",
+    "compname": "Alpin",
+    "comppct_r": "18",
+    "drainagecl": "Excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023336",
+    "taxclname": "Thermic, coated Lamellic Quartzipsamments"
+  },
+  {
+    "cokey": "28122198",
+    "compname": "Chipley",
+    "comppct_r": "6",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023336",
+    "taxclname": "Thermic, coated Aquic Quartzipsamments"
+  },
+  {
+    "cokey": "28122196",
+    "compname": "Albany",
+    "comppct_r": "5",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023336",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122199",
+    "compname": "Pantego",
+    "comppct_r": "90",
+    "drainagecl": "Very poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "Yes",
+    "mukey": "1023339",
+    "taxclname": "Fine-loamy, siliceous, semiactive, thermic Umbric Paleaquults"
+  },
+  {
+    "cokey": "28122200",
+    "compname": "Surrency",
+    "comppct_r": "10",
+    "drainagecl": "Very poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023339",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Arenic Umbric Paleaquults"
+  },
+  {
+    "cokey": "28122204",
+    "compname": "Hurricane",
+    "comppct_r": "39",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023340",
+    "taxclname": "Sandy, siliceous, thermic Oxyaquic Alorthods"
+  },
+  {
+    "cokey": "28122203",
+    "compname": "Albany",
+    "comppct_r": "32",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "Yes",
+    "mukey": "1023340",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122205",
+    "compname": "Chipley",
+    "comppct_r": "23",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023340",
+    "taxclname": "Thermic, coated Aquic Quartzipsamments"
+  },
+  {
+    "cokey": "28122201",
+    "compname": "Foxworth",
+    "comppct_r": "4",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023340",
+    "taxclname": "Thermic, coated Typic Quartzipsamments"
+  },
+  {
+    "cokey": "28122202",
+    "compname": "Blanton",
+    "comppct_r": "2",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023340",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122317",
+    "compname": "Alpin",
+    "comppct_r": "80",
+    "drainagecl": "Excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023343",
+    "taxclname": "Thermic, coated Lamellic Quartzipsamments"
+  },
+  {
+    "cokey": "28122318",
+    "compname": "Chipley",
+    "comppct_r": "8",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023343",
+    "taxclname": "Thermic, coated Aquic Quartzipsamments"
+  },
+  {
+    "cokey": "28122319",
+    "compname": "Blanton",
+    "comppct_r": "8",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023343",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122320",
+    "compname": "Albany",
+    "comppct_r": "4",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023343",
+    "taxclname": "Loamy, siliceous, subactive, thermic Aquic Arenic Paleudults"
+  },
+  {
+    "cokey": "28122206",
+    "compname": "Alpin",
+    "comppct_r": "85",
+    "drainagecl": "Excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023344",
+    "taxclname": "Thermic, coated Lamellic Quartzipsamments"
+  },
+  {
+    "cokey": "28122208",
+    "compname": "Chipley",
+    "comppct_r": "10",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023344",
+    "taxclname": "Thermic, coated Aquic Quartzipsamments"
+  },
+  {
+    "cokey": "28122207",
+    "compname": "Blanton",
+    "comppct_r": "5",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023344",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122210",
+    "compname": "Leon",
+    "comppct_r": "80",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "Yes",
+    "mukey": "1023346",
+    "taxclname": "Sandy, siliceous, thermic Aeric Alaquods"
+  },
+  {
+    "cokey": "28122209",
+    "compname": "Sapelo",
+    "comppct_r": "10",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "No ",
+    "mukey": "1023346",
+    "taxclname": "Sandy, siliceous, thermic Ultic Alaquods"
+  },
+  {
+    "cokey": "28122211",
+    "compname": "Mascotte",
+    "comppct_r": "5",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "No ",
+    "mukey": "1023346",
+    "taxclname": "Sandy over loamy, siliceous, active, thermic Ultic Alaquods"
+  },
+  {
+    "cokey": "28122212",
+    "compname": "Plummer",
+    "comppct_r": "5",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023346",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleaquults"
+  },
+  {
+    "cokey": "28122217",
+    "compname": "Falmouth",
+    "comppct_r": "40",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "D",
+    "majcompflag": "Yes",
+    "mukey": "1023348",
+    "taxclname": "Fine, smectitic, thermic Aquertic Chromic Hapludalfs"
+  },
+  {
+    "cokey": "28122213",
+    "compname": "Bonneau",
+    "comppct_r": "30",
+    "drainagecl": "Well drained",
+    "hydgrp": "B",
+    "majcompflag": "Yes",
+    "mukey": "1023348",
+    "taxclname": "Loamy, siliceous, subactive, thermic Arenic Paleudults"
+  },
+  {
+    "cokey": "28122214",
+    "compname": "Blanton",
+    "comppct_r": "20",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023348",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122215",
+    "compname": "Ocilla",
+    "comppct_r": "5",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "No ",
+    "mukey": "1023348",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Aquic Arenic Paleudults"
+  },
+  {
+    "cokey": "28122216",
+    "compname": "Albany",
+    "comppct_r": "5",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023348",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122219",
+    "compname": "Mascotte",
+    "comppct_r": "51",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "Yes",
+    "mukey": "1023349",
+    "taxclname": "Sandy over loamy, siliceous, active, thermic Ultic Alaquods"
+  },
+  {
+    "cokey": "28122218",
+    "compname": "Sapelo",
+    "comppct_r": "30",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "Yes",
+    "mukey": "1023349",
+    "taxclname": "Sandy, siliceous, thermic Ultic Alaquods"
+  },
+  {
+    "cokey": "28122221",
+    "compname": "Albany",
+    "comppct_r": "10",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023349",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122220",
+    "compname": "Ocilla",
+    "comppct_r": "9",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "No ",
+    "mukey": "1023349",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Aquic Arenic Paleudults"
+  },
+  {
+    "cokey": "28122224",
+    "compname": "Alpin",
+    "comppct_r": "91",
+    "drainagecl": "Excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023352",
+    "taxclname": "Thermic, coated Lamellic Quartzipsamments"
+  },
+  {
+    "cokey": "28122223",
+    "compname": "Blanton",
+    "comppct_r": "5",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023352",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122222",
+    "compname": "Foxworth",
+    "comppct_r": "4",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023352",
+    "taxclname": "Thermic, coated Typic Quartzipsamments"
+  },
+  {
+    "cokey": "28122227",
+    "compname": "Sapelo",
+    "comppct_r": "45",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "Yes",
+    "mukey": "1023353",
+    "taxclname": "Sandy, siliceous, thermic Ultic Alaquods"
+  },
+  {
+    "cokey": "28122228",
+    "compname": "Mascotte",
+    "comppct_r": "30",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "Yes",
+    "mukey": "1023353",
+    "taxclname": "Sandy over loamy, siliceous, active, thermic Ultic Alaquods"
+  },
+  {
+    "cokey": "28122226",
+    "compname": "Albany",
+    "comppct_r": "21",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "Yes",
+    "mukey": "1023353",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122225",
+    "compname": "Ocilla",
+    "comppct_r": "4",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "No ",
+    "mukey": "1023353",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Aquic Arenic Paleudults"
+  },
+  {
+    "cokey": "28122232",
+    "compname": "Fluvaquents",
+    "comppct_r": "40",
+    "drainagecl": "Very poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "Yes",
+    "mukey": "1023355",
+    "taxclname": "Fluvaquents"
+  },
+  {
+    "cokey": "28122233",
+    "compname": "Meggett",
+    "comppct_r": "30",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "C/D",
+    "majcompflag": "Yes",
+    "mukey": "1023355",
+    "taxclname": "Fine, mixed, active, thermic Typic Albaqualfs"
+  },
+  {
+    "cokey": "28122231",
+    "compname": "Bigbee",
+    "comppct_r": "20",
+    "drainagecl": "Excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023355",
+    "taxclname": "Thermic, coated Typic Quartzipsamments"
+  },
+  {
+    "cokey": "28122229",
+    "compname": "Blanton",
+    "comppct_r": "5",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023355",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122230",
+    "compname": "Chipley",
+    "comppct_r": "5",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023355",
+    "taxclname": "Thermic, coated Aquic Quartzipsamments"
+  },
+  {
+    "cokey": "28122236",
+    "compname": "Blanton",
+    "comppct_r": "35",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023357",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122235",
+    "compname": "Foxworth",
+    "comppct_r": "30",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023357",
+    "taxclname": "Thermic, coated Typic Quartzipsamments"
+  },
+  {
+    "cokey": "28122234",
+    "compname": "Alpin",
+    "comppct_r": "25",
+    "drainagecl": "Excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023357",
+    "taxclname": "Thermic, coated Lamellic Quartzipsamments"
+  },
+  {
+    "cokey": "28122237",
+    "compname": "Albany",
+    "comppct_r": "5",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023357",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122238",
+    "compname": "Chipley",
+    "comppct_r": "5",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023357",
+    "taxclname": "Thermic, coated Aquic Quartzipsamments"
+  },
+  {
+    "cokey": "28122242",
+    "compname": "Chipley",
+    "comppct_r": "55",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023359",
+    "taxclname": "Thermic, coated Aquic Quartzipsamments"
+  },
+  {
+    "cokey": "28122239",
+    "compname": "Foxworth",
+    "comppct_r": "25",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023359",
+    "taxclname": "Thermic, coated Typic Quartzipsamments"
+  },
+  {
+    "cokey": "28122241",
+    "compname": "Albany",
+    "comppct_r": "15",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "Yes",
+    "mukey": "1023359",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122240",
+    "compname": "Blanton",
+    "comppct_r": "5",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023359",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122246",
+    "compname": "Pamlico",
+    "comppct_r": "40",
+    "drainagecl": "Very poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "Yes",
+    "mukey": "1023360",
+    "taxclname": "Sandy or sandy-skeletal, siliceous, dysic, thermic Terric Haplosaprists"
+  },
+  {
+    "cokey": "28122245",
+    "compname": "Olustee",
+    "comppct_r": "32",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "Yes",
+    "mukey": "1023360",
+    "taxclname": "Sandy, siliceous, thermic Ultic Alaquods"
+  },
+  {
+    "cokey": "28122244",
+    "compname": "Pottsburg",
+    "comppct_r": "25",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "Yes",
+    "mukey": "1023360",
+    "taxclname": "Sandy, siliceous, thermic Grossarenic Alaquods"
+  },
+  {
+    "cokey": "28122243",
+    "compname": "Leon",
+    "comppct_r": "3",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023360",
+    "taxclname": "Sandy, siliceous, thermic Aeric Alaquods"
+  },
+  {
+    "cokey": "28122248",
+    "compname": "Clara",
+    "comppct_r": "55",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "Yes",
+    "mukey": "1023361",
+    "taxclname": "Siliceous, thermic Spodic Psammaquents"
+  },
+  {
+    "cokey": "28122249",
+    "compname": "Meadowbrook",
+    "comppct_r": "35",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "Yes",
+    "mukey": "1023361",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Endoaqualfs"
+  },
+  {
+    "cokey": "28122247",
+    "compname": "Leon",
+    "comppct_r": "10",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023361",
+    "taxclname": "Sandy, siliceous, thermic Aeric Alaquods"
+  },
+  {
+    "cokey": "28122252",
+    "compname": "Sapelo",
+    "comppct_r": "60",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "Yes",
+    "mukey": "1023363",
+    "taxclname": "Sandy, siliceous, thermic Ultic Alaquods"
+  },
+  {
+    "cokey": "28122250",
+    "compname": "Mascotte",
+    "comppct_r": "20",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "Yes",
+    "mukey": "1023363",
+    "taxclname": "Sandy over loamy, siliceous, active, thermic Ultic Alaquods"
+  },
+  {
+    "cokey": "28122251",
+    "compname": "Plummer",
+    "comppct_r": "16",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "Yes",
+    "mukey": "1023363",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleaquults"
+  },
+  {
+    "cokey": "28122253",
+    "compname": "Albany",
+    "comppct_r": "4",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023363",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122255",
+    "compname": "Plummer",
+    "comppct_r": "85",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "Yes",
+    "mukey": "1023365",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleaquults"
+  },
+  {
+    "cokey": "28122256",
+    "compname": "Albany",
+    "comppct_r": "8",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023365",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122254",
+    "compname": "Sapelo",
+    "comppct_r": "7",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "No ",
+    "mukey": "1023365",
+    "taxclname": "Sandy, siliceous, thermic Ultic Alaquods"
+  },
+  {
+    "cokey": "28122259",
+    "compname": "Plummer",
+    "comppct_r": "90",
+    "drainagecl": "Very poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "Yes",
+    "mukey": "1023366",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleaquults"
+  },
+  {
+    "cokey": "28122257",
+    "compname": "Sapelo",
+    "comppct_r": "5",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "No ",
+    "mukey": "1023366",
+    "taxclname": "Sandy, siliceous, thermic Ultic Alaquods"
+  },
+  {
+    "cokey": "28122258",
+    "compname": "Albany",
+    "comppct_r": "5",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023366",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122262",
+    "compname": "Plummer",
+    "comppct_r": "90",
+    "drainagecl": "Very poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "Yes",
+    "mukey": "1023368",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleaquults"
+  },
+  {
+    "cokey": "28122260",
+    "compname": "Sapelo",
+    "comppct_r": "5",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "No ",
+    "mukey": "1023368",
+    "taxclname": "Sandy, siliceous, thermic Ultic Alaquods"
+  },
+  {
+    "cokey": "28122261",
+    "compname": "Albany",
+    "comppct_r": "5",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023368",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122264",
+    "compname": "Troup",
+    "comppct_r": "90",
+    "drainagecl": "Somewhat excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023373",
+    "taxclname": "Loamy, kaolinitic, thermic Grossarenic Kandiudults"
+  },
+  {
+    "cokey": "28122263",
+    "compname": "Blanton",
+    "comppct_r": "10",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023373",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122267",
+    "compname": "Troup",
+    "comppct_r": "85",
+    "drainagecl": "Somewhat excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023374",
+    "taxclname": "Loamy, kaolinitic, thermic Grossarenic Kandiudults"
+  },
+  {
+    "cokey": "28122266",
+    "compname": "Alaga",
+    "comppct_r": "10",
+    "drainagecl": "Somewhat excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023374",
+    "taxclname": "Thermic, coated Typic Quartzipsamments"
+  },
+  {
+    "cokey": "28122265",
+    "compname": "Bonneau",
+    "comppct_r": "5",
+    "drainagecl": "Well drained",
+    "hydgrp": "B",
+    "majcompflag": "No ",
+    "mukey": "1023374",
+    "taxclname": "Loamy, siliceous, subactive, thermic Arenic Paleudults"
+  },
+  {
+    "cokey": "28122269",
+    "compname": "Udorthents",
+    "comppct_r": "80",
+    "drainagecl": "Well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023375",
+    "taxclname": "Udorthents"
+  },
+  {
+    "cokey": "28122268",
+    "compname": "Pits",
+    "comppct_r": "20",
+    "drainagecl": null,
+    "hydgrp": null,
+    "majcompflag": "Yes",
+    "mukey": "1023375",
+    "taxclname": null
+  },
+  {
+    "cokey": "28122272",
+    "compname": "Garcon",
+    "comppct_r": "55",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "Yes",
+    "mukey": "1023379",
+    "taxclname": "Loamy, siliceous, active, thermic Aquic Arenic Hapludults"
+  },
+  {
+    "cokey": "28122270",
+    "compname": "Eunola",
+    "comppct_r": "40",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "C",
+    "majcompflag": "Yes",
+    "mukey": "1023379",
+    "taxclname": "Fine-loamy, siliceous, semiactive, thermic Aquic Hapludults"
+  },
+  {
+    "cokey": "28122271",
+    "compname": "Otela",
+    "comppct_r": "5",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023379",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudalfs"
+  },
+  {
+    "cokey": "28122275",
+    "compname": "Mascotte",
+    "comppct_r": "55",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "Yes",
+    "mukey": "1023382",
+    "taxclname": "Sandy over loamy, siliceous, active, thermic Ultic Alaquods"
+  },
+  {
+    "cokey": "28122273",
+    "compname": "Plummer",
+    "comppct_r": "35",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "Yes",
+    "mukey": "1023382",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleaquults"
+  },
+  {
+    "cokey": "28122274",
+    "compname": "Blanton",
+    "comppct_r": "5",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023382",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122276",
+    "compname": "Bigbee",
+    "comppct_r": "5",
+    "drainagecl": "Excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023382",
+    "taxclname": "Thermic, coated Typic Quartzipsamments"
+  },
+  {
+    "cokey": "28122280",
+    "compname": "Osier",
+    "comppct_r": "45",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "Yes",
+    "mukey": "1023383",
+    "taxclname": "Siliceous, thermic Typic Psammaquents"
+  },
+  {
+    "cokey": "28122279",
+    "compname": "Bibb",
+    "comppct_r": "27",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "Yes",
+    "mukey": "1023383",
+    "taxclname": "Coarse-loamy, siliceous, active, acid, thermic Typic Fluvaquents"
+  },
+  {
+    "cokey": "28122278",
+    "compname": "Albany",
+    "comppct_r": "18",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "Yes",
+    "mukey": "1023383",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122277",
+    "compname": "Plummer",
+    "comppct_r": "10",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023383",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleaquults"
+  },
+  {
+    "cokey": "28122284",
+    "compname": "Otela",
+    "comppct_r": "42",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023385",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudalfs"
+  },
+  {
+    "cokey": "28122281",
+    "compname": "Alpin",
+    "comppct_r": "35",
+    "drainagecl": "Excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023385",
+    "taxclname": "Thermic, coated Lamellic Quartzipsamments"
+  },
+  {
+    "cokey": "28122283",
+    "compname": "Chiefland",
+    "comppct_r": "20",
+    "drainagecl": "Well drained",
+    "hydgrp": "B",
+    "majcompflag": "Yes",
+    "mukey": "1023385",
+    "taxclname": "Loamy, siliceous, active, thermic Arenic Hapludalfs"
+  },
+  {
+    "cokey": "28122282",
+    "compname": "Albany",
+    "comppct_r": "3",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023385",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122288",
+    "compname": "Ousley",
+    "comppct_r": "30",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023386",
+    "taxclname": "Thermic, uncoated Aquic Quartzipsamments"
+  },
+  {
+    "cokey": "28122285",
+    "compname": "Blanton",
+    "comppct_r": "28",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023386",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122289",
+    "compname": "Fluvaquents",
+    "comppct_r": "26",
+    "drainagecl": "Very poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "Yes",
+    "mukey": "1023386",
+    "taxclname": "Fluvaquents"
+  },
+  {
+    "cokey": "28122286",
+    "compname": "Albany",
+    "comppct_r": "10",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023386",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122287",
+    "compname": "Garcon",
+    "comppct_r": "6",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "No ",
+    "mukey": "1023386",
+    "taxclname": "Loamy, siliceous, active, thermic Aquic Arenic Hapludults"
+  },
+  {
+    "cokey": "28122291",
+    "compname": "Boulogne",
+    "comppct_r": "35",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "C/D",
+    "majcompflag": "Yes",
+    "mukey": "1023387",
+    "taxclname": "Sandy, siliceous, thermic Typic Alaquods"
+  },
+  {
+    "cokey": "28122293",
+    "compname": "Chipley",
+    "comppct_r": "30",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023387",
+    "taxclname": "Thermic, coated Aquic Quartzipsamments"
+  },
+  {
+    "cokey": "28122294",
+    "compname": "Hurricane",
+    "comppct_r": "20",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023387",
+    "taxclname": "Sandy, siliceous, thermic Oxyaquic Alorthods"
+  },
+  {
+    "cokey": "28122290",
+    "compname": "Blanton",
+    "comppct_r": "10",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023387",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122292",
+    "compname": "Albany",
+    "comppct_r": "5",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023387",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122296",
+    "compname": "Surrency",
+    "comppct_r": "35",
+    "drainagecl": "Very poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "Yes",
+    "mukey": "1023388",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Arenic Umbric Paleaquults"
+  },
+  {
+    "cokey": "28122297",
+    "compname": "Plummer",
+    "comppct_r": "30",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "Yes",
+    "mukey": "1023388",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleaquults"
+  },
+  {
+    "cokey": "28122298",
+    "compname": "Cantey",
+    "comppct_r": "25",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "C/D",
+    "majcompflag": "Yes",
+    "mukey": "1023388",
+    "taxclname": "Fine, kaolinitic, thermic Typic Albaquults"
+  },
+  {
+    "cokey": "28122295",
+    "compname": "Fluvaquents",
+    "comppct_r": "5",
+    "drainagecl": "Very poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "No ",
+    "mukey": "1023388",
+    "taxclname": "Fluvaquents"
+  },
+  {
+    "cokey": "28122299",
+    "compname": "Osier",
+    "comppct_r": "5",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023388",
+    "taxclname": "Siliceous, thermic Typic Psammaquents"
+  },
+  {
+    "cokey": "28122302",
+    "compname": "Wampee",
+    "comppct_r": "51",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "Yes",
+    "mukey": "1023390",
+    "taxclname": "Loamy, siliceous, active, thermic Aquic Arenic Hapludalfs"
+  },
+  {
+    "cokey": "28122300",
+    "compname": "Blanton",
+    "comppct_r": "38",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023390",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122301",
+    "compname": "Albany",
+    "comppct_r": "11",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023390",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122305",
+    "compname": "Wampee",
+    "comppct_r": "65",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "Yes",
+    "mukey": "1023391",
+    "taxclname": "Loamy, siliceous, active, thermic Aquic Arenic Hapludalfs"
+  },
+  {
+    "cokey": "28122304",
+    "compname": "Blanton",
+    "comppct_r": "30",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023391",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122303",
+    "compname": "Albany",
+    "comppct_r": "5",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023391",
+    "taxclname": "Loamy, siliceous, subactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122328",
+    "compname": "Blanton",
+    "comppct_r": "85",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023393",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122327",
+    "compname": "Albany",
+    "comppct_r": "6",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023393",
+    "taxclname": "Loamy, siliceous, subactive, thermic Aquic Arenic Paleudults"
+  },
+  {
+    "cokey": "28122325",
+    "compname": "Troup",
+    "comppct_r": "4",
+    "drainagecl": "Somewhat excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023393",
+    "taxclname": "Loamy, kaolinitic, thermic Grossarenic Kandiudults"
+  },
+  {
+    "cokey": "28122324",
+    "compname": "Chipley",
+    "comppct_r": "3",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023393",
+    "taxclname": "Thermic, coated Aquic Quartzipsamments"
+  },
+  {
+    "cokey": "28122326",
+    "compname": "Alpin",
+    "comppct_r": "2",
+    "drainagecl": "Excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023393",
+    "taxclname": "Thermic, coated Lamellic Quartzipsamments"
+  },
+  {
+    "cokey": "28122323",
+    "compname": "Bonneau",
+    "comppct_r": "88",
+    "drainagecl": "Well drained",
+    "hydgrp": "B",
+    "majcompflag": "Yes",
+    "mukey": "1023394",
+    "taxclname": "Loamy, siliceous, subactive, thermic Arenic Paleudults"
+  },
+  {
+    "cokey": "28122321",
+    "compname": "Albany",
+    "comppct_r": "10",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1023394",
+    "taxclname": "Loamy, siliceous, subactive, thermic Aquic Arenic Paleudults"
+  },
+  {
+    "cokey": "28122322",
+    "compname": "Ortega",
+    "comppct_r": "2",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023394",
+    "taxclname": "Thermic, uncoated Typic Quartzipsamments"
+  },
+  {
+    "cokey": "28122309",
+    "compname": "Blanton",
+    "comppct_r": "40",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "Yes",
+    "mukey": "1023395",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122306",
+    "compname": "Bonneau",
+    "comppct_r": "30",
+    "drainagecl": "Well drained",
+    "hydgrp": "B",
+    "majcompflag": "Yes",
+    "mukey": "1023395",
+    "taxclname": "Loamy, siliceous, subactive, thermic Arenic Paleudults"
+  },
+  {
+    "cokey": "28122310",
+    "compname": "Ichetucknee",
+    "comppct_r": "20",
+    "drainagecl": "Somewhat poorly drained",
+    "hydgrp": "D",
+    "majcompflag": "Yes",
+    "mukey": "1023395",
+    "taxclname": "Fine, mixed, active, thermic Albaquultic Hapludalfs"
+  },
+  {
+    "cokey": "28122307",
+    "compname": "Alpin",
+    "comppct_r": "5",
+    "drainagecl": "Excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023395",
+    "taxclname": "Thermic, coated Lamellic Quartzipsamments"
+  },
+  {
+    "cokey": "28122308",
+    "compname": "Troup",
+    "comppct_r": "5",
+    "drainagecl": "Somewhat excessively drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023395",
+    "taxclname": "Loamy, kaolinitic, thermic Grossarenic Kandiudults"
+  },
+  {
+    "cokey": "28122311",
+    "compname": "Urban land",
+    "comppct_r": "96",
+    "drainagecl": null,
+    "hydgrp": null,
+    "majcompflag": "Yes",
+    "mukey": "1023397",
+    "taxclname": null
+  },
+  {
+    "cokey": "28122312",
+    "compname": "Blanton",
+    "comppct_r": "4",
+    "drainagecl": "Moderately well drained",
+    "hydgrp": "A",
+    "majcompflag": "No ",
+    "mukey": "1023397",
+    "taxclname": "Loamy, siliceous, semiactive, thermic Grossarenic Paleudults"
+  },
+  {
+    "cokey": "28122313",
+    "compname": "Water",
+    "comppct_r": "100",
+    "drainagecl": null,
+    "hydgrp": null,
+    "majcompflag": "Yes",
+    "mukey": "1023399",
+    "taxclname": null
+  },
+  {
+    "cokey": "28122316",
+    "compname": "Aquents",
+    "comppct_r": "95",
+    "drainagecl": "Very poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "Yes",
+    "mukey": "1416089",
+    "taxclname": "Aquents"
+  },
+  {
+    "cokey": "28122315",
+    "compname": "Fluvaquents",
+    "comppct_r": "3",
+    "drainagecl": "Very poorly drained",
+    "hydgrp": "B/D",
+    "majcompflag": "No ",
+    "mukey": "1416089",
+    "taxclname": "Fluvaquents"
+  },
+  {
+    "cokey": "28122314",
+    "compname": "Leon",
+    "comppct_r": "2",
+    "drainagecl": "Poorly drained",
+    "hydgrp": "A/D",
+    "majcompflag": "No ",
+    "mukey": "1416089",
+    "taxclname": "Sandy, siliceous, thermic Aeric Alaquods"
   }
 ]
