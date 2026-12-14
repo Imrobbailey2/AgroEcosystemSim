@@ -22,7 +22,8 @@ from agroeco_pipeline.common import (
 )
 
 FORMAT = "agroeco-datapack"
-FORMAT_VERSION = 1
+# 2: soil_units holds every map unit in the survey area with a farmable flag (Increment 4a step 2, D5).
+FORMAT_VERSION = 2
 
 
 def _prov(source: str, loc: str, method: str | None = None) -> dict[str, Any]:
@@ -459,13 +460,13 @@ def build_pack(region_id: str) -> dict[str, Any]:
     lock = read_json(lock_path)
     scfg = region["soils"]
     soil_units = soils.build_soil_units(
-        scfg["fields"],
         read_json(extracted / "sda_mapunits.json"),
         read_json(extracted / "sda_components.json"),
         read_json(extracted / "sda_horizons.json"),
         scfg["max_depth_cm"],
         scfg["source"],
         scfg["areasymbol"],
+        scfg.get("non_farmable"),
     )
     ops = custom_ops_block(manual)
     budgets, picked = budgets_block(region, extracted)

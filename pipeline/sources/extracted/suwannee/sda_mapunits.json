@@ -1,6 +1,41 @@
 [
   {
     "areasymbol": "FL121",
+    "mukey": "1023321",
+    "muname": "Ocilla-Albany-Blanton complex, 0 to 5 percent slopes",
+    "musym": "2",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023322",
+    "muname": "Blanton fine sand, 5 to 8 percent slopes",
+    "musym": "4",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023323",
+    "muname": "Blanton-Bonneau complex, 0 to 5 percent slopes",
+    "musym": "5",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023324",
+    "muname": "Bigbee-Garcon-Meggett complex, occasionally flooded",
+    "musym": "7",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023325",
+    "muname": "Blanton-Alpin complex, 0 to 5 percent slopes, occasionally flooded",
+    "musym": "10",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
     "mukey": "1023326",
     "muname": "Bonneau-Blanton-Padlock complex, 0 to 5 percent slopes",
     "musym": "11",
@@ -8,9 +43,324 @@
   },
   {
     "areasymbol": "FL121",
+    "mukey": "1023327",
+    "muname": "Blanton-Chiefland-Ichetucknee complex, 5 to 8 percent slopes",
+    "musym": "12",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
     "mukey": "1023328",
     "muname": "Blanton-Alpin-Bonneau complex, 0 to 5 percent slopes",
     "musym": "13",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023329",
+    "muname": "Blanton-Bonneau complex, 5 to 8 percent slopes",
+    "musym": "14",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023330",
+    "muname": "Blanton-Lynchburg-Bonneau Complex, 0 to 5 percent slopes",
+    "musym": "15",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023331",
+    "muname": "Falmouth-Bonneau-Blanton complex, 0 to 5 percent slopes",
+    "musym": "17",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023332",
+    "muname": "Otela-Chiefland-Ichetucknee complex, 0 to 5 percent slopes",
+    "musym": "18",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023333",
+    "muname": "Chiefland fine sand, occasionally flooded",
+    "musym": "19",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023334",
+    "muname": "Chiefland-Pedro Variant complex, occasionally flooded",
+    "musym": "20",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023335",
+    "muname": "Alaga loamy fine sand, 0 to 5 percent slopes",
+    "musym": "21",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023336",
+    "muname": "Blanton-Padlock-Alpin complex, 0 to 5 percent slopes",
+    "musym": "22",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023339",
+    "muname": "Pantego fine sandy loam",
+    "musym": "25",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023340",
+    "muname": "Hurricane, Albany, and Chipley soils, 0 to 3 percent slopes",
+    "musym": "26",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023343",
+    "muname": "Alpin fine sand, 0 to 5 percent slopes",
+    "musym": "29",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023344",
+    "muname": "Alpin fine sand, 5 to 12 percent slopes",
+    "musym": "30",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023346",
+    "muname": "Leon fine sand",
+    "musym": "32",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023348",
+    "muname": "Falmouth-Bonneau-Blanton complex, 5 to 8 percent slopes",
+    "musym": "34",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023349",
+    "muname": "Mascotte-Sapelo complex",
+    "musym": "35",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023352",
+    "muname": "Alpin fine sand, 0 to 5 percent slopes, occasionally flooded",
+    "musym": "38",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023353",
+    "muname": "Sapelo-Mascotte-Albany complex, frequently flooded",
+    "musym": "39",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023355",
+    "muname": "Fluvaquents-Meggett-Bigbee complex, frequently flooded",
+    "musym": "41",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023357",
+    "muname": "Blanton-Foxworth-Alpin complex, 0 to 5 percent slopes",
+    "musym": "43",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023359",
+    "muname": "Chipley-Foxworth-Albany complex, 0 to 5 percent slopes",
+    "musym": "45",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023360",
+    "muname": "Pamlico-Olustee-Pottsburg complex, depressional",
+    "musym": "46",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023361",
+    "muname": "Clara and Meadowbrook soils, frequently flooded",
+    "musym": "47",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023363",
+    "muname": "Sapelo-Mascotte-Plummer complex",
+    "musym": "49",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023365",
+    "muname": "Plummer fine sand",
+    "musym": "51",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023366",
+    "muname": "Plummer fine sand, depressional",
+    "musym": "52",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023368",
+    "muname": "Plummer muck, depressional",
+    "musym": "54",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023373",
+    "muname": "Troup fine sand, 0 to 5 percent slopes",
+    "musym": "59",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023374",
+    "muname": "Troup fine sand, 5 to 8 percent slopes",
+    "musym": "60",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023375",
+    "muname": "Udorthents-Pits complex, 1 to 8 percent slopes",
+    "musym": "61",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023379",
+    "muname": "Garcon-Eunola complex, 2 to 5 percent slopes, occasionally flooded",
+    "musym": "65",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023382",
+    "muname": "Mascotte and Plummer soils, occasionally flooded",
+    "musym": "68",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023383",
+    "muname": "Osier-Bibb-Albany complex, frequently flooded",
+    "musym": "69",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023385",
+    "muname": "Otela-Alpin-Chiefland complex, 0 to 5 percent slopes",
+    "musym": "71",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023386",
+    "muname": "Ousley-Blanton-Fluvaquents complex, 0 to 5 percent slopes, occasionally flooded",
+    "musym": "72",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023387",
+    "muname": "Boulogne-Chipley-Hurricane complex, 0 to 5 percent slopes",
+    "musym": "73",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023388",
+    "muname": "Surrency, Plummer, and Cantey soils, frequently flooded",
+    "musym": "74",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023390",
+    "muname": "Wampee-Blanton complex, 5 to 12 percent slopes",
+    "musym": "76",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023391",
+    "muname": "Wampee-Blanton complex, 12 to 35 percent slopes",
+    "musym": "77",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023393",
+    "muname": "Blanton fine sand, 0 to 5 percent slopes",
+    "musym": "79",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023394",
+    "muname": "Bonneau fine sand, 0 to 5 percent slopes",
+    "musym": "80",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023395",
+    "muname": "Blanton-Bonneau-Ichetucknee complex, 2 to 5 percent slopes",
+    "musym": "81",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023397",
+    "muname": "Urban land",
+    "musym": "83",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1023399",
+    "muname": "Water",
+    "musym": "99",
+    "saverest": "9/2/2026 3:58:00 PM"
+  },
+  {
+    "areasymbol": "FL121",
+    "mukey": "1416089",
+    "muname": "Aquents, frequently flooded",
+    "musym": "86",
     "saverest": "9/2/2026 3:58:00 PM"
   }
 ]

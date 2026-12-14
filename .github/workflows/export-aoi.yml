@@ -1,0 +1,53 @@
+name: Export AOI shapefiles
+
+# Manually started. Writes one zipped shapefile (WGS84) per map-pack parcel so
+# the parcel can be imported into Web Soil Survey as an area of interest
+# (Area of Interest tab > Import AOI > Create AOI from Zipped Shapefile) and its
+# Map Unit Legend "Percent of AOI" compared with the pipeline's soil shares.
+# Only the made-up parcel ID and acres go in the attribute table. Nothing is
+# committed: the zips and compare.csv are uploaded as a run artifact.
+
+on:
+  workflow_dispatch:
+    inputs:
+      parcels:
+        description: "Map-pack parcel IDs, separated by spaces or commas (at most 20)"
+        required: true
+        default: "P0001 P2988 P2891"
+
+permissions:
+  contents: read
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: Install pipeline
+        run: python -m pip install -e "./pipeline[dev]"
+      - name: Export shapefiles
+        env:
+          PARCELS: ${{ inputs.parcels }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/export_aoi.py --out aoi "$PARCELS"
+          if [ -f aoi/compare.csv ]; then
+            {
+              echo "### Pipeline soil shares to compare with WSS Percent of AOI"
+              echo
+              echo '```'
+              cat aoi/compare.csv
+              echo '```'
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload shapefiles
+        uses: actions/upload-artifact@v7
+        with:
+          name: wss-aoi-${{ github.run_id }}
+          path: aoi/
+          retention-days: 14

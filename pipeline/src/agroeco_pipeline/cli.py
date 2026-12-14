@@ -1,7 +1,8 @@
 """Command-line entry point.
 
     agroeco-pipeline fetch --region suwannee [--only soils budgets weather parcels ers
-                                                     city_limits county_outline parcel_shapes]
+                                                     city_limits county_outline parcel_shapes
+                                                     soil_polygons]
     agroeco-pipeline build --region suwannee [--map] [--out PATH] [--check]
     agroeco-pipeline validate PATH          (data pack or map pack)
 """
@@ -19,7 +20,8 @@ from agroeco_pipeline import __version__
 from agroeco_pipeline.common import PipelineError, packs_dir
 
 KNOWN_REGIONS = ("suwannee",)
-FETCH_STEPS = ("soils", "budgets", "weather", "parcels", "ers", "city_limits", "county_outline", "parcel_shapes")
+FETCH_STEPS = ("soils", "budgets", "weather", "parcels", "ers", "city_limits", "county_outline", "parcel_shapes",
+               "soil_polygons")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -48,6 +50,21 @@ def build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def _print_farmable_summary(region_id: str, map_path: Path) -> None:
+    """Report selectable parcels with no farmable soil (rule A), if the data pack is there."""
+    from agroeco_pipeline.mappack import data_pack_path
+    from agroeco_pipeline.validate import farmable_summary
+
+    data_path = data_pack_path(region_id)
+    if not data_path.exists():
+        return
+    summary = farmable_summary(json.loads(data_path.read_text(encoding="utf-8")),
+                               json.loads(map_path.read_text(encoding="utf-8")))
+    n = summary["parcels_without_farmable_soil"]
+    ids = f": {', '.join(summary['ids'])}" if n else ""
+    print(f"Selectable parcels with no farmable soil (only water or pits): {n}{ids}")
+
+
 def _cmd_build(args: argparse.Namespace) -> int:
     if args.map:
         from agroeco_pipeline.mappack import run_map_build as run
@@ -59,6 +76,8 @@ def _cmd_build(args: argparse.Namespace) -> int:
     if not args.check:
         path = run(args.region, args.out)
         print(f"Built {path} ({path.stat().st_size:,} bytes)")
+        if args.map:
+            _print_farmable_summary(args.region, path)
         return 0
     committed = args.out or next(iter(sorted(packs_dir().glob(pattern))), None)
     if committed is None or not committed.exists():

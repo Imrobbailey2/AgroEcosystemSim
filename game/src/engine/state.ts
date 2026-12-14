@@ -9,14 +9,23 @@
  * Parcel selection is a list so several parcels can be farmed later. For now
  * `maxParcels` is 1 (project-owner decision 2026-12-01): with a limit of 1, a
  * `selectParcel` replaces the current parcel instead of being rejected.
+ *
+ * State version 2 (Increment 4a, step 3) adds the farm: `establishFarm` turns
+ * the selected parcel into a farm with 2 fields (F4, see farm.ts) and
+ * `setTenure` chooses owned or rented land (F6). Both need the data pack.
+ * Once a farm exists the parcel selection is locked (decision D7, 2026-12-10):
+ * selecting, deselecting or clearing parcels is rejected with
+ * `farm_established`. Version 1 saves load through `migrateState`.
  */
 
+import { TENURE_IDS, type DataPack, type TenureId } from './datapack';
 import { evaluate, type Reason } from './eligibility';
+import { planFields, type Farm } from './farm';
 import type { MapPack, Parcel } from './mappack';
 
 export type GameMode = 'basic' | 'advanced';
 
-export const STATE_VERSION = 1;
+export const STATE_VERSION = 2;
 export const DEFAULT_MAX_PARCELS = 1;
 
 export interface GameState {
@@ -30,13 +39,17 @@ export interface GameState {
   readonly selectedParcelIds: readonly string[];
   /** Parcels accepted with a restriction (for example non-intensive only), by ID. */
   readonly restrictions: Readonly<Record<string, readonly Reason[]>>;
+  /** The farm, once established; null before. */
+  readonly farm: Farm | null;
 }
 
 export type Decision =
   | { readonly type: 'selectParcel'; readonly parcelId: string }
   | { readonly type: 'deselectParcel'; readonly parcelId: string }
   | { readonly type: 'clearSelection' }
-  | { readonly type: 'setMode'; readonly mode: GameMode };
+  | { readonly type: 'setMode'; readonly mode: GameMode }
+  | { readonly type: 'establishFarm'; readonly parcelId: string }
+  | { readonly type: 'setTenure'; readonly tenure: TenureId };
 
 export type RejectionCode =
   | 'unknown_parcel'
@@ -44,6 +57,11 @@ export type RejectionCode =
   | 'already_selected'
   | 'not_selected'
   | 'selection_limit'
+  | 'farm_established'
+  | 'no_farm'
+  | 'no_farmable_soil'
+  | 'no_data_pack'
+  | 'unknown_tenure'
   | 'unknown_decision';
 
 export interface Rejection {
@@ -73,6 +91,7 @@ export function newGame(pack: MapPack, options: NewGameOptions = {}): GameState 
     maxParcels,
     selectedParcelIds: [],
     restrictions: {},
+    farm: null,
   };
 }
 
@@ -102,9 +121,26 @@ function withoutKey<T>(rec: Readonly<Record<string, T>>, key: string): Record<st
   return out;
 }
 
-export function applyDecision(state: GameState, decision: Decision, pack: MapPack): DecisionResult {
+function farmLocked(state: GameState): DecisionResult | null {
+  return state.farm
+    ? reject(state, 'farm_established', `Your farm is on ${state.farm.parcelId}; the parcel cannot be changed now.`)
+    : null;
+}
+
+/**
+ * Apply one decision. `data` (the data pack) is needed only by `establishFarm`
+ * and `setTenure`; without it they are rejected with `no_data_pack`.
+ */
+export function applyDecision(
+  state: GameState,
+  decision: Decision,
+  pack: MapPack,
+  data?: DataPack,
+): DecisionResult {
   switch (decision.type) {
     case 'selectParcel': {
+      const locked = farmLocked(state);
+      if (locked) return locked;
       const parcel = lookup(pack).get(decision.parcelId);
       if (!parcel) return reject(state, 'unknown_parcel', `No parcel ${decision.parcelId} in this map.`);
       if (state.selectedParcelIds.includes(parcel.id)) {
@@ -129,6 +165,8 @@ export function applyDecision(state: GameState, decision: Decision, pack: MapPac
       };
     }
     case 'deselectParcel': {
+      const locked = farmLocked(state);
+      if (locked) return locked;
       if (!state.selectedParcelIds.includes(decision.parcelId)) {
         return reject(state, 'not_selected', `${decision.parcelId} is not selected.`);
       }
@@ -141,9 +179,38 @@ export function applyDecision(state: GameState, decision: Decision, pack: MapPac
       };
     }
     case 'clearSelection':
-      return { state: { ...state, selectedParcelIds: [], restrictions: {} } };
+      return farmLocked(state) ?? { state: { ...state, selectedParcelIds: [], restrictions: {} } };
     case 'setMode':
       return { state: { ...state, mode: decision.mode } };
+    case 'establishFarm': {
+      const locked = farmLocked(state);
+      if (locked) return locked;
+      if (!data) return reject(state, 'no_data_pack', 'Soil data is not loaded yet, so the farm cannot be set up.');
+      const parcel = lookup(pack).get(decision.parcelId);
+      if (!parcel) return reject(state, 'unknown_parcel', `No parcel ${decision.parcelId} in this map.`);
+      if (!state.selectedParcelIds.includes(parcel.id)) {
+        return reject(state, 'not_selected', `Select ${parcel.id} before farming it.`);
+      }
+      const fields = planFields(parcel, data);
+      if (!fields) {
+        return reject(
+          state,
+          'no_farmable_soil',
+          `${parcel.id} has no farmable soil (only water, pits or urban land), so it cannot be farmed.`,
+        );
+      }
+      return { state: { ...state, farm: { parcelId: parcel.id, tenure: null, fields } } };
+    }
+    case 'setTenure': {
+      if (!state.farm) return reject(state, 'no_farm', 'Set up a farm before choosing owned or rented land.');
+      if (!data) return reject(state, 'no_data_pack', 'Land cost data is not loaded yet.');
+      const tenure: unknown = decision.tenure;
+      const known = TENURE_IDS.find((t) => t === tenure);
+      if (!known || !data.tenureIds.includes(known)) {
+        return reject(state, 'unknown_tenure', `${String(tenure)} is not a tenure option.`);
+      }
+      return { state: { ...state, farm: { ...state.farm, tenure: known } } };
+    }
     default: {
       const unknown: { type?: unknown } = decision;
       return reject(state, 'unknown_decision', `Unknown decision ${String(unknown.type)}.`);
@@ -158,11 +225,16 @@ export interface ReplayResult {
 }
 
 /** Rebuild the state from a decision log, starting from `newGame(pack, options)`. */
-export function replay(pack: MapPack, log: readonly Decision[], options: NewGameOptions = {}): ReplayResult {
+export function replay(
+  pack: MapPack,
+  log: readonly Decision[],
+  options: NewGameOptions = {},
+  data?: DataPack,
+): ReplayResult {
   let state = newGame(pack, options);
   const rejections: { index: number; rejection: Rejection }[] = [];
   log.forEach((d, index) => {
-    const r = applyDecision(state, d, pack);
+    const r = applyDecision(state, d, pack, data);
     state = r.state;
     if (r.rejection) rejections.push({ index, rejection: r.rejection });
   });
@@ -176,4 +248,29 @@ export function selectedParcels(state: GameState, pack: MapPack): Parcel[] {
     const p = m.get(id);
     return p ? [p] : [];
   });
+}
+
+export class StateError extends Error {
+  constructor(message: string) {
+    super(`saved game: ${message}`);
+    this.name = 'StateError';
+  }
+}
+
+/**
+ * Bring a saved state up to the current version (F12). Version 1 states had
+ * no farm, so they migrate with `farm: null`; a current state is returned as
+ * it is. Anything else throws a `StateError`.
+ */
+export function migrateState(saved: unknown): GameState {
+  if (typeof saved !== 'object' || saved === null || Array.isArray(saved)) {
+    throw new StateError('state must be an object');
+  }
+  const s = saved as { readonly version?: unknown };
+  if (s.version === STATE_VERSION) return saved as GameState;
+  if (s.version === 1) {
+    const v1 = saved as Omit<GameState, 'version' | 'farm'> & { readonly version: 1 };
+    return { ...v1, version: STATE_VERSION, farm: null };
+  }
+  throw new StateError(`version ${String(s.version)} is not supported (expected 1 or ${STATE_VERSION})`);
 }

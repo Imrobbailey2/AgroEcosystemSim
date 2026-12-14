@@ -213,9 +213,29 @@ def _appreciation_problems(tid: Any, appreciation: dict[str, Any]) -> list[str]:
     return []
 
 
+def soil_unit_problems(pack: dict[str, Any]) -> list[str]:
+    """Soil units: unique IDs and mukeys; at least one farmable; farmable units have a water profile."""
+    problems: list[str] = []
+    units = pack.get("soil_units") or []
+    for key in ("id", "mukey"):
+        seen: set[Any] = set()
+        for u in units:
+            if u.get(key) in seen:
+                problems.append(f"soil_units: duplicate {key} {u.get(key)!r}")
+            seen.add(u.get(key))
+    if units and not any(u.get("farmable") is True for u in units):
+        problems.append("soil_units: no farmable map unit")
+    for u in units:
+        taw = u.get("taw_mm_top_100cm")
+        if u.get("farmable") is True and (not u.get("layers") or not isinstance(taw, (int, float))):
+            problems.append(f"soil_units[{u.get('id')}]: farmable but has no layers or plant-available water")
+    return problems
+
+
 def validate_pack(pack: dict[str, Any], use_schema: bool = True) -> list[str]:
     problems = provenance_problems(pack)
     problems.extend(plausibility_problems(pack))
+    problems.extend(soil_unit_problems(pack))
     if use_schema:
         problems.extend(schema_problems(pack))
     return problems
@@ -323,11 +343,83 @@ def map_size_problems(pack: dict[str, Any]) -> list[str]:
     return []
 
 
+def map_soil_problems(pack: dict[str, Any]) -> list[str]:
+    """Soil shares (Increment 4a step 2): valid indexes, sorted, sums 100% +/- 1%, coverage threshold met."""
+    from agroeco_pipeline.soilshare import SHARE_SUM_TOLERANCE_PCT
+
+    soils = pack.get("soils")
+    if not isinstance(soils, dict):
+        return ["soils: missing (map-unit list and coverage threshold)"]
+    problems: list[str] = []
+    map_units = soils.get("map_units") or []
+    mukeys = [m.get("mukey") for m in map_units if isinstance(m, dict)]
+    if len(set(mukeys)) != len(mukeys):
+        problems.append("soils.map_units has duplicate mukeys")
+    min_cov = soils.get("min_coverage_pct")
+    if not isinstance(min_cov, (int, float)) or isinstance(min_cov, bool):
+        problems.append("soils.min_coverage_pct must be a number")
+        min_cov = 0.0
+    used: set[int] = set()
+    for i, item in enumerate((pack.get("parcels") or {}).get("items") or []):
+        where = f"parcels.items[{i}] ({item.get('id')})"
+        cov = item.get("coverage_pct")
+        if not isinstance(cov, (int, float)) or isinstance(cov, bool) or not min_cov <= cov <= 100:
+            problems.append(f"{where}: soil coverage {cov}% is outside {min_cov:g}-100%")
+        shares = item.get("soils")
+        if not isinstance(shares, list) or not shares:
+            problems.append(f"{where}: no soil shares")
+            continue
+        pcts = []
+        for s in shares:
+            mu, pct = (s.get("mu"), s.get("pct")) if isinstance(s, dict) else (None, None)
+            if not isinstance(mu, int) or isinstance(mu, bool) or not 0 <= mu < len(map_units):
+                problems.append(f"{where}: soil share points at map unit {mu!r}, not in soils.map_units")
+            else:
+                used.add(mu)
+            if not isinstance(pct, (int, float)) or isinstance(pct, bool) or not 0 < pct <= 100:
+                problems.append(f"{where}: soil share {pct!r} is not in (0, 100]")
+            else:
+                pcts.append(pct)
+        if pcts != sorted(pcts, reverse=True):
+            problems.append(f"{where}: soil shares are not sorted largest first")
+        if abs(sum(pcts) - 100) > SHARE_SUM_TOLERANCE_PCT:
+            problems.append(f"{where}: soil shares sum to {sum(pcts):.1f}%, not 100% +/- {SHARE_SUM_TOLERANCE_PCT:g}")
+    unused = [map_units[i].get("mukey") for i in range(len(map_units)) if i not in used]
+    if unused:
+        problems.append(f"soils.map_units lists units no parcel uses: {unused[:10]}")
+    return problems
+
+
+def cross_pack_problems(data_pack: dict[str, Any], map_pack: dict[str, Any]) -> list[str]:
+    """The map pack's map units are soil units of the data pack for the same region."""
+    problems: list[str] = []
+    if (data_pack.get("region") or {}).get("id") != (map_pack.get("region") or {}).get("id"):
+        problems.append("data pack and map pack are for different regions")
+    known = {str(u.get("mukey")) for u in data_pack.get("soil_units") or []}
+    map_units = (map_pack.get("soils") or {}).get("map_units") or []
+    missing = [f"{m.get('musym')} (mukey {m.get('mukey')})" for m in map_units if str(m.get("mukey")) not in known]
+    if missing:
+        problems.append(f"map units in the map pack but not in the data pack's soil_units (rebuild the data pack "
+                        f"after fetching soils): {missing[:10]}")
+    return problems
+
+
+def farmable_summary(data_pack: dict[str, Any], map_pack: dict[str, Any]) -> dict[str, Any]:
+    """Selectable parcels by farmable soil (rule A): how many have none, with their IDs (first 50)."""
+    farmable = {str(u.get("mukey")) for u in data_pack.get("soil_units") or [] if u.get("farmable") is True}
+    units = [str(m.get("mukey")) for m in (map_pack.get("soils") or {}).get("map_units") or []]
+    none = [item.get("id") for item in (map_pack.get("parcels") or {}).get("items") or []
+            if not any(0 <= s.get("mu", -1) < len(units) and units[s["mu"]] in farmable
+                       for s in item.get("soils") or [])]
+    return {"parcels_without_farmable_soil": len(none), "ids": none[:50]}
+
+
 def validate_map_pack(pack: dict[str, Any], use_schema: bool = True) -> list[str]:
-    """All map-pack checks: provenance, privacy, parcels and rings, size, schema."""
+    """All map-pack checks: provenance, privacy, parcels and rings, soil shares, size, schema."""
     problems = provenance_problems(pack, MAP_EXEMPT_TOP)
     problems.extend(map_privacy_problems(pack))
     problems.extend(map_parcel_problems(pack))
+    problems.extend(map_soil_problems(pack))
     problems.extend(map_size_problems(pack))
     if use_schema:
         problems.extend(schema_problems(pack, "mappack.schema.json"))

@@ -1,4 +1,4 @@
-/** Synthetic map packs for engine tests (same JSON shape as the pipeline writes). */
+/** Synthetic map and data packs for engine tests (same JSON shape as the pipeline writes). */
 
 type Pt = [number, number];
 
@@ -36,12 +36,32 @@ function bbox(rings: Pt[][]): number[] {
   return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
 }
 
+/** A parcel's soil share: `mu` indexes FIXTURE_MAP_UNITS. */
+export interface SoilSpec {
+  mu: number;
+  pct: number;
+}
+
 export interface ParcelSpec {
   rings: Pt[][];
   acres?: number;
   dorUc?: string;
   zoning?: string;
+  /** Defaults to 100% of map unit 0 (A, farmable). */
+  soils?: SoilSpec[];
+  coveragePct?: number;
 }
+
+/**
+ * Map units of the fixture packs, in pack order (sorted by mukey). A, B and C
+ * are farmable soils; W is water (not farmable, no layers).
+ */
+export const FIXTURE_MAP_UNITS = [
+  { mukey: '100', musym: 'A' },
+  { mukey: '200', musym: 'B' },
+  { mukey: '300', musym: 'W' },
+  { mukey: '400', musym: 'C' },
+] as const;
 
 const SQ_M_PER_ACRE = 4046.8564224;
 
@@ -58,10 +78,15 @@ export function makePackJson(parcels: ParcelSpec[] = DEFAULT_PARCELS): Record<st
   const city = [square(5000, 5000, 1000)];
   return {
     format: 'agroeco-mappack',
-    format_version: 1,
+    format_version: 2,
     pack_version: '0.1.0',
     region: { id: 'suwannee', name: 'Suwannee Valley, Florida' },
-    inputs: { parcel_shapes_sha256: 'a'.repeat(64), city_limits_sha256: 'b'.repeat(64), county_outline_sha256: 'c'.repeat(64) },
+    inputs: {
+      parcel_shapes_sha256: 'a'.repeat(64),
+      city_limits_sha256: 'b'.repeat(64),
+      county_outline_sha256: 'c'.repeat(64),
+      soil_polygons_sha256: 'd'.repeat(64),
+    },
     crs: 'EPSG:3086',
     units: 'm',
     encoding: 'delta',
@@ -82,6 +107,13 @@ export function makePackJson(parcels: ParcelSpec[] = DEFAULT_PARCELS): Record<st
       review_flag: 'parcel-eligibility-interim',
       prov: { sources: ['fgio-fl-statewide-parcels'], loc: 'review register' },
     },
+    soils: {
+      areasymbol: 'FL121',
+      survey_version: '9/2/2026 3:58:00 PM',
+      min_coverage_pct: 95,
+      map_units: FIXTURE_MAP_UNITS.map((u) => ({ ...u })),
+      prov: { sources: ['ssurgo-fl121'], loc: 'areasymbol=FL121' },
+    },
     parcels: {
       count: parcels.length,
       tolerance_m: 5,
@@ -98,9 +130,48 @@ export function makePackJson(parcels: ParcelSpec[] = DEFAULT_PARCELS): Record<st
           zoning: p.zoning ?? 'unknown',
           bbox: bbox(p.rings),
           rings: p.rings.map(encode),
+          coverage_pct: p.coveragePct ?? 100,
+          soils: (p.soils ?? [{ mu: 0, pct: 100 }]).map((s) => ({ ...s })),
         };
       }),
     },
+  };
+}
+
+export interface SoilUnitSpec {
+  mukey: string;
+  musym: string;
+  farmable: boolean;
+  taw?: number | null;
+}
+
+/** Soil units matching FIXTURE_MAP_UNITS; W (water) is not farmable. */
+export const FIXTURE_SOIL_UNITS: SoilUnitSpec[] = [
+  { mukey: '100', musym: 'A', farmable: true, taw: 40 },
+  { mukey: '200', musym: 'B', farmable: true, taw: 120 },
+  { mukey: '300', musym: 'W', farmable: false, taw: null },
+  { mukey: '400', musym: 'C', farmable: true, taw: 80 },
+];
+
+/** A data pack with the fields the game reads (the pipeline writes many more). */
+export function makeDataPackJson(units: SoilUnitSpec[] = FIXTURE_SOIL_UNITS): Record<string, unknown> {
+  return {
+    format: 'agroeco-datapack',
+    format_version: 2,
+    pack_version: '0.1.0',
+    region: { id: 'suwannee', name: 'Suwannee Valley, Florida' },
+    soil_units: units.map((u) => ({
+      id: `fl121-${u.musym.toLowerCase()}`,
+      mukey: u.mukey,
+      musym: u.musym,
+      muname: `${u.musym} test unit`,
+      farmable: u.farmable,
+      dominant_component: u.farmable ? { name: `${u.musym} soil`, drainage_class: 'Well drained' } : null,
+      layers: u.farmable ? [{ chkey: '1', top_cm: 0, bottom_cm: 100, theta_fc: 0.1, theta_wp: 0.03 }] : [],
+      taw_mm_top_100cm: u.taw ?? null,
+      prov: { sources: ['ssurgo-fl121'], loc: `mukey=${u.mukey}` },
+    })),
+    tenure_options: [{ id: 'owned' }, { id: 'rented' }],
   };
 }
 

@@ -2,17 +2,17 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/Imrobbailey2/AgroEcosystemSim/schemas/mappack.schema.json",
   "title": "AgroEcosystemSim county map pack",
-  "description": "County outline, city limits and the selectable parcels for one region (Increment 3). Coordinates are whole metres in the pack CRS; rings are delta-encoded (see 'encoding'). Parcels carry anonymous IDs only: no owner, address, legal description, parcel ID, alternate key or object ID. Every number outside the header is covered by a 'prov' object on itself or a parent.",
+  "description": "County outline, city limits and the selectable parcels for one region (Increment 3), with each parcel's soil map-unit shares (Increment 4a). Coordinates are whole metres in the pack CRS; rings are delta-encoded (see 'encoding'). Parcels carry anonymous IDs only: no owner, address, legal description, parcel ID, alternate key or object ID. Every number outside the header is covered by a 'prov' object on itself or a parent.",
   "type": "object",
   "required": [
     "format", "format_version", "pack_version", "region", "inputs", "crs", "units", "encoding",
     "size_budget_bytes", "disclaimer", "sources", "review_flags", "county_outline", "municipalities",
-    "eligibility_rules", "parcels"
+    "eligibility_rules", "soils", "parcels"
   ],
   "additionalProperties": false,
   "properties": {
     "format": {"const": "agroeco-mappack"},
-    "format_version": {"const": 1},
+    "format_version": {"const": 2},
     "pack_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
     "region": {
       "type": "object",
@@ -21,12 +21,13 @@
     },
     "inputs": {
       "type": "object",
-      "required": ["parcel_shapes_sha256", "city_limits_sha256", "county_outline_sha256"],
+      "required": ["parcel_shapes_sha256", "city_limits_sha256", "county_outline_sha256", "soil_polygons_sha256"],
       "additionalProperties": false,
       "properties": {
         "parcel_shapes_sha256": {"$ref": "#/$defs/sha256"},
         "city_limits_sha256": {"$ref": "#/$defs/sha256"},
-        "county_outline_sha256": {"$ref": "#/$defs/sha256"}
+        "county_outline_sha256": {"$ref": "#/$defs/sha256"},
+        "soil_polygons_sha256": {"$ref": "#/$defs/sha256"}
       }
     },
     "crs": {"type": "string", "pattern": "^EPSG:\\d+$"},
@@ -81,6 +82,31 @@
         "prov": {"$ref": "#/$defs/prov"}
       }
     },
+    "soils": {
+      "description": "SSURGO map units found on the selectable parcels (Increment 4a step 2). Parcel soils[].mu indexes map_units; soil properties and the farmable flag are in the data pack's soil_units (joined on mukey).",
+      "type": "object",
+      "required": ["areasymbol", "survey_version", "min_coverage_pct", "map_units", "prov"],
+      "additionalProperties": false,
+      "properties": {
+        "areasymbol": {"type": "string", "pattern": "^[A-Z]{2}\\d{3}$"},
+        "survey_version": {"type": "string"},
+        "min_coverage_pct": {"type": "number", "minimum": 0, "maximum": 100},
+        "map_units": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["mukey", "musym"],
+            "additionalProperties": false,
+            "properties": {
+              "mukey": {"type": "string", "pattern": "^\\d+$"},
+              "musym": {"type": "string", "minLength": 1}
+            }
+          }
+        },
+        "prov": {"$ref": "#/$defs/prov"}
+      }
+    },
     "parcels": {
       "type": "object",
       "required": ["count", "tolerance_m", "order", "parcels_in_extract", "excluded", "prov", "items"],
@@ -132,7 +158,7 @@
     "rings": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/ring"}},
     "parcel": {
       "type": "object",
-      "required": ["id", "acres", "dor_uc", "zoning", "bbox", "rings"],
+      "required": ["id", "acres", "dor_uc", "zoning", "bbox", "rings", "coverage_pct", "soils"],
       "additionalProperties": false,
       "properties": {
         "id": {"type": "string", "pattern": "^P\\d{4,}$"},
@@ -140,7 +166,22 @@
         "dor_uc": {"type": "string", "pattern": "^\\d{3}$"},
         "zoning": {"type": "string", "minLength": 1},
         "bbox": {"$ref": "#/$defs/bbox"},
-        "rings": {"$ref": "#/$defs/rings"}
+        "rings": {"$ref": "#/$defs/rings"},
+        "coverage_pct": {"type": "number", "minimum": 0, "maximum": 100},
+        "soils": {
+          "description": "Soil map-unit shares of the soil-covered area, largest first; mu indexes soils.map_units.",
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": ["mu", "pct"],
+            "additionalProperties": false,
+            "properties": {
+              "mu": {"type": "integer", "minimum": 0},
+              "pct": {"type": "number", "exclusiveMinimum": 0, "maximum": 100}
+            }
+          }
+        }
       }
     }
   }

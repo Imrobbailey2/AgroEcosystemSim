@@ -12,7 +12,7 @@
   "additionalProperties": false,
   "properties": {
     "format": {"const": "agroeco-datapack"},
-    "format_version": {"const": 1},
+    "format_version": {"const": 2},
     "pack_version": {"type": "string", "pattern": "^\\d+\\.\\d+\\.\\d+$"},
     "region": {
       "type": "object",
@@ -35,7 +35,10 @@
         "lime_rules": {"type": "array", "items": {"$ref": "#/$defs/keyValue"}}
       }
     },
-    "soil_units": {"type": "array", "minItems": 2, "items": {"$ref": "#/$defs/soilUnit"}},
+    "soil_units": {
+      "description": "Every map unit in the soil survey area (decision D5), sorted by mukey.",
+      "type": "array", "minItems": 1, "items": {"$ref": "#/$defs/soilUnit"}
+    },
     "crops": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/crop"}},
     "custom_operations": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/customOperation"}},
     "budgets": {
@@ -144,16 +147,30 @@
       "properties": {
         "top_cm": {"type": "number", "minimum": 0},
         "bottom_cm": {"type": "number", "exclusiveMinimum": 0},
-        "theta_fc": {"type": "number", "minimum": 0, "maximum": 0.6},
-        "theta_wp": {"type": "number", "minimum": 0, "maximum": 0.5}
+        "theta_fc": {"type": "number", "minimum": 0, "maximum": 1},
+        "theta_wp": {"type": "number", "minimum": 0, "maximum": 1}
       }
     },
     "soilUnit": {
+      "description": "One SSURGO map unit. Farmable units (rule A, 2026-12-09) must have layers and plant-available water; non-farmable units (water, pits) may have none.",
       "type": "object",
-      "required": ["id", "mukey", "muname", "dominant_component", "layers", "taw_mm_top_100cm", "prov"],
+      "required": [
+        "id", "mukey", "musym", "muname", "farmable", "dominant_component", "layers", "taw_mm_top_100cm", "prov"
+      ],
       "properties": {
-        "layers": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/soilLayer"}},
-        "taw_mm_top_100cm": {"type": "number", "minimum": 0}
+        "id": {"type": "string", "pattern": "^[a-z0-9-]+$"},
+        "mukey": {"type": "string", "pattern": "^\\d+$"},
+        "musym": {"type": "string", "minLength": 1},
+        "farmable": {"type": "boolean"},
+        "layers": {"type": "array", "items": {"$ref": "#/$defs/soilLayer"}},
+        "taw_mm_top_100cm": {"type": ["number", "null"], "minimum": 0}
+      },
+      "if": {"properties": {"farmable": {"const": true}}},
+      "then": {
+        "properties": {
+          "layers": {"minItems": 1},
+          "taw_mm_top_100cm": {"type": "number"}
+        }
       }
     },
     "crop": {

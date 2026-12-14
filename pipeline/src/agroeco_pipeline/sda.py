@@ -64,6 +64,38 @@ def horizon_query(cokeys: list[str]) -> str:
     )
 
 
+def area_mapunits_query(areasymbol: str) -> str:
+    """Every map unit in a soil survey area, with the survey version date (saverest)."""
+    return (
+        "SELECT l.areasymbol, sc.saverest, mu.mukey, mu.musym, mu.muname "
+        "FROM legend l "
+        "INNER JOIN mapunit mu ON mu.lkey = l.lkey "
+        "INNER JOIN sacatalog sc ON sc.areasymbol = l.areasymbol "
+        f"WHERE l.areasymbol = {_quote(areasymbol)} "
+        "ORDER BY mu.mukey"
+    )
+
+
+def mupolygon_page_query(areasymbol: str, after_key: int, top: int) -> str:
+    """One page of map-unit polygons (WGS84 WKT) in a survey area, keyset-paged by mupolygonkey.
+
+    SDA immediate queries stop at 30 s and 10,000 records, so the fetch asks for
+    ``top`` polygons at a time with ``mupolygonkey > after_key``.
+    """
+    if isinstance(top, bool) or not isinstance(top, int) or not 1 <= top <= 10_000:
+        raise PipelineError(f"page size must be an integer 1-10000, got {top!r}")
+    if isinstance(after_key, bool) or not isinstance(after_key, int) or after_key < 0:
+        raise PipelineError(f"after_key must be a non-negative integer, got {after_key!r}")
+    return (
+        f"SELECT TOP {top} mp.mupolygonkey, mp.mukey, mp.mupolygongeo.STAsText() AS wkt "
+        "FROM mupolygon mp "
+        "INNER JOIN mapunit mu ON mu.mukey = mp.mukey "
+        "INNER JOIN legend l ON l.lkey = mu.lkey "
+        f"WHERE l.areasymbol = {_quote(areasymbol)} AND mp.mupolygonkey > {after_key} "
+        "ORDER BY mp.mupolygonkey"
+    )
+
+
 def parse_table(raw: bytes) -> list[dict[str, Any]]:
     """Parse an SDA 'JSON+COLUMNNAME' response into a list of dicts."""
     if not raw.strip():

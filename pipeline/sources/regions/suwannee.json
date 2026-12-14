@@ -5,11 +5,19 @@
   "soils": {
     "source": "ssurgo-fl121",
     "areasymbol": "FL121",
-    "fields": [
-      {"id": "field-1", "muname": "Blanton-Alpin-Bonneau complex, 0 to 5 percent slopes"},
-      {"id": "field-2", "muname": "Bonneau-Blanton-Padlock complex, 0 to 5 percent slopes"}
+    "max_depth_cm": 150,
+    "non_farmable": [
+      {"musym": "99", "muname": "Water"},
+      {"musym": "61", "muname": "Udorthents-Pits complex, 1 to 8 percent slopes"},
+      {"musym": "83", "muname": "Urban land"}
     ],
-    "max_depth_cm": 150
+    "polygons": {
+      "source": "ssurgo-fl121",
+      "page_size": 200,
+      "max_polygons": 100000,
+      "min_coverage_pct": 95,
+      "commit_max_bytes": 10000000
+    }
   },
   "weather": {
     "source": "fawn-gapfree-liveoak-170",

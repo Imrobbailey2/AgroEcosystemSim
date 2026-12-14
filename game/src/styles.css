@@ -316,3 +316,106 @@ button:disabled {
   gap: 0.75rem;
   margin-top: 0.75rem;
 }
+
+/* Farm (Increment 4a, step 4) */
+
+.soil-shares {
+  margin: 0.25rem 0 0.75rem;
+  padding-left: 1.25rem;
+}
+
+.details-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.5rem;
+}
+
+.details-actions p {
+  margin: 0;
+}
+
+.details-problem {
+  padding: 0.5rem 0.75rem;
+  border-left: 4px solid #a4262c;
+  background: #fdf3f4;
+}
+
+button.primary {
+  border-width: 2px;
+  font-weight: 700;
+  background: #1f5130;
+  color: #ffffff;
+}
+
+button.primary:hover:not(:disabled) {
+  background: #173d24;
+}
+
+.farm-summary {
+  margin: 1rem 0;
+  padding: 0.75rem 1rem;
+  border: 2px solid #1f5130;
+  border-radius: 4px;
+  background: #f6faf6;
+}
+
+.farm-summary h3 {
+  margin-top: 0;
+}
+
+.farm-fields {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 0.75rem;
+}
+
+.farm-fields caption {
+  text-align: left;
+  font-weight: 700;
+  padding-bottom: 0.25rem;
+}
+
+.farm-fields th,
+.farm-fields td {
+  padding: 0.35rem 0.5rem;
+  border: 1px solid #c4c4c4;
+  text-align: left;
+  vertical-align: top;
+}
+
+.farm-fields thead th {
+  background: #e8f1ea;
+}
+
+.tenure {
+  border: 1px solid #767676;
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+}
+
+.tenure legend {
+  font-weight: 700;
+  padding: 0 0.25rem;
+}
+
+.tenure-option {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 0.5rem;
+  align-items: center;
+  margin: 0.25rem 0;
+}
+
+.tenure-option input {
+  width: 1.1rem;
+  height: 1.1rem;
+  margin: 0;
+}
+
+.tenure-option .hint {
+  grid-column: 2;
+  margin: 0;
+  font-size: 0.9rem;
+  color: #3d3d3d;
+}
