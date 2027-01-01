@@ -18,10 +18,10 @@
     "test:e2e": "playwright test"
   },
   "dependencies": {
-    "scorm-again": "^3.0.4"
+    "scorm-again": "^3.9.4"
   },
   "devDependencies": {
-    "@playwright/test": "^1.52.0",
+    "@playwright/test": "^1.66.1",
     "@types/node": "^22.15.0",
     "typescript": "^5.8.3",
     "vite": "^6.3.0"
